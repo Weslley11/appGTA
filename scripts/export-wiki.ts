@@ -1,0 +1,291 @@
+/**
+ * Exports the map data as GloopMaps pages for gta.wiki, in the same shape as the wiki's own maps
+ * (for example Map:GTA Vice City: Hidden Packages): one map per collectible or activity, a single
+ * colour-coded category and "Location: [[District]]" popups, drawn on the wiki's own Leonida tiles.
+ *
+ * Runs as the last step of `pnpm build` and writes into dist/wiki/, so every deploy publishes:
+ *   wiki/index.json                       what to create on the wiki, and where to get it
+ *   wiki/maps/<kind>.json                 the JSON for each Map:GTA VI: ... page
+ *   wiki/articles/<n>.wiki                the generated block of each article in ARTICLES
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { districtAt, toGame, type Outline } from "../src/geo.ts";
+
+/**
+ * The tiled day map the wiki's GTA VI maps use, copied from its Map:LeonidaDay page; positions are game
+ * coordinates. Update the version when Map:LeonidaDay changes it.
+ */
+export const LEONIDA_TILES = {
+  mapTiles: "leonida-day",
+  mapTilesVersion: "1795106372277",
+  mapBounds: [
+    [-12000, -10000],
+    [5000, 12000],
+  ],
+};
+
+/** Wiki page names (plural) and marker category names (singular), following the existing maps. */
+export const WIKI_NAMES: Record<string, [plural: string, singular: string]> = {
+  card: ["Collectible Cards", "Collectible Card"],
+  waink: ["WAiNK Scans", "WAiNK Scan"],
+  magazine: ["Magazines, Books and Comics", "Magazine, Book or Comic"],
+  playlist: ["Unique Playlists", "Unique Playlist"],
+  package: ["Hidden Packages", "Hidden Package"],
+  meteorite: ["Meteorites", "Meteorite"],
+  treasure: ["Treasures", "Treasure"],
+  bottle: ["Messages in a Bottle", "Message in a Bottle"],
+  bookswap: ["Book Swaps", "Book Swap"],
+  mural: ["1010 Murals", "1010 Mural"],
+  vehicle: ["Standout Vehicles", "Standout Vehicle"],
+  hoop: ["Basketball Hoops", "Basketball Hoop"],
+  stunt: ["Stunt Jumps", "Stunt Jump"],
+  race: ["Races", "Race"],
+  drone: ["Drone Time Trials", "Drone Time Trial"],
+  range: ["Shooting Ranges", "Shooting Range"],
+  arcade: ["Video Games, Pool and Mini Golf", "Video Game, Pool or Mini Golf"],
+  bridge: ["Under the Bridge Flights", "Under the Bridge Flight"],
+  knife: ["Knife Flights", "Knife Flight"],
+  basejump: ["BASE Jumps", "BASE Jump"],
+  fishing: ["Fishing Spots", "Fishing Spot"],
+  hunting: ["Hunting Locations", "Hunting Location"],
+  event: ["Random Events", "Random Event"],
+  gang: ["Gang Operations", "Gang Operation"],
+  bank: ["Banks and Vaults", "Bank or Vault"],
+  smash: ["Smash 'n' Grabs", "Smash 'n' Grab"],
+  store: ["Store Robberies", "Store Robbery"],
+  fence: ["Fences and Pay 'n' Spray", "Fence or Pay 'n' Spray"],
+  safe: ["Safes", "Safe"],
+  towatm: ["Towable ATMs", "Towable ATM"],
+  payday: ["Payday Loans", "Payday Loan"],
+  underwater: ["Underwater Discoveries", "Underwater Discovery"],
+  weapon: ["Weapon Pickups", "Weapon Pickup"],
+};
+
+type Kind = { key: string; colour: string; pinnable: boolean };
+type Location = {
+  id: string;
+  kind: string;
+  x: number;
+  y: number;
+  name: string;
+  type?: string;
+  description?: string;
+};
+
+/** Keeps contributor text from being read as wiki markup. */
+const plain = (s: string) => s.replace(/[[\]{}<>|]/g, "");
+
+/** One GloopMaps page on the Leonida tiles, one category per entry in `layers`. */
+function mapPage(
+  layers: { kind: string; name: string; colour: string }[],
+  locations: Location[],
+  districts: Outline[],
+  repoUrl: string,
+  progress: boolean,
+) {
+  let id = 0;
+  return {
+    ...LEONIDA_TILES,
+    pageCategories: [],
+    defaultSort: "",
+    description: `Marker data from [${repoUrl} Open GTA 6 Map] (CC BY 4.0).`,
+    useMarkerClustering: true,
+    categories: layers.map((l, i) => ({
+      id: String(i + 1),
+      listId: i + 1,
+      name: l.name,
+      color: l.colour,
+      symbol: "",
+      symbolColor: "",
+    })),
+    markers: layers.flatMap((l, i) =>
+      locations
+        .filter((it) => it.kind === l.kind)
+        .map((it) => {
+          const district = districtAt(it.x, it.y, districts);
+          const where = `Location: ${district ? `[[${district}]]` : "[[State of Leonida|Leonida]]"}`;
+          return {
+            categoryId: String(i + 1),
+            id: String(++id),
+            position: [toGame(it.x, it.y).gx, toGame(it.x, it.y).gy],
+            popup: {
+              title: plain(it.name),
+              description: it.description ? `${where}<br/>${plain(it.description)}` : where,
+              link: { url: "", label: "" },
+            },
+          };
+        }),
+    ),
+    markerProgress: progress,
+  };
+}
+
+export function buildWikiMaps(kinds: Kind[], locations: Location[], districts: Outline[], repoUrl: string) {
+  return kinds
+    .filter((k) => WIKI_NAMES[k.key])
+    .map((k) => ({
+      kind: k.key,
+      title: `Map:GTA VI: ${WIKI_NAMES[k.key][0]}`,
+      json: mapPage(
+        [{ kind: k.key, name: WIKI_NAMES[k.key][1], colour: k.colour }],
+        locations,
+        districts,
+        repoUrl,
+        k.pinnable,
+      ),
+    }));
+}
+
+/**
+ * The items on "100% Completion in GTA VI" that we have locations for, named as that article names
+ * them. One map with a layer per item: maps inside tabs draw blank (they size themselves while hidden),
+ * so the article shows this single map instead of a tab per category.
+ */
+export const COMPLETION_LAYERS: [kind: string, name: string][] = [
+  ["gang", "Gang Operations"],
+  ["bank", "Bank Jobs"],
+  ["smash", "Smash 'N' Grabs"],
+  ["store", "Stick Ups"],
+  ["fence", "Fences"],
+  ["waink", "WAiNK Scans"],
+  ["card", "Collectible Cards"],
+  ["magazine", "Magazines, Books & Comics"],
+  ["bookswap", "Book Swaps"],
+  ["playlist", "Unique Playlists"],
+  ["race", "Unique Races"],
+  ["range", "Shooting Ranges"],
+  ["arcade", "Video Games, Pool & Mini Golf"],
+  ["hoop", "Basketball Hoops"],
+  ["drone", "Drone Time Trials"],
+  ["stunt", "Stunt Jumps"],
+  ["bridge", "Under the Bridge"],
+  ["knife", "Knife Flights"],
+  ["basejump", "BASE Jumps"],
+  ["weapon", "Weapons"],
+];
+
+export function buildCompletionMap(kinds: Kind[], locations: Location[], districts: Outline[], repoUrl: string) {
+  const colour = new Map(kinds.map((k) => [k.key, k.colour]));
+  const layers = COMPLETION_LAYERS.filter(([kind]) => colour.has(kind)).map(([kind, name]) => ({
+    kind,
+    name,
+    colour: colour.get(kind)!,
+  }));
+  return {
+    kind: "completion",
+    title: "Map:GTA VI: 100% Completion",
+    json: mapPage(layers, locations, districts, repoUrl, true),
+  };
+}
+
+/**
+ * gta.wiki articles that hold a generated block: the interactive map and a table of every location.
+ * The block sits between SECTION_START and SECTION_END; scripts/sync-wiki.ts replaces only that block,
+ * so the article's own text, written by editors, is never touched.
+ */
+export const ARTICLES: { title: string; kind: string; type?: RegExp }[] = [
+  { title: "Payday Loans", kind: "payday" },
+  { title: "Bank Jobs", kind: "bank", type: /^bank$/i }, // the bank kind also holds ATMs
+  { title: "Gang Operations", kind: "gang", type: /^gang operation$/i }, // and compounds
+  { title: "Stick Ups", kind: "store" },
+  { title: "Underwater Discoveries", kind: "underwater" },
+  { title: "Unique Races", kind: "race" },
+];
+
+export const SECTION_START =
+  "<!-- Open GTA 6 Map: from here to the end marker is updated from https://github.com/fbritoferreira/gta6 (CC BY 4.0). Edit the text outside it. -->";
+export const SECTION_END = "<!-- Open GTA 6 Map: end -->";
+
+/** Splits "Text.; Security: High; Take value: $1" into wiki lines. */
+const details = (d = "") =>
+  d
+    .split(";")
+    .map((p) => plain(p.trim()))
+    .filter(Boolean)
+    .map((p) => p.replace(/^([A-Z][\w ]{1,20}):\s*/, "'''$1:''' "))
+    .join("<br/>");
+
+/** The generated block for one article, markers included. */
+export function buildSection(a: (typeof ARTICLES)[number], locations: Location[], districts: Outline[]) {
+  const rows = locations.filter((l) => l.kind === a.kind && (!a.type || a.type.test(l.type ?? "")));
+  // The wiki draws GTA VI maps on its own Leonida tiles through {{LeonidaDayMap}}, one pin per unnamed
+  // parameter. Its parser splits a pin on "x:", "y:", "title:" and the like, and the template call on "|" and
+  // "=", so those characters are dropped from the pin text.
+  const pinText = (s: string) => plain(s).replace(/[:=]/g, "");
+  const pins = rows.map((l) => {
+    const { gx, gy } = toGame(l.x, l.y);
+    const where = districtAt(l.x, l.y, districts) ?? "Leonida";
+    return `|x:${gx}, y:${gy}, title:${pinText(l.name)}, description:${pinText(where)}`;
+  });
+  const out = [
+    SECTION_START,
+    "==Interactive Map==",
+    "{{LeonidaDayMap",
+    "|width=100%",
+    "|height=600",
+    ...pins,
+    "}}",
+    "",
+  ];
+  out.push(
+    "==Locations==",
+    `${rows.length} locations recorded on Open GTA 6 Map.<ref>[https://fbritoferreira.github.io/gta6/ Open GTA 6 Map], data under CC BY 4.0.</ref>`,
+    '{| class="wikitable sortable"',
+    "! Name",
+    "! Area",
+    "! Details",
+    '! style="width:300px;" | Location',
+  );
+  for (const l of rows) {
+    const district = districtAt(l.x, l.y, districts);
+    const { gx, gy } = toGame(l.x, l.y);
+    out.push(
+      "|-",
+      `|${plain(l.name)}`,
+      `|${district ? `[[${district}]]` : "[[State of Leonida|Leonida]]"}`,
+      `|${details(l.description)}`,
+      `|{{LeonidaDayMap|x:${gx}, y:${gy}|width=300|height=200|zoom=3}}`,
+    );
+  }
+  out.push("|}", SECTION_END);
+  return out.join("\n");
+}
+
+/**
+ * The page with its block replaced by `section`. A page without both markers (new, or restructured by
+ * an editor) gets nothing back, so the sync leaves it alone.
+ */
+export function replaceSection(page: string, section: string): string | undefined {
+  const i = page.indexOf(SECTION_START);
+  const j = page.indexOf(SECTION_END);
+  if (i < 0 || j < i) return undefined;
+  return page.slice(0, i) + section + page.slice(j + SECTION_END.length);
+}
+
+if (import.meta.main) {
+  const read = <T>(path: string) => JSON.parse(readFileSync(path, "utf8")) as T;
+  const repoUrl = `https://github.com/${process.env.GITHUB_REPOSITORY ?? "fbritoferreira/gta6"}`;
+  const kinds = read<{ kinds: Kind[] }>("public/data/categories.json").kinds;
+  const locations = read<Location[]>("public/data/locations.json");
+  const districts = read<Outline[]>("public/data/districts.json");
+  const maps = [
+    ...buildWikiMaps(kinds, locations, districts, repoUrl),
+    buildCompletionMap(kinds, locations, districts, repoUrl),
+  ];
+  mkdirSync("dist/wiki/maps", { recursive: true });
+  mkdirSync("dist/wiki/articles", { recursive: true });
+  const articles = ARTICLES.map((a, i) => ({
+    title: a.title,
+    path: `articles/${i + 1}.wiki`,
+    text: buildSection(a, locations, districts),
+  }));
+  for (const a of articles) writeFileSync(`dist/wiki/${a.path}`, a.text + "\n");
+  for (const m of maps) writeFileSync(`dist/wiki/maps/${m.kind}.json`, JSON.stringify(m.json, null, "\t") + "\n");
+  const index = {
+    note: "GloopMaps pages and article blocks for gta.wiki; scripts/sync-wiki.ts publishes them.",
+    maps: maps.map((m) => ({ title: m.title, path: `maps/${m.kind}.json`, markers: m.json.markers.length })),
+    articles: articles.map((a) => ({ title: a.title, path: a.path })),
+  };
+  writeFileSync("dist/wiki/index.json", JSON.stringify(index, null, 2) + "\n");
+  console.log(`wiki export: ${maps.length} maps, ${index.maps.reduce((n, m) => n + m.markers, 0)} markers`);
+}
