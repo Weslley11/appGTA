@@ -37,6 +37,7 @@ export function createAppState(data: Data) {
   const [found, setFound] = createSignal(new Set(store.get<string[]>("found", [])));
   const [panelOpen, setPanelOpen] = createSignal(!init.embed && innerWidth >= 800);
   const [embedOpen, setEmbedOpen] = createSignal(false);
+  const [viewMode, setViewMode] = createSignal<"map" | "platinum">("map");
   const [map, setMap] = createSignal<MapController>();
   const [moves, setMoves] = createSignal(0); // bumps on every pan and zoom, so view-dependent things follow
   // Progress links: the trackable ids in the order the link's bits follow, and any link we were opened with.
@@ -105,6 +106,8 @@ export function createAppState(data: Data) {
     setPanelOpen,
     embedOpen,
     setEmbedOpen,
+    viewMode,
+    setViewMode,
     map,
     setMap,
     moves,

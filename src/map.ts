@@ -382,7 +382,17 @@ export async function createMap(o: MapOptions) {
       },
     },
     layers: [
-      { id: "base", type: "raster", source: "base" },
+      {
+        id: "base",
+        type: "raster",
+        source: "base",
+        paint: {
+          "raster-fade-duration": 0,
+          "raster-resampling": "linear",
+          "raster-contrast": 0.08,
+          "raster-saturation": 0.08,
+        },
+      },
       {
         id: "district-fill",
         type: "fill",
@@ -458,6 +468,10 @@ export async function createMap(o: MapOptions) {
       : { bounds: firstBounds, fitBoundsOptions: { padding: { left: o.panelWidth(), top: 0, right: 0, bottom: 0 } } }),
     minZoom: toMapZoom(-1),
     maxZoom: toMapZoom(7),
+    fadeDuration: 0,
+    refreshExpiredTiles: false,
+    maxTileCacheSize: 256,
+    crossSourceCollisions: false,
     renderWorldCopies: false,
     dragRotate: false,
     pitchWithRotate: false,

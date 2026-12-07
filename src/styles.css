@@ -967,3 +967,41 @@ dialog .row input[type="checkbox"] {
     -webkit-backdrop-filter: none;
   }
 }
+
+/* Guide tabs and local platinum checklist */
+.view-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 0 18px 10px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(9, 19, 33, 0.7);
+}
+.view-tabs button { min-height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--haze); cursor: pointer; font-weight: 650; }
+.view-tabs button:hover { color: var(--bone); }
+.view-tabs button.active { color: var(--gulf); background: var(--bone); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.platinum { padding: 0 18px 18px; }
+.platinum-hero { display: flex; align-items: center; gap: 12px; padding: 12px 0 14px; }
+.platinum-medal { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border: 1px solid rgba(255, 200, 107, 0.42); border-radius: 50%; color: #ffe5a8; background: radial-gradient(circle at 35% 25%, #fff5c9, #e7a852 45%, #9e5c2d 100%); box-shadow: 0 0 22px rgba(255, 180, 83, 0.28); font-size: 23px; }
+.platinum h2 { margin: 2px 0 3px; font-size: 21px; font-weight: 700; }
+.platinum-hero p { margin: 0; color: var(--haze); font-size: 12px; line-height: 1.35; }
+.trophy-progress { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(245, 239, 230, 0.04); }
+.trophy-progress-top, .trophy-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.trophy-progress-top span { color: var(--teal); font-weight: 700; }
+.trophy-progress-track { height: 7px; margin-top: 9px; overflow: hidden; border-radius: 99px; background: rgba(245, 239, 230, 0.12); }
+.trophy-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--sunset); transition: width 0.2s ease; }
+.trophy-summary { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 11px 0; color: var(--haze); font-size: 11px; }
+.trophy-dot { margin-right: 3px; font-style: normal; }.platinum-dot { color: #ffe7aa; }.gold-dot { color: #ffc86b; }.silver-dot { color: #c9d2df; }.bronze-dot { color: #c98558; }
+.trophy-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }.trophy-search { grid-column: 1 / -1; }
+.trophy-search input, .trophy-filters select { width: 100%; min-height: 36px; border: 1px solid var(--line); border-radius: 9px; background: var(--deep); color: var(--bone); padding: 8px 10px; }.trophy-filters select { color: var(--haze); }
+.trophy-actions { padding: 10px 0 5px; color: var(--haze); font-size: 12px; }.trophy-actions .btn { padding: 5px 8px; font-size: 11px; }
+.trophy-list { display: grid; gap: 6px; }
+.trophy-card { display: flex; align-items: flex-start; gap: 9px; padding: 9px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: rgba(9, 19, 33, 0.42); transition: border-color 0.15s, background 0.15s; }
+.trophy-card:hover { border-color: rgba(63, 224, 208, 0.38); background: rgba(63, 224, 208, 0.05); }.trophy-card.done { border-color: rgba(63, 224, 208, 0.35); background: rgba(63, 224, 208, 0.08); }
+.trophy-card input { width: 17px; height: 17px; flex: none; margin: 3px 0 0; accent-color: var(--teal); }
+.trophy-icon { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 50%; color: var(--deep); font-size: 11px; }.trophy-icon.platinum { color: #fff1bd; background: linear-gradient(135deg, #fff, #e8a83e); }.trophy-icon.gold { color: #fff0a8; background: #c9872d; }.trophy-icon.silver { color: #eff5ff; background: #8595ab; }.trophy-icon.bronze { color: #ffe1c6; background: #9c5b39; }
+.trophy-copy { min-width: 0; }.trophy-copy strong { display: block; font-size: 13px; line-height: 1.25; }.trophy-copy small { display: block; margin-top: 3px; color: var(--haze); font-size: 11px; line-height: 1.3; }.trophy-copy em { display: block; margin-top: 4px; color: var(--teal); font-size: 10px; font-style: normal; }.trophy-card.done .trophy-copy strong { text-decoration: line-through; text-decoration-color: var(--teal); }
+.trophy-empty { padding: 20px 0; text-align: center; color: var(--haze); }.trophy-note { margin: 12px 0 0; color: var(--haze); font-size: 10.5px; line-height: 1.35; }
+@media (max-width: 520px) { .view-tabs { margin-left: 14px; margin-right: 14px; }.platinum { padding-left: 14px; padding-right: 14px; } }
