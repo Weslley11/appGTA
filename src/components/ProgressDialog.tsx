@@ -29,33 +29,33 @@ export function ProgressDialog() {
         when={app.progressOffer()?.ok}
         fallback={
           <>
-            <h3 id="progress-title">This progress link can't be read</h3>
+            <h3 id="progress-title">Não foi possível ler este link de progresso</h3>
             <p>
               {outdated()
-                ? "It was made with an older version of the map data. Open the map on the other device and copy a new link."
-                : "It looks incomplete. Copy the whole link again."}
+                ? "Ele foi criado com uma versão antiga dos dados do mapa. Abra o mapa no outro aparelho e copie um link novo."
+                : "Parece incompleto. Copie o link inteiro de novo."}
             </p>
             <div class="row">
               <button class="btn primary" type="button" onClick={() => app.dismissProgress()}>
-                Close
+                Fechar
               </button>
             </div>
           </>
         }
       >
-        <h3 id="progress-title">Load progress from this link?</h3>
+        <h3 id="progress-title">Carregar o progresso deste link?</h3>
         <p>
-          The link has {offered()} found. This device has {app.found().size}.
+          Encontrados no link: {offered()}. Neste aparelho: {app.found().size}.
         </p>
         <div class="row">
           <button class="btn primary" type="button" onClick={() => app.takeProgress("replace")}>
-            Replace mine
+            Substituir o meu
           </button>
           <button class="btn" type="button" onClick={() => app.takeProgress("add")}>
-            Add to mine
+            Somar ao meu
           </button>
           <button class="btn" type="button" onClick={() => app.dismissProgress()}>
-            Cancel
+            Cancelar
           </button>
         </div>
       </Show>

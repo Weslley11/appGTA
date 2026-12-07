@@ -26,6 +26,7 @@ export function Search() {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
       if (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
       e.preventDefault();
+      app.setPage("map");
       app.setPanelOpen(true);
       input.focus();
     };
@@ -38,34 +39,34 @@ export function Search() {
     const r = results();
     return [
       {
-        name: "Districts",
+        name: "Distritos",
         options: r.districts.map((d) => {
           const { got, total } = app.districtProgress(d.name);
           return {
             id: `district-${d.name}`,
             label: d.name,
-            detail: `Show only this district, ${total ? `${got} of ${total} found` : `${d.count} locations`}`,
+            detail: `Mostrar só este distrito, ${total ? `${got} de ${total} encontrados` : `${d.count} locais`}`,
             pin: true,
             run: () => app.showDistrict(d.name),
           };
         }),
       },
       {
-        name: "Categories",
+        name: "Categorias",
         options: r.categories.map((c) => ({
           id: `kind-${c.kind}`,
           label: c.name,
-          detail: `Show only these, ${c.count} on the map`,
+          detail: `Mostrar só estes, ${c.count} no mapa`,
           icon: app.map()?.kindIcon(c.kind),
           run: () => app.showOnly(c.kind),
         })),
       },
       {
-        name: "Locations",
+        name: "Locais",
         options: r.items.map((it) => ({
           id: `item-${it.id}`,
           label: it.name,
-          detail: [it.type || app.data.catBy[it.kind].name, it.district, app.found().has(it.id) && "found"]
+          detail: [it.type || app.data.catBy[it.kind].name, it.district, app.found().has(it.id) && "encontrado"]
             .filter(Boolean)
             .join(", "),
           icon: app.map()?.itemIcon(it),
@@ -100,12 +101,12 @@ export function Search() {
           aria-keyshortcuts="/"
           type="search"
           role="combobox"
-          aria-label="Search the map"
+          aria-label="Pesquisar no mapa"
           aria-autocomplete="list"
           aria-controls="results"
           aria-expanded={options().length > 0 ? "true" : "false"}
           aria-activedescendant={options().length ? optionId(Math.min(active(), options().length - 1)) : undefined}
-          placeholder="Search places, districts, cards..."
+          placeholder="Pesquisar locais, distritos, cartas..."
           autocomplete="off"
           value={query()}
           onInput={(e) => {
@@ -120,10 +121,10 @@ export function Search() {
       </div>
       <Show when={results().fuzzy && options().length > 0}>
         <p class="result-note" role="status">
-          Nothing matches “{query().trim()}” exactly. These are close.
+          Nada corresponde exatamente a “{query().trim()}”. Estes são parecidos.
         </p>
       </Show>
-      <div id="results" role="listbox" aria-label="Search results">
+      <div id="results" role="listbox" aria-label="Resultados da pesquisa">
         <For each={groups()}>
           {(group) => (
             <div role="group" aria-label={group.name} class="result-group">
@@ -157,13 +158,13 @@ export function Search() {
           )}
         </For>
         <Show when={results().more > 0}>
-          <p class="result-note">{results().more} more. Add a word to narrow it down.</p>
+          <p class="result-note">Mais {results().more}. Digite outra palavra para filtrar.</p>
         </Show>
       </div>
       <Show when={searching() && options().length === 0}>
         <p class="result-note" role="status">
-          No matches for “{query().trim()}”. Try a district like Key Lento, a category like hidden packages, or a
-          real-world place.
+          Nada encontrado para “{query().trim()}”. Tente um distrito como Key Lento, uma categoria como pacotes
+          escondidos ou um lugar do mundo real.
         </p>
       </Show>
     </>

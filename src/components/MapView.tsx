@@ -37,5 +37,5 @@ export function MapView() {
     ({ map }) => map?.foundChanged(),
   );
 
-  return <div id="map" ref={el} aria-label="Map of Leonida" />;
+  return <div id="map" ref={el} aria-label="Mapa de Leonida" />;
 }

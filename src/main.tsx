@@ -13,6 +13,6 @@ try {
   const data = await loadData();
   render(() => <App data={data} />, root);
 } catch (err) {
-  root.innerHTML = `<p class="load-error">The map data didn't load (${String(err).replace(/</g, "&lt;")}). Reload the page to try again.</p>`;
+  root.innerHTML = `<p class="load-error">Os dados do mapa não carregaram (${String(err).replace(/</g, "&lt;")}). Recarregue a página para tentar de novo.</p>`;
   throw err;
 }

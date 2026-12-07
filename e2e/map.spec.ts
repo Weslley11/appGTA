@@ -17,7 +17,7 @@ function watchErrors(page: Page) {
 
 test("loads the map, its tiles and the category list without errors", async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto("./");
+  await page.goto("./#mapa");
   await page.locator("#map[data-tiles]").waitFor();
   await expect(page.locator("#scroll .kind").first()).toBeAttached();
   expect(await page.locator("#scroll .kind").count()).toBeGreaterThan(30);
@@ -26,7 +26,7 @@ test("loads the map, its tiles and the category list without errors", async ({ p
 
 test("search focuses a location, and marking it found updates the count", async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto("./");
+  await page.goto("./#mapa");
   await mapReady(page);
   // Phones start with the panel slid off screen (still "visible" to Playwright), so check the class.
   const openPanel = async () => {
@@ -42,24 +42,24 @@ test("search focuses a location, and marking it found updates the count", async 
   await expect(page).toHaveURL(/view=/);
 
   const found = popup.locator(".found-btn");
-  await expect(found).toHaveText("Mark as found");
+  await expect(found).toHaveText("Marcar como encontrado");
   await found.click();
-  await expect(found).toHaveText("Found");
+  await expect(found).toHaveText("Encontrado");
   await expect(found).toHaveAttribute("aria-pressed", "true");
 
   // On phones the panel closes when a result is picked; open it again to read the count.
   if ((await page.locator("body").getAttribute("class"))?.includes("closed"))
     await page.locator(".ctl-filters").click();
-  await expect(page.locator(".kind", { hasText: "Collectible cards" }).locator(".count")).toHaveText(/^1 of /);
+  await expect(page.locator(".kind", { hasText: "Cartas colecionáveis" }).locator(".count")).toHaveText(/^1 de /);
   // Search results say so too.
   await page.locator("#q").fill("marquise");
-  await expect(page.locator("#results [role=option]").first()).toContainText(", found");
+  await expect(page.locator("#results [role=option]").first()).toContainText(", encontrado");
   expect(errors).toEqual([]);
 });
 
 test("search finds real-world places, districts and categories, and works from the keyboard", async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto("./");
+  await page.goto("./#mapa");
   await mapReady(page);
   const openPanel = async () => {
     if ((await page.locator("body").getAttribute("class"))?.includes("closed"))
@@ -71,28 +71,28 @@ test("search finds real-world places, districts and categories, and works from t
   await q.fill("ritz");
   await expect(page.locator("#results [role=option]", { hasText: "Vice Regal" })).toBeVisible();
 
-  await q.fill("hiden pakages");
-  await expect(page.locator(".result-note[role=status]")).toContainText("exactly");
-  await expect(page.locator("#results [role=group][aria-label=Categories] [role=option]")).toContainText(
-    "Hidden packages",
+  await q.fill("pacotes escondidso");
+  await expect(page.locator(".result-note[role=status]")).toContainText("exatamente");
+  await expect(page.locator("#results [role=group][aria-label=Categorias] [role=option]")).toContainText(
+    "Pacotes escondidos",
   );
 
   await q.fill("xyzzy");
-  await expect(page.locator(".result-note[role=status]")).toContainText("No matches");
+  await expect(page.locator(".result-note[role=status]")).toContainText("Nada encontrado");
 
   // Picking a district shows only the locations inside it, until the chip is cleared.
   await q.fill("key lento");
-  await expect(page.locator("#results [role=group][aria-label=Districts] [role=option]")).toContainText("Key Lento");
+  await expect(page.locator("#results [role=group][aria-label=Distritos] [role=option]")).toContainText("Key Lento");
   await q.press("Enter");
   await expect(page).toHaveURL(/district=Key\+Lento/);
   await openPanel();
-  const chip = page.locator(".chip-on", { hasText: "Only Key Lento" });
-  await expect(chip).toHaveText(/^Only Key Lento, 0 of [1-9]\d* found/);
+  const chip = page.locator(".chip-on", { hasText: "Só Key Lento" });
+  await expect(chip).toHaveText(/^Só Key Lento, 0 de [1-9]\d* encontrados/);
   await chip.click();
   await expect(page).not.toHaveURL(/district=/);
 
   await q.fill("waink scans");
-  await page.locator("#results [role=group][aria-label=Categories] [role=option]").first().click();
+  await page.locator("#results [role=group][aria-label=Categorias] [role=option]").first().click();
   await expect(page).toHaveURL(/kinds=[a-z-]+(&|$)/);
   expect(errors).toEqual([]);
 });
@@ -103,7 +103,7 @@ test("right-clicking the map offers a pre-filled missing-location report", async
   await mapReady(page);
   await page.locator("#map").click({ button: "right", position: { x: 700, y: 400 } });
   const link = page.locator(".maplibregl-popup:not(.tip) .maplibregl-popup-content a.btn");
-  await expect(link).toHaveText("Report a missing location");
+  await expect(link).toHaveText("Relatar local faltando");
   const url = new URL((await link.getAttribute("href"))!);
   expect(url.searchParams.get("template")).toBe("missing-location.yml");
   expect(url.searchParams.get("position")).toMatch(/^x [\d.]+, y [\d.]+$/);
@@ -113,7 +113,7 @@ test("embed mode starts with the panel closed and links to the full map", async 
   await page.goto("./?embed=1");
   await expect(page.locator("body")).toHaveClass(/embed/);
   await expect(page.locator("body")).toHaveClass(/closed/);
-  await expect(page.getByRole("link", { name: "Open full map" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Abrir mapa completo" })).toBeVisible();
 });
 
 test("publishes the asset index and the wiki export", async ({ request }) => {
@@ -139,7 +139,7 @@ test("keyboard users can reach on-screen locations through the In view list", as
   await page.goto("./?view=4/505/480");
   await mapReady(page);
   const summary = page.locator(".in-view summary");
-  await expect(summary).toContainText(/In view \(\d+\)/);
+  await expect(summary).toContainText(/Na tela \(\d+\)/);
   await summary.focus();
   await page.keyboard.press("Enter");
   const first = page.locator(".in-view li button").first();
@@ -174,26 +174,26 @@ test("progress moves to another device through a progress link", async ({ browse
   const a = await phone.newPage();
   await a.goto("./?id=hidden-package-001");
   await a.locator(".found-btn").click();
-  await expect(a.locator(".found-btn")).toHaveText("Found");
-  await a.getByRole("button", { name: "Share progress" }).click();
+  await expect(a.locator(".found-btn")).toHaveText("Encontrado");
+  await a.getByRole("button", { name: "Compartilhar progresso" }).click();
   const link = await a.evaluate(() => navigator.clipboard.readText());
   expect(link).toMatch(/\?progress=[a-z0-9]{6}\.[a-z0-9]+\.[A-Za-z0-9_-]+$/);
 
   const laptop = await browser.newContext({ baseURL });
   const b = await laptop.newPage();
   await b.goto(link);
-  const dialog = b.getByRole("dialog", { name: "Load progress from this link?" });
-  await expect(dialog).toContainText("The link has 1 found. This device has 0.");
-  await dialog.getByRole("button", { name: "Replace mine" }).click();
+  const dialog = b.getByRole("dialog", { name: "Carregar o progresso deste link?" });
+  await expect(dialog).toContainText("Encontrados no link: 1. Neste aparelho: 0.");
+  await dialog.getByRole("button", { name: "Substituir o meu" }).click();
   await expect(dialog).toBeHidden();
-  await expect(b.locator(".kind", { hasText: "Collectible cards" }).locator(".count")).toHaveText(/^1 of /);
+  await expect(b.locator(".kind", { hasText: "Cartas colecionáveis" }).locator(".count")).toHaveText(/^1 de /);
   await phone.close();
   await laptop.close();
 });
 
 test("a progress link from older map data says so instead of loading", async ({ page }) => {
   await page.goto("./?progress=zzzzzz.AAAA");
-  await expect(page.getByRole("dialog")).toContainText("older version of the map data");
+  await expect(page.getByRole("dialog")).toContainText("versão antiga dos dados do mapa");
 });
 
 test("after one visit the map opens with no connection", async ({ page, context }) => {
@@ -221,7 +221,7 @@ test("a district link opens on that district, with its found count", async ({ pa
   expect(zoom).toBeGreaterThanOrEqual(2); // the whole island fits at about 0.5
   if ((await page.locator("body").getAttribute("class"))?.includes("closed"))
     await page.locator(".ctl-filters").click();
-  await expect(page.locator(".chip-on")).toHaveText(/^Only Hamlet, 0 of [1-9]\d* found/);
+  await expect(page.locator(".chip-on")).toHaveText(/^Só Hamlet, 0 de [1-9]\d* encontrados/);
 });
 
 test("a place that is also a synced location shows once, with both sets of details", async ({ page }) => {
@@ -229,14 +229,14 @@ test("a place that is also a synced location shows once, with both sets of detai
   await page.goto("./?id=L1488");
   await mapReady(page);
   const popup = page.locator(".maplibregl-popup:not(.tip) .maplibregl-popup-content");
-  await expect(popup).toContainText("Real life:");
-  await expect(popup.locator(".pop-report", { hasText: "real-world spot" })).toBeVisible();
+  await expect(popup).toContainText("Na vida real:");
+  await expect(popup.locator(".pop-report", { hasText: "lugar real" })).toBeVisible();
   await expect(page.locator(".maplibregl-popup:not(.tip)")).toHaveCount(1);
 });
 
 test("pressing / jumps to the search box", async ({ page, isMobile }) => {
   test.skip(isMobile, "a keyboard shortcut");
-  await page.goto("./");
+  await page.goto("./#mapa");
   await mapReady(page);
   await page.locator("#map").click({ position: { x: 600, y: 400 } });
   await page.keyboard.press("/");
@@ -247,20 +247,20 @@ test("pressing / jumps to the search box", async ({ page, isMobile }) => {
 test("a category group collapses from its heading, and Show all / Hide all sit outside the toggle", async ({
   page,
 }) => {
-  await page.goto("./");
+  await page.goto("./#mapa");
   await mapReady(page);
   if ((await page.locator("body").getAttribute("class"))?.includes("closed"))
     await page.locator(".ctl-filters").click();
-  const toggle = page.getByRole("button", { name: "Collectibles" });
+  const toggle = page.getByRole("button", { name: "Colecionáveis" });
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator(".kind", { hasText: "Hidden packages" })).toBeVisible();
+  await expect(page.locator(".kind", { hasText: "Pacotes escondidos" })).toBeVisible();
   // The chevron points down while open (a leftover <details> rule once rotated it).
   await expect(toggle.locator(".chev")).toHaveCSS("transform", "none");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  await expect(page.locator(".kind", { hasText: "Hidden packages" })).toBeHidden();
+  await expect(page.locator(".kind", { hasText: "Pacotes escondidos" })).toBeHidden();
   // Show all / Hide all still work while the group is collapsed, and don't toggle it.
-  await page.locator(".group", { has: toggle }).getByRole("button", { name: "Hide all" }).click();
+  await page.locator(".group", { has: toggle }).getByRole("button", { name: "Ocultar todos" }).click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(page).toHaveURL(/kinds=/);
 });
@@ -269,12 +269,12 @@ test("Next nearby jumps to the closest unfound location of the same category", a
   await page.goto("./?id=meteorite-001");
   await mapReady(page);
   const popup = page.locator(".maplibregl-popup:not(.tip) .maplibregl-popup-content");
-  await expect(popup.locator(".pop-kind")).toContainText(/meteorite/i);
+  await expect(popup.locator(".pop-kind")).toContainText(/meteorit/i);
   await expect(page).toHaveURL(/view=/);
   const before = new URL(page.url()).searchParams.get("view");
-  await popup.getByRole("button", { name: "Next nearby" }).click();
+  await popup.getByRole("button", { name: "Próximo por perto" }).click();
   await expect(page.locator(".maplibregl-popup:not(.tip)")).toHaveCount(1); // the old one is gone, not just fading
-  await expect(popup.locator(".pop-kind")).toContainText(/meteorite/i);
+  await expect(popup.locator(".pop-kind")).toContainText(/meteorit/i);
   // Most meteorites share a name, so check the map moved to another one.
   await expect.poll(() => new URL(page.url()).searchParams.get("view")).not.toBe(before);
 });
@@ -294,4 +294,25 @@ test("an old ?view= link opens centred on the same spot", async ({ page }) => {
     expect(Math.abs(x - gx)).toBeLessThan(40);
     expect(Math.abs(y - gy)).toBeLessThan(40);
   }
+});
+
+test("opens on the Central hub, and the nav moves between the hub, the map and the trophies", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("./");
+  await expect(page.getByRole("heading", { name: "Central GTA VI" })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Seções do guia" });
+  await nav.getByRole("link", { name: "Platina" }).click();
+  await expect(page).toHaveURL(/#platina$/);
+  await expect(page.getByRole("heading", { name: "Rumo à Platina" })).toBeVisible();
+  const first = page.locator(".trophy-card").first();
+  await first.click();
+  await expect(page.locator(".trophy-progress-top strong")).toHaveText("1 de 55 troféus");
+  await nav.getByRole("link", { name: "Central" }).click();
+  await expect(page.locator(".stat", { hasText: "Troféus" })).toContainText("1 de 55");
+  await page.getByRole("button", { name: "Abrir o mapa" }).click();
+  await expect(page).toHaveURL(/#mapa$/);
+  await mapReady(page);
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "Central GTA VI" })).toBeVisible();
+  expect(errors).toEqual([]);
 });

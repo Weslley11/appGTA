@@ -4,8 +4,8 @@ import { useApp } from "../state";
 import { copy } from "../copy";
 
 const STYLES: { value: Style; label: string }[] = [
-  { value: "night", label: "Night" },
-  { value: "day", label: "Day" },
+  { value: "night", label: "Noite" },
+  { value: "day", label: "Dia" },
 ];
 
 /** Base map switch plus the district and found toggles. */
@@ -13,11 +13,11 @@ export function MapOptions() {
   const app = useApp();
   const progress = (name: string) => {
     const p = app.districtProgress(name);
-    return `${p.got} of ${p.total} found`;
+    return `${p.got} de ${p.total} encontrados`;
   };
   return (
     <div class="bar">
-      <div class="seg" role="radiogroup" aria-label="Base map">
+      <div class="seg" role="radiogroup" aria-label="Estilo do mapa">
         <For each={STYLES}>
           {(s) => (
             <label>
@@ -38,22 +38,22 @@ export function MapOptions() {
           <button
             class="chip chip-on"
             type="button"
-            aria-label={`Showing only ${name()}, ${progress(name())}. Show all districts`}
+            aria-label={`Mostrando só ${name()}, ${progress(name())}. Mostrar todos os distritos`}
             onClick={app.allDistricts}
           >
-            Only {name()}, {progress(name())} <span aria-hidden="true">×</span>
+            Só {name()}, {progress(name())} <span aria-hidden="true">×</span>
           </button>
         )}
       </Show>
-      <Chip label="Districts" name="labels" checked={app.labels()} onChange={app.setLabels} />
-      <Chip label="Hide found" name="hidefound" checked={app.hideFound()} onChange={app.setHideFound} />
+      <Chip label="Distritos" name="labels" checked={app.labels()} onChange={app.setLabels} />
+      <Chip label="Ocultar encontrados" name="hidefound" checked={app.hideFound()} onChange={app.setHideFound} />
       <button
         class="chip share-progress"
         type="button"
-        title="Copy a link that carries your found list to another device"
+        title="Copia um link que leva seus encontrados para outro aparelho"
         onClick={(e) => void copy(app.progressLink(), e.currentTarget)}
       >
-        Share progress
+        Compartilhar progresso
       </button>
     </div>
   );

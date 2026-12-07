@@ -2,6 +2,7 @@ import { createSignal, For } from "solid-js";
 import type { Kind } from "../data";
 import { useApp } from "../state";
 import { ChevronIcon } from "./icons";
+import { groupName } from "../i18n";
 
 /** The legend: one collapsible group per category group, each row a show/hide toggle. */
 export function CategoryList() {
@@ -28,15 +29,15 @@ function CategoryGroup(props: { group: string }) {
             aria-controls={id()}
             onClick={() => setOpen((o) => !o)}
           >
-            {props.group}
+            {groupName(props.group)}
             <ChevronIcon />
           </button>
         </h2>
         <button type="button" onClick={() => app.showGroup(props.group, true)}>
-          Show all
+          Mostrar todos
         </button>
         <button type="button" onClick={() => app.showGroup(props.group, false)}>
-          Hide all
+          Ocultar todos
         </button>
       </div>
       <div id={id()} hidden={!open()}>
@@ -64,7 +65,7 @@ function CategoryRow(props: { kind: Kind }) {
       <img src={app.map()?.kindIcon(props.kind.key)} alt="" />
       <span class="name">{props.kind.name}</span>
       <span class="count">
-        {props.kind.pinnable ? `${app.foundByKind()[props.kind.key] ?? 0} of ${total()}` : total()}
+        {props.kind.pinnable ? `${app.foundByKind()[props.kind.key] ?? 0} de ${total()}` : total()}
       </span>
     </label>
   );
