@@ -8,7 +8,7 @@ export function Brand() {
         <h1 class="wordmark">GTA VI</h1>
         <p class="tagline">Central de mapas e guias de Leonida</p>
       </div>
-      <button class="icon-btn" type="button" aria-label="Hide panel" onClick={() => app.setPanelOpen(false)}>
+      <button class="icon-btn" type="button" aria-label="Fechar painel" onClick={() => app.setPanelOpen(false)}>
         ×
       </button>
       <div class="brand-cover" role="img" aria-label="Mapa ilustrado de Leonida com marcadores de locais">

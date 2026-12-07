@@ -1,5 +1,6 @@
 import { districtAt } from "./geo";
 import { mergePlaces } from "./merge";
+import { KIND_PT } from "./i18n";
 export type Kind = { key: string; name: string; colour: string; icon: string; group: string; pinnable: boolean };
 export type Item = {
   id: string;
@@ -92,6 +93,7 @@ export async function loadData() {
     json<District[]>("data/districts.json"),
     json<string[]>("icons/pins/index.json").catch(() => []),
   ]);
+  cats.kinds = cats.kinds.map((k) => ({ ...k, name: KIND_PT[k.key] ?? k.name }));
   const catBy: Record<string, Kind> = Object.fromEntries(cats.kinds.map((k) => [k.key, k]));
   const pinNames = new Set(pinList);
   const { items: all, merged } = mergePlaces(locations, places);

@@ -21,16 +21,16 @@ export function InView() {
     <details class="group in-view">
       <summary class="group-head">
         <h2>
-          In view <span class="count">({list().total})</span>
+          Na tela <span class="count">({list().total})</span>
         </h2>
         <ChevronIcon />
       </summary>
       <Show when={list().total > LIMIT}>
         <p class="hint">
-          The {LIMIT} nearest the centre of {list().total}. Zoom in to narrow it down.
+          Os {LIMIT} mais perto do centro, de {list().total}. Aproxime para filtrar.
         </p>
       </Show>
-      <ul aria-label="Locations on the map">
+      <ul aria-label="Locais no mapa">
         <For each={list().items}>{(it) => <InViewRow item={it} />}</For>
       </ul>
     </details>
@@ -48,7 +48,7 @@ function InViewRow(props: { item: Item }) {
           {props.item.name}
           <small>
             {props.item.type || app.data.catBy[props.item.kind].name}
-            {done() ? ", found" : ""}
+            {done() ? ", encontrado" : ""}
           </small>
         </span>
       </button>

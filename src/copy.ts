@@ -3,11 +3,11 @@ export async function copy(text: string, btn: HTMLElement) {
   try {
     await navigator.clipboard.writeText(text);
     const label = btn.textContent;
-    btn.textContent = "Copied";
+    btn.textContent = "Copiado";
     setTimeout(() => {
       btn.textContent = label;
     }, 1500);
   } catch {
-    prompt("Copy this:", text);
+    prompt("Copie isto:", text);
   }
 }

@@ -4,6 +4,13 @@ import type { MapController } from "./map";
 import { readUrl, writeUrl, type Filters, type Style } from "./url";
 import { decodeProgress, encodeProgress, trackableIds, type Decoded } from "./progress";
 
+/** The three screens: the hub, the map, and the trophy checklist. Each has its own address (#mapa...). */
+export type Page = "central" | "map" | "platinum";
+const PAGE_HASH: Record<Page, string> = { central: "#central", map: "#mapa", platinum: "#platina" };
+const pageFromHash = (hash: string): Page | undefined =>
+  (Object.keys(PAGE_HASH) as Page[]).find((p) => PAGE_HASH[p] === hash);
+const TROPHY_KEY = "gta6-trophies";
+
 export const BASE = location.origin + location.pathname;
 
 const store = {
@@ -37,7 +44,16 @@ export function createAppState(data: Data) {
   const [found, setFound] = createSignal(new Set(store.get<string[]>("found", [])));
   const [panelOpen, setPanelOpen] = createSignal(!init.embed && innerWidth >= 800);
   const [embedOpen, setEmbedOpen] = createSignal(false);
-  const [viewMode, setViewMode] = createSignal<"map" | "platinum">("map");
+  // Opens on the hub, unless the address asks for a page or points at something on the map.
+  const linked = init.embed || !!init.id || !!init.progress || !!init.filters.district || location.search.length > 1;
+  const [page, setPageSignal] = createSignal<Page>(pageFromHash(location.hash) ?? (linked ? "map" : "central"));
+  addEventListener("hashchange", () => {
+    const p = pageFromHash(location.hash);
+    if (p) setPageSignal(p);
+  });
+  const [trophies, setTrophies] = createSignal(
+    new Set(store.get<unknown[]>(TROPHY_KEY, []).filter((t): t is string => typeof t === "string")),
+  );
   const [map, setMap] = createSignal<MapController>();
   const [moves, setMoves] = createSignal(0); // bumps on every pan and zoom, so view-dependent things follow
   // Progress links: the trackable ids in the order the link's bits follow, and any link we were opened with.
@@ -106,8 +122,26 @@ export function createAppState(data: Data) {
     setPanelOpen,
     embedOpen,
     setEmbedOpen,
-    viewMode,
-    setViewMode,
+    page,
+    pageHash: (p: Page) => PAGE_HASH[p],
+    /** Moves to a page and adds it to the history, so the phone's back button returns. */
+    setPage(p: Page) {
+      if (p === untrack(page)) return;
+      setPageSignal(p);
+      history.pushState(null, "", `${location.pathname}${location.search}${PAGE_HASH[p]}`);
+      scrollTo(0, 0);
+    },
+    trophies,
+    toggleTrophy(id: string) {
+      const next = new Set(untrack(trophies));
+      if (!next.delete(id)) next.add(id);
+      setTrophies(next);
+      store.set(TROPHY_KEY, [...next]);
+    },
+    clearTrophies() {
+      setTrophies(new Set<string>());
+      store.set(TROPHY_KEY, []);
+    },
     map,
     setMap,
     moves,
@@ -142,20 +176,30 @@ export function createAppState(data: Data) {
           else next.delete(k.key);
         }
       }),
+    /** From the hub: only one group's categories, on the map. */
+    openGroup(group: string) {
+      setKinds(new Set(data.shownKinds.filter((k) => k.group === group).map((k) => k.key)));
+      setDistrict(undefined);
+      setPageSignal("map");
+      history.pushState(null, "", `${location.pathname}${location.search}${PAGE_HASH.map}`);
+    },
     /** Zooms to a location. Before the map has loaded, it is remembered and shown once the map is ready. */
     /** Search: show only one category and fit the map to it. */
     showOnly(kind: string) {
+      setPageSignal("map");
       setKinds(new Set([kind]));
       if (innerWidth < 800) setPanelOpen(false);
       untrack(map)?.showKind(kind);
     },
     /** Shows only the locations inside one district and flies to it. */
     showDistrict(name: string) {
+      setPageSignal("map");
       setDistrict(name);
       if (innerWidth < 800) setPanelOpen(false);
       untrack(map)?.showDistrict(name);
     },
     focus(id: string, readyMap?: MapController) {
+      setPageSignal("map");
       const it = itemById.get(data.merged.get(id) ?? id);
       if (!it) return;
       editKinds((next) => next.add(it.kind));
