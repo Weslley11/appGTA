@@ -1,6 +1,8 @@
 name: Pages
 
 on:
+  # Lets you run the deploy by hand from Actions → Pages → Run workflow.
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -62,22 +64,13 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium && pnpm test:e2e
 
       - name: Deploy main
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: dist
           branch: gh-pages
           clean-exclude: pr-preview/
           force: false
-
-      # Push changed Map:GTA VI pages and the map image to gta.wiki (scripts/sync-wiki.ts).
-      # Skips itself until the WIKI_BOT_USER / WIKI_BOT_PASSWORD secrets exist.
-      - name: Sync gta.wiki maps
-        if: github.event_name == 'push'
-        run: pnpm sync:wiki
-        env:
-          WIKI_BOT_USER: ${{ secrets.WIKI_BOT_USER }}
-          WIKI_BOT_PASSWORD: ${{ secrets.WIKI_BOT_PASSWORD }}
 
       # GitHub only reads .nojekyll at the site root (deployed from main). The preview action
       # removes a closed PR's folder but skips dotfiles, so a copy here would be left behind.
