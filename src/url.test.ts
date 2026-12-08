@@ -7,18 +7,24 @@ const defaults = ["card", "bank"];
 describe("readUrl", () => {
   it("falls back to defaults for an empty query", () => {
     const r = readUrl("", known, defaults);
-    expect(r.filters).toEqual({ style: "night", kinds: new Set(defaults), labels: true, hideFound: false });
+    expect(r.filters).toEqual({
+      style: "oficial",
+      kinds: new Set(defaults),
+      labels: true,
+      hideFound: false,
+      enter: false,
+    });
     expect(r.view).toBeUndefined();
     expect(r.embed).toBe(false);
   });
 
   it("reads every parameter", () => {
     const r = readUrl(
-      "?style=day&kinds=shop&labels=0&hidefound=1&view=3/500.5/480&id=bank-001&embed=1",
+      "?style=day&kinds=shop&labels=0&hidefound=1&entrar=1&view=3/500.5/480&id=bank-001&embed=1",
       known,
       defaults,
     );
-    expect(r.filters).toEqual({ style: "day", kinds: new Set(["shop"]), labels: false, hideFound: true });
+    expect(r.filters).toEqual({ style: "day", kinds: new Set(["shop"]), labels: false, hideFound: true, enter: true });
     expect(r.view).toEqual({ zoom: 3, x: 500.5, y: 480 });
     expect(r.id).toBe("bank-001");
     expect(r.embed).toBe(true);
@@ -42,7 +48,7 @@ describe("writeUrl", () => {
   });
 
   it("round-trips through readUrl", () => {
-    const query = "?style=day&kinds=shop&labels=0&hidefound=1&view=2.5/12.3/45.6";
+    const query = "?style=day&kinds=shop&labels=0&hidefound=1&entrar=1&view=2.5/12.3/45.6";
     const r = readUrl(query, known, defaults);
     const again = readUrl(`?${writeUrl(r.filters, defaults, r.view)}`, known, defaults);
     expect(again.filters).toEqual(r.filters);
@@ -50,7 +56,13 @@ describe("writeUrl", () => {
   });
 
   it("ignores kind order when comparing with the defaults", () => {
-    const f = { style: "night" as const, kinds: new Set(["bank", "card"]), labels: true, hideFound: false };
+    const f = {
+      style: "night" as const,
+      kinds: new Set(["bank", "card"]),
+      labels: true,
+      hideFound: false,
+      enter: false,
+    };
     expect(writeUrl(f, defaults).has("kinds")).toBe(false);
   });
 });

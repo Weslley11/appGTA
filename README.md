@@ -47,6 +47,22 @@ working after a data sync adds locations (they start unfound); if earlier entrie
 instead of marking the wrong locations (`src/progress.ts`). There are no accounts and
 nothing is sent to a server.
 
+## Base maps
+
+Three styles, picked under **Filtros**:
+
+- **Oficial** (default): Rockstar's printable Leonida poster cut into tiles (`public/tiles/oficial/`,
+  `scripts/tiles/poster_tiles.py`). The poster sits on the map at 12 px per map unit.
+- **Noite** and **Dia**: a vector map drawn on the GPU from `public/data/basemap.json` and
+  `basemap-buildings.json` (`pnpm basemap`), so streets and buildings stay sharp at every zoom. Streets,
+  built-up ground and parks are traced from the poster (`scripts/tiles/streets.py`), buildings too
+  (`scripts/tiles/buildings.py`, about 3,000 footprints).
+
+**Onde dá para entrar** lights up, in green, the buildings the poster draws in its darker blue (the game's
+own map uses dark blue for buildings you can go into) and shows only the places you can enter. For places,
+"can go in" is a rule of thumb by type (`src/interiors.ts`); a tap in the popup corrects it, kept in the browser.
+There is no complete public list of interiors, so treat both as a guide, not a fact.
+
 ## Use the data
 
 Every file in [`public/`](public) is published at the same path on the site, so the URL for any file is the site

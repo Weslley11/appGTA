@@ -1,0 +1,237 @@
+// The vector base map (data/basemap.json, from scripts/build-basemap.ts): water, land, parks, built-up
+// ground, buildings, railways and roads drawn by the GPU, so streets and buildings stay sharp at every
+// zoom. "Oficial" shows Rockstar's poster as raster tiles instead and keeps only the building outlines
+// for "where can I go in". Zooms here are MapLibre's: map zoom = Leaflet zoom + 4 (coords.ts).
+import type { ExpressionSpecification, LayerSpecification, Map as GLMap } from "maplibre-gl";
+import type { Style } from "./url";
+
+type Palette = {
+  water: string;
+  shallow: string;
+  land: string;
+  sand: string;
+  urban: string;
+  paved: string;
+  park: string;
+  building: string;
+  buildingIn: string;
+  buildingLine: string;
+  shadow: string;
+  rail: string;
+  casing: string;
+  minor: string;
+  street: string;
+  main: string;
+  highway: string;
+};
+const NIGHT: Palette = {
+  water: "#06101f",
+  shallow: "#0b1d34",
+  land: "#26344f",
+  sand: "#4a4538",
+  urban: "#2c3a57",
+  paved: "#28354f",
+  park: "#173b37",
+  building: "#33466a",
+  buildingIn: "#3f6aa8",
+  buildingLine: "#5a7cb8",
+  shadow: "#0c1424",
+  rail: "#8b5566",
+  casing: "#0e1626",
+  minor: "#34445f",
+  street: "#4b5d7e",
+  main: "#8496b8",
+  highway: "#e9b949",
+};
+const DAY: Palette = {
+  water: "#7cc8e0",
+  shallow: "#a6dcea",
+  land: "#ece9dc",
+  sand: "#f2e2b8",
+  urban: "#dfdce4",
+  paved: "#d4d1da",
+  park: "#b9dba8",
+  building: "#c3cfe0",
+  buildingIn: "#6f93c6",
+  buildingLine: "#8fa5c6",
+  shadow: "#b7b2c0",
+  rail: "#a66a7a",
+  casing: "#b8b2c4",
+  minor: "#ffffff",
+  street: "#ffffff",
+  main: "#fff4d6",
+  highway: "#f6c453",
+};
+const PALETTES: Record<Exclude<Style, "oficial">, Palette> = { night: NIGHT, day: DAY };
+export const ENTER_GREEN = "#2ee88a";
+
+/**
+ * A width that is `units` map units wide (so roads grow with the map, like real streets), but never
+ * thinner than `min` px. At map zoom z one unit is 2^(z-4) px.
+ */
+const width = (units: number, min: number): ExpressionSpecification => {
+  const z0 = Math.min(10.5, Math.max(3, Math.log2(min / units) + 4));
+  return ["interpolate", ["exponential", 2], ["zoom"], z0, min, 11, units * 128];
+};
+/** Road lines give way to the poster's street areas as you zoom in. */
+const fadeOut = (o: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 6.5, o, 7.5, 0];
+const layerIs = (name: string): ExpressionSpecification => ["==", ["get", "layer"], name];
+const ROADS: { kind: string; units: number; min: number; from: number }[] = [
+  { kind: "minor", units: 0.12, min: 0.5, from: 5 },
+  { kind: "street", units: 0.19, min: 0.7, from: 4.5 },
+  { kind: "main", units: 0.28, min: 1, from: 3 },
+  { kind: "highway", units: 0.42, min: 1.6, from: 3 },
+];
+
+/** Every vector layer, painted for `style` (anything but "oficial"). */
+export function basemapLayers(style: Style): LayerSpecification[] {
+  const p = PALETTES[style === "day" ? "day" : "night"];
+  const src = "basemap";
+  const fill = (id: string, name: string, color: string, extra: Partial<LayerSpecification> = {}) =>
+    ({
+      id,
+      type: "fill",
+      source: src,
+      filter: layerIs(name),
+      paint: { "fill-color": color },
+      ...extra,
+    }) as LayerSpecification;
+  return [
+    { id: "v-water", type: "background", paint: { "background-color": p.water } },
+    fill("v-shallow", "shallow", p.shallow),
+    fill("v-land", "land", p.land, { paint: { "fill-color": p.land, "fill-antialias": true } }),
+    fill("v-sand", "sand", p.sand),
+    fill("v-urban", "urban", p.urban),
+    fill("v-paved", "paved", p.paved),
+    fill("v-park", "park", p.park),
+    {
+      id: "v-street-area",
+      type: "fill",
+      source: src,
+      minzoom: 5.5,
+      filter: layerIs("street-area"),
+      paint: { "fill-color": p.street, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 1] },
+    },
+    {
+      id: "v-highway-area",
+      type: "fill",
+      source: src,
+      minzoom: 5.5,
+      filter: layerIs("highway-area"),
+      paint: { "fill-color": p.highway, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 1] },
+    },
+    {
+      id: "v-building-shadow",
+      type: "fill",
+      source: "buildings",
+      minzoom: 6.5,
+      filter: layerIs("building"),
+      paint: {
+        "fill-color": p.shadow,
+        "fill-translate": ["interpolate", ["linear"], ["zoom"], 6.5, ["literal", [0, 0]], 11, ["literal", [3, 4]]],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, 0, 7.5, 0.7],
+      },
+    },
+    {
+      id: "v-building",
+      type: "fill",
+      source: "buildings",
+      minzoom: 4,
+      filter: layerIs("building"),
+      paint: {
+        "fill-color": ["case", ["==", ["get", "enterable"], "1"], p.buildingIn, p.building],
+        "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 1],
+      },
+    },
+    {
+      id: "v-building-line",
+      type: "line",
+      source: "buildings",
+      minzoom: 6.5,
+      filter: layerIs("building"),
+      paint: { "line-color": p.buildingLine, "line-width": 0.8, "line-opacity": 0.8 },
+    },
+    {
+      id: "v-rail",
+      type: "line",
+      source: src,
+      minzoom: 4,
+      filter: layerIs("rail"),
+      paint: { "line-color": p.rail, "line-width": width(0.1, 1), "line-dasharray": [3, 2] },
+    },
+    ...ROADS.map((r): LayerSpecification => ({
+      id: `v-case-${r.kind}`,
+      type: "line",
+      source: src,
+      minzoom: r.from,
+      filter: ["all", layerIs("road"), ["==", ["get", "kind"], r.kind]],
+      layout: { "line-cap": "round", "line-join": "round" },
+      ...(r.kind === "highway" ? {} : { maxzoom: 7.5 }),
+      paint: {
+        "line-color": p.casing,
+        "line-width": width(r.units * 1.45, r.min + 1),
+        "line-opacity": r.kind === "highway" ? 0.9 : fadeOut(0.9),
+      },
+    })),
+    ...ROADS.map((r): LayerSpecification => ({
+      id: `v-road-${r.kind}`,
+      type: "line",
+      source: src,
+      minzoom: r.from,
+      filter: ["all", layerIs("road"), ["==", ["get", "kind"], r.kind]],
+      layout: { "line-cap": "round", "line-join": "round" },
+      ...(r.kind === "highway" ? {} : { maxzoom: 7.5 }),
+      paint: {
+        "line-color": p[r.kind as "minor"],
+        "line-width": width(r.units, r.min),
+        "line-opacity": r.kind === "highway" ? 1 : fadeOut(1),
+      },
+    })),
+  ];
+}
+
+/** Buildings you can go into, outlined in green (all styles; shown with the "Onde dá para entrar" chip). */
+export const enterLayers = (): LayerSpecification[] => [
+  {
+    id: "enter-fill",
+    type: "fill",
+    source: "buildings",
+    minzoom: 5,
+    filter: ["all", layerIs("building"), ["==", ["get", "enterable"], "1"]],
+    layout: { visibility: "none" },
+    paint: { "fill-color": ENTER_GREEN, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.55, 9, 0.35] },
+  },
+  {
+    id: "enter-line",
+    type: "line",
+    source: "buildings",
+    minzoom: 5,
+    filter: ["all", layerIs("building"), ["==", ["get", "enterable"], "1"]],
+    layout: { visibility: "none" },
+    paint: { "line-color": ENTER_GREEN, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 2] },
+  },
+];
+
+const VECTOR_IDS = basemapLayers("night")
+  .map((l) => l.id)
+  .filter((id) => id !== "v-water");
+/** The poster's sea, round the edge of its tiles. */
+const POSTER_SEA = "#03abc9";
+
+/** Switches the base map: the poster's tiles, or the vector map in the night or day colours. */
+export function applyBasemap(map: GLMap, style: Style, enter: boolean) {
+  const vector = style !== "oficial";
+  map.setLayoutProperty("base", "visibility", vector ? "none" : "visible");
+  // Place names start a little later over the poster, which has its own lettering.
+  map.setLayerZoomRange("names", vector ? 7.6 : 8.2, 24);
+  if (vector) {
+    for (const l of basemapLayers(style)) {
+      map.setLayoutProperty(l.id, "visibility", "visible");
+      for (const [k, v] of Object.entries(l.paint ?? {})) map.setPaintProperty(l.id, k as "fill-color", v as string);
+    }
+  } else {
+    for (const id of VECTOR_IDS) map.setLayoutProperty(id, "visibility", "none");
+    map.setPaintProperty("v-water", "background-color", POSTER_SEA);
+  }
+  for (const id of ["enter-fill", "enter-line"]) map.setLayoutProperty(id, "visibility", enter ? "visible" : "none");
+}

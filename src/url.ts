@@ -1,18 +1,28 @@
 // The map's state lives in the query string so any view can be shared or embedded.
 // README has the parameter table; keep the two in step.
 
-export type Style = "night" | "day";
-export type Filters = { style: Style; kinds: Set<string>; labels: boolean; hideFound: boolean; district?: string };
+export type Style = "oficial" | "night" | "day";
+const STYLES: Style[] = ["oficial", "night", "day"];
+export type Filters = {
+  style: Style;
+  kinds: Set<string>;
+  labels: boolean;
+  hideFound: boolean;
+  /** Only places you can go into, with those buildings lit up on the map. */
+  enter: boolean;
+  district?: string;
+};
 export type View = { zoom: number; x: number; y: number };
 
 export function readUrl(search: string, knownKinds: Set<string>, defaultKinds: string[]) {
   const p = new URLSearchParams(search);
   const view = p.get("view")?.split("/").map(Number);
   const filters: Filters = {
-    style: p.get("style") === "day" ? "day" : "night",
+    style: STYLES.find((s) => s === p.get("style")) ?? "oficial",
     kinds: p.has("kinds") ? readKinds(p.get("kinds")!, knownKinds, defaultKinds) : new Set(defaultKinds),
     labels: p.get("labels") !== "0",
     hideFound: p.get("hidefound") === "1",
+    enter: p.get("entrar") === "1",
     district: p.get("district") ?? undefined,
   };
   return {
@@ -58,11 +68,12 @@ function writeKinds(kinds: Set<string>, defaults: string[]) {
 /** Only values that differ from the defaults are written, so links stay short. */
 export function writeUrl(f: Filters, defaultKinds: string[], view?: View) {
   const p = new URLSearchParams();
-  if (f.style !== "night") p.set("style", f.style);
+  if (f.style !== "oficial") p.set("style", f.style);
   if ([...f.kinds].sort().join(",") !== [...defaultKinds].sort().join(","))
     p.set("kinds", writeKinds(f.kinds, defaultKinds));
   if (!f.labels) p.set("labels", "0");
   if (f.hideFound) p.set("hidefound", "1");
+  if (f.enter) p.set("entrar", "1");
   if (f.district) p.set("district", f.district);
   if (view) p.set("view", `${view.zoom}/${view.x.toFixed(1)}/${view.y.toFixed(1)}`);
   return p;

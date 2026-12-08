@@ -15,7 +15,6 @@ import type {
   ExpressionSpecification,
   MapGeoJSONFeature,
   PointLike,
-  RasterTileSource,
   StyleSpecification,
 } from "maplibre-gl";
 import type * as GeoJSON from "geojson";
@@ -25,6 +24,8 @@ import type { Filters, View } from "./url";
 import { copy } from "./copy";
 import { LICENSE_URL, REPO_URL } from "./repo";
 import { lngLatToUnits, tilePath, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
+import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers } from "./basemap";
+import { enterInfo, isEnterable, markEnterable } from "./interiors";
 import {
   districtAt,
   missingLocationUrl,
@@ -71,7 +72,13 @@ const CLUSTER_RADIUS = 40; // px
 const PIN_GROWS_AT = 3; // pins step from radius 10 to 12 here
 const DISTRICT_FILL_UNTIL = 3; // districts are clickable areas below this zoom
 const FOUND_FILL = "#56627A";
+const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
+/** A colour pale enough that a white glyph on it can't be seen. */
+const isLight = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 200;
+};
 type Sprite = HTMLCanvasElement & { w: number; h: number; ax: number; ay: number };
 type XY = [number, number];
 
@@ -175,8 +182,24 @@ export async function createMap(o: MapOptions) {
     x.closePath();
   };
   /** The category badge: a white icon on a rounded square in the category colour. */
-  function badge(kind: string, r: number, done = false, pin = true): Sprite {
-    const key = `${kind}:${r}:${done}:${pin}`;
+  /** The "you can go in" mark: a green disc with a white door, centred on (cx, cy). */
+  const doorMark = (x: CanvasRenderingContext2D, cx: number, cy: number, rr: number) => {
+    x.beginPath();
+    x.arc(cx, cy, rr, 0, Math.PI * 2);
+    x.fillStyle = ENTER_GREEN;
+    x.fill();
+    x.lineWidth = Math.max(1, rr * 0.28);
+    x.strokeStyle = "#0b1626";
+    x.stroke();
+    x.fillStyle = "#0b1626";
+    const dw = rr * 0.7,
+      dh = rr * 1.05;
+    x.fillRect(cx - dw / 2, cy - dh / 2, dw, dh);
+    x.fillStyle = ENTER_GREEN;
+    x.fillRect(cx + dw * 0.12, cy, dw * 0.18, dw * 0.18);
+  };
+  function badge(kind: string, r: number, done = false, pin = true, enter = false): Sprite {
+    const key = `${kind}:${r}:${done}:${pin}:${enter}`;
     const hit = sprites.get(key);
     if (hit) return hit;
     const { colour, icon } = catBy[kind];
@@ -213,7 +236,18 @@ export async function createMap(o: MapOptions) {
       const g = side * 0.62,
         gx = pad + (side - g) / 2;
       x.globalAlpha = done ? 0.55 : 1;
-      if (ICONS[kind]) x.drawImage(ICONS[kind], gx, gx, g, g);
+      if (ICONS[kind] && isLight(fill)) {
+        // white glyph on a white badge ("Outros") vanished: draw it dark there
+        const dpr = devicePixelRatio || 1;
+        const t = document.createElement("canvas");
+        t.width = t.height = Math.ceil(g * dpr);
+        const tx = t.getContext("2d")!;
+        tx.drawImage(ICONS[kind], 0, 0, t.width, t.height);
+        tx.globalCompositeOperation = "source-in";
+        tx.fillStyle = "#18233a";
+        tx.fillRect(0, 0, t.width, t.height);
+        x.drawImage(t, gx, gx, g, g);
+      } else if (ICONS[kind]) x.drawImage(ICONS[kind], gx, gx, g, g);
       else {
         // emoji fallback, flattened to white
         const dpr = devicePixelRatio || 1;
@@ -231,11 +265,12 @@ export async function createMap(o: MapOptions) {
         x.drawImage(t, pad, pad, side, side);
       }
       x.globalAlpha = 1;
+      if (enter) doorMark(x, pad + side, pad + 1, Math.max(4, r * 0.42));
     });
   }
   /** A hand-drawn pin, tail tip on the spot; found ones go grey. */
-  function pinSprite(slug: string, r: number, done: boolean): Sprite {
-    const key = `pin:${slug}:${r}:${done}`;
+  function pinSprite(slug: string, r: number, done: boolean, enter = false): Sprite {
+    const key = `pin:${slug}:${r}:${done}:${enter}`;
     const img = PINS[slug];
     const h = Math.round(r * 2.7),
       w = Math.round((h * img.naturalWidth) / img.naturalHeight);
@@ -247,6 +282,12 @@ export async function createMap(o: MapOptions) {
           x.globalAlpha = 0.5;
         }
         x.drawImage(img, 0, 0, w, h);
+        x.filter = "none";
+        x.globalAlpha = 1;
+        if (enter) {
+          const rr = Math.max(4, r * 0.42);
+          doorMark(x, w - rr - 0.5, rr + 0.5, rr);
+        }
       })
     );
   }
@@ -259,7 +300,10 @@ export async function createMap(o: MapOptions) {
 
   const inDistrict = (it: Item, f: Filters) => !f.district || it.district === f.district;
   const visible = (it: Item) =>
-    filters.kinds.has(it.kind) && inDistrict(it, filters) && !(filters.hideFound && o.isFound(it.id));
+    filters.kinds.has(it.kind) &&
+    inDistrict(it, filters) &&
+    !(filters.hideFound && o.isFound(it.id)) &&
+    (!filters.enter || isEnterable(it));
 
   /** A cluster bubble: dark disc, ring of its top categories, count in the middle. */
   function clusterSprite(count: number, slices: [string, number][]): Sprite {
@@ -292,6 +336,29 @@ export async function createMap(o: MapOptions) {
       ctx.fillText(count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count), m, m + 1);
     });
   }
+  /** A place name for the close-up map: light text with a dark halo, a green door first if you can go in. */
+  function nameSprite(it: Item): Sprite {
+    const enter = isEnterable(it),
+      font = `600 11px Archivo, system-ui, sans-serif`;
+    const m = document.createElement("canvas").getContext("2d")!;
+    m.font = font;
+    const name = it.name.length > 28 ? `${it.name.slice(0, 27)}…` : it.name;
+    const tw = Math.ceil(m.measureText(name).width),
+      lead = enter ? 14 : 0,
+      w = tw + lead + 8,
+      h = 18;
+    return makeSprite(`name:${it.id}`, w, h, w / 2, 0, (x) => {
+      if (enter) doorMark(x, 9, h / 2, 5.5);
+      x.font = font;
+      x.textBaseline = "middle";
+      x.lineJoin = "round";
+      x.lineWidth = 3.5;
+      x.strokeStyle = "rgba(8,14,26,.92)";
+      x.strokeText(name, 4 + lead, h / 2 + 0.5);
+      x.fillStyle = enter ? "#d9ffe9" : "#F5EFE6";
+      x.fillText(name, 4 + lead, h / 2 + 0.5);
+    });
+  }
   /** Categories in a cluster, most first, from the per-kind counts MapLibre sums for it. */
   const clusterKinds = (p: Record<string, unknown>) =>
     kinds
@@ -307,6 +374,8 @@ export async function createMap(o: MapOptions) {
     ["get", "img"],
     `|${r}|`,
     ["case", ["==", ["get", "done"], 1], "true", "false"],
+    "|",
+    ["to-string", ["get", "ent"]],
   ];
   // Badges leave shadow room under their tail, so their spot is that many px above the image bottom.
   const tailGap = (gap: number): ExpressionSpecification => [
@@ -336,6 +405,7 @@ export async function createMap(o: MapOptions) {
           img: isPin ? `pin|${it.pin}` : `badge|${it.kind}`,
           isPin: isPin ? 1 : 0,
           done: o.isFound(it.id) ? 1 : 0,
+          ent: isEnterable(it) ? 1 : 0,
         },
       };
     }),
@@ -349,6 +419,25 @@ export async function createMap(o: MapOptions) {
     })),
   };
 
+  // Names on the close-up map: places, landmarks and anything you can go into; the rest are just pins.
+  const isPlace = (it: Item) =>
+    catBy[it.kind]?.group === "Places" || ["bank", "store", "arcade", "range"].includes(it.kind);
+  // Not worth a name on the map: street furniture, and names that only repeat the type.
+  const UNNAMED = new Set(["atm", "ev charger", "bus stop", "parking garage", "helipad", "city / town", "car wash"]);
+  const worthNaming = (it: Item) =>
+    !!it.name &&
+    !["transport", "nature"].includes(it.kind) &&
+    !UNNAMED.has((it.type ?? "").toLowerCase()) &&
+    it.name.toLowerCase() !== (it.type ?? "").toLowerCase() &&
+    (isPlace(it) || isEnterable(it));
+  const nameData = (): GeoJSON.FeatureCollection<GeoJSON.Point> => ({
+    type: "FeatureCollection",
+    features: items.filter(worthNaming).map((it) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: at.get(it.id)! },
+      properties: { img: `name|${it.id}`, rank: isEnterable(it) ? 0 : it.kind === "building" ? 1 : 2 },
+    })),
+  });
   const tileUrl = (style: string) => `${new URL("gtatile", BASE).href}/${style}/{z}/{x}/{y}`;
   const attribution = `<a href="${REPO_URL}" target="_blank" rel="noopener">Open GTA 6 Map</a> (<a href="${LICENSE_URL}" target="_blank" rel="noopener">CC BY 4.0</a>)`;
   const hovered = (on: number, off: number): ExpressionSpecification => [
@@ -362,13 +451,22 @@ export async function createMap(o: MapOptions) {
     sources: {
       base: {
         type: "raster",
-        tiles: [tileUrl(filters.style)],
+        tiles: [tileUrl("oficial")],
         tileSize: 512,
         minzoom: 3, // folder level -2 (coords.ts)
-        maxzoom: 10, // folder level 5; MapLibre stretches it past that
+        maxzoom: 8, // folder level 3, the poster's sharpest; MapLibre stretches it past that
         bounds: [...lngLat(TILES.minX, TILES.maxY), ...lngLat(TILES.maxX, TILES.minY)],
         attribution,
       },
+      // The vector map is big, so it's fetched only once a vector style is picked (setFilters below).
+      basemap: {
+        type: "geojson",
+        data: filters.style === "oficial" ? EMPTY : new URL("data/basemap.json", BASE).href,
+        tolerance: 0.2,
+        buffer: 64,
+      },
+      buildings: { type: "geojson", data: new URL("data/basemap-buildings.json", BASE).href, tolerance: 0.15 },
+      names: { type: "geojson", data: nameData() },
       districts: { type: "geojson", data: districtData, promoteId: "name" },
       pins: {
         type: "geojson",
@@ -382,6 +480,7 @@ export async function createMap(o: MapOptions) {
       },
     },
     layers: [
+      ...basemapLayers(filters.style).slice(0, 1),
       {
         id: "base",
         type: "raster",
@@ -389,10 +488,10 @@ export async function createMap(o: MapOptions) {
         paint: {
           "raster-fade-duration": 0,
           "raster-resampling": "linear",
-          "raster-contrast": 0.08,
-          "raster-saturation": 0.08,
         },
       },
+      ...basemapLayers(filters.style).slice(1),
+      ...enterLayers(),
       {
         id: "district-fill",
         type: "fill",
@@ -410,6 +509,20 @@ export async function createMap(o: MapOptions) {
           "line-dasharray": [5 / 1.5, 6 / 1.5],
           "line-opacity": hovered(0.95, 0.5),
         },
+      },
+      {
+        id: "names",
+        type: "symbol",
+        source: "names",
+        minzoom: toMapZoom(3.6),
+        layout: {
+          "icon-image": ["get", "img"],
+          "icon-anchor": "top",
+          "icon-offset": [0, 3],
+          "icon-padding": 2,
+          "symbol-sort-key": ["get", "rank"],
+        },
+        paint: { "icon-opacity": ["interpolate", ["linear"], ["zoom"], toMapZoom(3.6), 0, toMapZoom(3.9), 1] },
       },
       {
         id: "clusters",
@@ -467,7 +580,7 @@ export async function createMap(o: MapOptions) {
       ? { center: lngLat(o.view.x, o.view.y), zoom: toMapZoom(o.view.zoom) }
       : { bounds: firstBounds, fitBoundsOptions: { padding: { left: o.panelWidth(), top: 0, right: 0, bottom: 0 } } }),
     minZoom: toMapZoom(-1),
-    maxZoom: toMapZoom(7),
+    maxZoom: toMapZoom(6),
     fadeDuration: 0,
     refreshExpiredTiles: false,
     maxTileCacheSize: 256,
@@ -486,8 +599,9 @@ export async function createMap(o: MapOptions) {
   });
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
+  let namesAgain: ReturnType<typeof setTimeout> | undefined;
   map.on("styleimagemissing", ({ id }) => {
-    const [type, a, b, c] = id.split("|");
+    const [type, a, b, c, d] = id.split("|");
     let s: Sprite;
     if (type === "cl") {
       const count = Number(a),
@@ -497,14 +611,20 @@ export async function createMap(o: MapOptions) {
         ...top.slice(0, 4).map(([k, n]): [string, number] => [catBy[k].colour, n]),
         ...(top.length > 4 ? [["#56627A", top.slice(4).reduce((t, [, n]) => t + n, 0)] as [string, number]] : []),
       ]);
-    } else if (type === "pin") s = pinSprite(a, Number(b), c === "true");
-    else if (type === "badge") s = badge(a, Number(b), c === "true");
-    else return;
+    } else if (type === "pin") s = pinSprite(a, Number(b), c === "true", d === "1");
+    else if (type === "badge") s = badge(a, Number(b), c === "true", true, d === "1");
+    else if (type === "name") {
+      s = nameSprite(byId.get(id.slice(5))!);
+      // A symbol whose image was missing at layout is dropped, not retried: lay the names out again.
+      clearTimeout(namesAgain);
+      namesAgain = setTimeout(() => void map.getSource<GeoJSONSource>("names")?.setData(nameData()), 60);
+    } else return;
     map.addImage(id, s.getContext("2d")!.getImageData(0, 0, s.width, s.height), {
       pixelRatio: devicePixelRatio || 1,
     });
   });
   await new Promise((resolve) => map.once("load", resolve));
+  applyBasemap(map, filters.style, filters.enter);
 
   const control = (el: HTMLElement, position: ControlPosition) => {
     const box = document.createElement("div");
@@ -579,6 +699,7 @@ export async function createMap(o: MapOptions) {
         ${it.area || it.district ? `<p class="muted">${esc(it.area || it.district)}</p>` : ""}
         ${it.real_life ? `<p><span class="muted">Na vida real:</span> <a href="${esc(realWorldMapUrl(it.real_life, it.real_life_lat, it.real_life_lng))}" target="_blank" rel="noopener">${esc(it.real_life)}</a>${it.real_life_street_view_pano ? ` (<a href="${esc(streetViewUrl(it.real_life_street_view_pano))}" target="_blank" rel="noopener">Street View</a>)` : ""}</p>` : ""}
         ${it.service ? `<p><span class="muted">Serviço:</span> ${esc(it.service)}</p>` : ""}
+        <div class="pop-enter"></div>
         <div class="pop-actions">
           ${c.pinnable ? '<button type="button" class="btn found-btn"></button>' : ""}
           <button type="button" class="btn" data-copy>Copiar link</button>
@@ -590,6 +711,26 @@ export async function createMap(o: MapOptions) {
           <a class="pop-report" href="${esc(wrongLocationUrl(it))}" target="_blank" rel="noopener">Relatar um problema</a>
         </div>
       </div>`;
+    // Can you go in? The rule of thumb or the player's own answer, which one tap changes.
+    const enterEl = el.querySelector<HTMLDivElement>(".pop-enter")!;
+    const paintEnter = () => {
+      if (!isPlace(it) && !isEnterable(it)) return enterEl.remove();
+      const { enterable, source } = enterInfo(it);
+      enterEl.className = `pop-enter ${enterable ? "yes" : "no"}`;
+      enterEl.innerHTML = `
+        <span class="pop-enter-what">${enterable ? "🚪 Dá para entrar" : "Sem interior conhecido"}</span>
+        <span class="muted">${source === "mine" ? "marcado por você" : enterable ? "pelo tipo de lugar" : ""}</span>
+        <button type="button" class="link-btn">${enterable ? "Não dá? Corrigir" : "Dá para entrar? Marcar"}</button>`;
+      enterEl.querySelector("button")!.onclick = () => {
+        markEnterable(it, !enterable);
+        sprites.delete(`name:${it.id}`);
+        if (map.hasImage(`name|${it.id}`)) map.removeImage(`name|${it.id}`);
+        void map.getSource<GeoJSONSource>("names")!.setData(nameData());
+        render();
+        paintEnter();
+      };
+    };
+    paintEnter();
     const fb = el.querySelector<HTMLButtonElement>(".found-btn");
     if (fb) {
       const paint = (on: boolean) => {
@@ -802,6 +943,7 @@ export async function createMap(o: MapOptions) {
   onZoom();
   render();
 
+  let basemapLoaded = filters.style !== "oficial";
   const fitPadding = (extra = 0) => ({
     left: o.panelWidth() + extra,
     top: extra,
@@ -812,7 +954,11 @@ export async function createMap(o: MapOptions) {
     kindIcon,
     itemIcon,
     setFilters(f: Filters) {
-      if (f.style !== filters.style) map.getSource<RasterTileSource>("base")!.setTiles([tileUrl(f.style)]);
+      if (f.style !== "oficial" && !basemapLoaded) {
+        basemapLoaded = true;
+        void map.getSource<GeoJSONSource>("basemap")!.setData(new URL("data/basemap.json", BASE).href);
+      }
+      if (f.style !== filters.style || f.enter !== filters.enter) applyBasemap(map, f.style, f.enter);
       filters = f;
       render();
     },

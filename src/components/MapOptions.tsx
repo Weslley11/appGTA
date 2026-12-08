@@ -4,6 +4,7 @@ import { useApp } from "../state";
 import { copy } from "../copy";
 
 const STYLES: { value: Style; label: string }[] = [
+  { value: "oficial", label: "Oficial" },
   { value: "night", label: "Noite" },
   { value: "day", label: "Dia" },
 ];
@@ -45,6 +46,7 @@ export function MapOptions() {
           </button>
         )}
       </Show>
+      <Chip label="🚪 Onde dá para entrar" name="enter" checked={app.enter()} onChange={app.setEnter} />
       <Chip label="Distritos" name="labels" checked={app.labels()} onChange={app.setLabels} />
       <Chip label="Ocultar encontrados" name="hidefound" checked={app.hideFound()} onChange={app.setHideFound} />
       <button

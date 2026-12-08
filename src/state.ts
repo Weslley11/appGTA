@@ -39,6 +39,7 @@ export function createAppState(data: Data) {
   const [kinds, setKinds] = createSignal(init.filters.kinds);
   const [labels, setLabels] = createSignal(init.filters.labels);
   const [hideFound, setHideFound] = createSignal(init.filters.hideFound);
+  const [enter, setEnter] = createSignal(init.filters.enter);
   const known = (d?: string) => (data.districts.some((x) => x.name === d) ? d : undefined);
   const [district, setDistrict] = createSignal(known(init.filters.district));
   const [found, setFound] = createSignal(new Set(store.get<string[]>("found", [])));
@@ -72,6 +73,7 @@ export function createAppState(data: Data) {
     kinds: kinds(),
     labels: labels(),
     hideFound: hideFound(),
+    enter: enter(),
     district: district(),
   });
   const editKinds = (edit: (next: Set<string>) => void) =>
@@ -101,6 +103,8 @@ export function createAppState(data: Data) {
     setLabels,
     hideFound,
     setHideFound,
+    enter,
+    setEnter,
     district,
     /** Collectibles and activities in a district, and how many of them are marked found. */
     districtProgress(name: string) {

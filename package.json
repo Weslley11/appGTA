@@ -22,7 +22,8 @@
     "test:e2e": "playwright test",
     "pins": "node scripts/make-pins.ts",
     "sync:wiki": "node scripts/sync-wiki.ts",
-    "export:pages": "node scripts/export-pages.ts"
+    "export:pages": "node scripts/export-pages.ts",
+    "basemap": "node scripts/build-basemap.ts"
   },
   "dependencies": {
     "@solidjs/web": "2.0.4",

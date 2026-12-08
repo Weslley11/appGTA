@@ -1803,3 +1803,38 @@ dialog .row input[type="checkbox"] {
     transition: none;
   }
 }
+
+/* "Can you go in?" row in a place's popup. */
+.pop-enter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(245, 239, 230, 0.06);
+  font-size: 13px;
+}
+.pop-enter.yes {
+  background: rgba(46, 232, 138, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(46, 232, 138, 0.35);
+}
+.pop-enter-what {
+  font-weight: 700;
+}
+.pop-enter.yes .pop-enter-what {
+  color: #2ee88a;
+}
+.pop-enter .link-btn {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  opacity: 0.75;
+  cursor: pointer;
+}
