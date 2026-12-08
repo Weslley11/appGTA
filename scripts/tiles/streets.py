@@ -25,7 +25,7 @@ def polys(mask, sigma, eps, minarea):
         if rings: out.append(rings)
     return out
 res={}
-res['road']=polys(np.isin(cls,(6,)),0.7,0.35,6)
+res['road']=polys(np.isin(cls,(6,)),0.9,0.3,6)
 hw=(cls==8).astype(np.uint8)
 lab=np.load('plabel.npy')
 n,cc,st,_=cv2.connectedComponentsWithStats(hw,connectivity=8)
@@ -36,8 +36,8 @@ onlab=np.bincount(cc.ravel(),weights=lab.ravel(),minlength=n)/np.maximum(st[:,4]
 bad=(mx>6.5)|(onlab>0.3); bad[0]=False
 print('highway pieces dropped',int(bad.sum()),'of',n)
 hw[bad[cc]]=0
-res['highway']=polys(hw>0,0.8,0.35,10)
-res['urban']=polys(np.isin(cls,(4,5,6,8,9)),1.5,0.6,60)
+res['highway']=polys(hw>0,1.0,0.3,10)
+res['urban']=polys(np.isin(cls,(4,5,6,8,9)),1.8,0.4,60)
 res['park']=polys(cls==3,1.2,0.5,40)
 for k,v in res.items(): print(k,len(v),sum(len(r) for p in v for r in p))
 json.dump(res,open('pvec.json','w'))

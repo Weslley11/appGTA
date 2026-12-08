@@ -24,7 +24,7 @@ import type { Filters, View } from "./url";
 import { copy } from "./copy";
 import { LICENSE_URL, REPO_URL } from "./repo";
 import { lngLatToUnits, tilePath, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
-import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers } from "./basemap";
+import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
 import { enterInfo, isEnterable, markEnterable } from "./interiors";
 import {
   districtAt,
@@ -480,7 +480,7 @@ export async function createMap(o: MapOptions) {
       },
     },
     layers: [
-      ...basemapLayers(filters.style).slice(0, 1),
+      ...basemapLayers(filters.style),
       {
         id: "base",
         type: "raster",
@@ -488,9 +488,10 @@ export async function createMap(o: MapOptions) {
         paint: {
           "raster-fade-duration": 0,
           "raster-resampling": "linear",
+          // close in, the poster blurs: it fades out over the sharp vector map underneath
+          "raster-opacity": ["interpolate", ["linear"], ["zoom"], POSTER_FADE[0], 1, POSTER_FADE[1], 0],
         },
       },
-      ...basemapLayers(filters.style).slice(1),
       ...enterLayers(),
       {
         id: "district-fill",
@@ -580,7 +581,7 @@ export async function createMap(o: MapOptions) {
       ? { center: lngLat(o.view.x, o.view.y), zoom: toMapZoom(o.view.zoom) }
       : { bounds: firstBounds, fitBoundsOptions: { padding: { left: o.panelWidth(), top: 0, right: 0, bottom: 0 } } }),
     minZoom: toMapZoom(-1),
-    maxZoom: toMapZoom(6),
+    maxZoom: toMapZoom(5.5),
     fadeDuration: 0,
     refreshExpiredTiles: false,
     maxTileCacheSize: 256,
@@ -944,6 +945,17 @@ export async function createMap(o: MapOptions) {
   render();
 
   let basemapLoaded = filters.style !== "oficial";
+  /** The vector map is fetched the first time it's needed: a vector style, or close zoom on the poster. */
+  const loadBasemap = () => {
+    if (basemapLoaded) return;
+    basemapLoaded = true;
+    void map.getSource<GeoJSONSource>("basemap")!.setData(new URL("data/basemap.json", BASE).href);
+  };
+  const nearPosterFade = () => {
+    if (map.getZoom() > POSTER_FADE[0] - 1) loadBasemap();
+  };
+  map.on("zoom", nearPosterFade);
+  nearPosterFade();
   const fitPadding = (extra = 0) => ({
     left: o.panelWidth() + extra,
     top: extra,
@@ -954,10 +966,7 @@ export async function createMap(o: MapOptions) {
     kindIcon,
     itemIcon,
     setFilters(f: Filters) {
-      if (f.style !== "oficial" && !basemapLoaded) {
-        basemapLoaded = true;
-        void map.getSource<GeoJSONSource>("basemap")!.setData(new URL("data/basemap.json", BASE).href);
-      }
+      if (f.style !== "oficial") loadBasemap();
       if (f.style !== filters.style || f.enter !== filters.enter) applyBasemap(map, f.style, f.enter);
       filters = f;
       render();

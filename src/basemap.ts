@@ -62,7 +62,29 @@ const DAY: Palette = {
   main: "#fff4d6",
   highway: "#f6c453",
 };
-const PALETTES: Record<Exclude<Style, "oficial">, Palette> = { night: NIGHT, day: DAY };
+/** The poster's own colours: the vector map takes over from its tiles at close zoom, where they blur. */
+const POSTER: Palette = {
+  water: "#09b0cb",
+  shallow: "#48bfd4",
+  land: "#559985",
+  sand: "#c7ba96",
+  urban: "#9da9af",
+  paved: "#a8b2b8",
+  park: "#71956e",
+  building: "#b4c6d6",
+  buildingIn: "#8fa8c6",
+  buildingLine: "#7f95b0",
+  shadow: "#7e8a92",
+  rail: "#6e4c4e",
+  casing: "#9aa3ad",
+  minor: "#d1d2da",
+  street: "#d9dae1",
+  main: "#eceef2",
+  highway: "#fafaf8",
+};
+const PALETTES: Record<Style, Palette> = { oficial: POSTER, night: NIGHT, day: DAY };
+/** Map zooms over which the poster fades out and the sharp vector map shows through. */
+export const POSTER_FADE: [number, number] = [8.0, 8.5];
 export const ENTER_GREEN = "#2ee88a";
 
 /**
@@ -85,7 +107,7 @@ const ROADS: { kind: string; units: number; min: number; from: number }[] = [
 
 /** Every vector layer, painted for `style` (anything but "oficial"). */
 export function basemapLayers(style: Style): LayerSpecification[] {
-  const p = PALETTES[style === "day" ? "day" : "night"];
+  const p = PALETTES[style];
   const src = "basemap";
   const fill = (id: string, name: string, color: string, extra: Partial<LayerSpecification> = {}) =>
     ({
@@ -212,26 +234,20 @@ export const enterLayers = (): LayerSpecification[] => [
   },
 ];
 
-const VECTOR_IDS = basemapLayers("night")
-  .map((l) => l.id)
-  .filter((id) => id !== "v-water");
 /** The poster's sea, round the edge of its tiles. */
 const POSTER_SEA = "#03abc9";
 
-/** Switches the base map: the poster's tiles, or the vector map in the night or day colours. */
+/**
+ * Switches the base map. Night and Day are the vector map alone. "Oficial" is the poster's tiles over
+ * the vector map in the poster's colours: close in, where the tiles blur, they fade and the vector shows.
+ */
 export function applyBasemap(map: GLMap, style: Style, enter: boolean) {
   const vector = style !== "oficial";
   map.setLayoutProperty("base", "visibility", vector ? "none" : "visible");
   // Place names start a little later over the poster, which has its own lettering.
   map.setLayerZoomRange("names", vector ? 7.6 : 8.2, 24);
-  if (vector) {
-    for (const l of basemapLayers(style)) {
-      map.setLayoutProperty(l.id, "visibility", "visible");
-      for (const [k, v] of Object.entries(l.paint ?? {})) map.setPaintProperty(l.id, k as "fill-color", v as string);
-    }
-  } else {
-    for (const id of VECTOR_IDS) map.setLayoutProperty(id, "visibility", "none");
-    map.setPaintProperty("v-water", "background-color", POSTER_SEA);
-  }
+  for (const l of basemapLayers(style))
+    for (const [k, v] of Object.entries(l.paint ?? {})) map.setPaintProperty(l.id, k as "fill-color", v as string);
+  if (!vector) map.setPaintProperty("v-water", "background-color", POSTER_SEA);
   for (const id of ["enter-fill", "enter-line"]) map.setLayoutProperty(id, "visibility", enter ? "visible" : "none");
 }
