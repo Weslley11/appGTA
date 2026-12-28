@@ -27,6 +27,7 @@ import { lngLatToUnits, tilePath, toLeafletZoom, toMapZoom, unitsToLngLat } from
 import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
 import { enterInfo, isEnterable, markEnterable } from "./interiors";
 import { splitFacts } from "./facts";
+import { addStreetNames } from "./streets";
 import {
   districtAt,
   missingLocationUrl,
@@ -70,7 +71,7 @@ const TILES = { minX: 160, minY: 160, maxX: 832, maxY: 800 };
 const PAN_PAD = 0.3; // how far past the tiles the view may go, as a share of their size
 const CLUSTER_BELOW = 3; // clusters below this zoom (whole levels only: MapLibre clusters per level)
 const CLUSTER_RADIUS = 40; // px
-const PIN_GROWS_AT = 3; // pins step from radius 10 to 12 here
+const PIN_GROWS_AT = 3.5; // blips step from radius 8 to 10 here, and to 12 one and a half levels in
 const DISTRICT_FILL_UNTIL = 3; // districts are clickable areas below this zoom
 const FOUND_FILL = "#56627A";
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
@@ -160,28 +161,6 @@ export async function createMap(o: MapOptions) {
     sprites.set(key, c);
     return c;
   };
-  const pinPath = (x: CanvasRenderingContext2D, x0: number, y0: number, s: number, rr: number, tail: number) => {
-    const x1 = x0 + s,
-      y1 = y0 + s,
-      cx = x0 + s / 2,
-      tw = s * 0.19;
-    x.beginPath();
-    x.moveTo(x0 + rr, y0);
-    x.lineTo(x1 - rr, y0);
-    x.arcTo(x1, y0, x1, y0 + rr, rr);
-    x.lineTo(x1, y1 - rr);
-    x.arcTo(x1, y1, x1 - rr, y1, rr);
-    if (tail) {
-      x.lineTo(cx + tw, y1);
-      x.lineTo(cx, y1 + tail);
-      x.lineTo(cx - tw, y1);
-    }
-    x.lineTo(x0 + rr, y1);
-    x.arcTo(x0, y1, x0, y1 - rr, rr);
-    x.lineTo(x0, y0 + rr);
-    x.arcTo(x0, y0, x0 + rr, y0, rr);
-    x.closePath();
-  };
   /** The category badge: a white icon on a rounded square in the category colour. */
   /** The "you can go in" mark: a green disc with a white door, centred on (cx, cy). */
   const doorMark = (x: CanvasRenderingContext2D, cx: number, cy: number, rr: number) => {
@@ -217,24 +196,32 @@ export async function createMap(o: MapOptions) {
         x.stroke();
       });
     }
+    // A round blip, like the game's own map markers: the category colour in a dark rim, centred on
+    // the spot (`pin` is kept for callers; the tailed pin shape is gone).
+    void pin;
     const side = r * 2,
-      tail = pin ? Math.round(r * 0.5) : 0,
       pad = Math.ceil(r * 0.45) + 2;
     const w = side + pad * 2,
-      h = side + tail + pad * 2;
-    return makeSprite(key, w, h, w / 2, pin ? pad + side + tail : pad + side / 2, (x) => {
+      h = w,
+      c = w / 2;
+    return makeSprite(key, w, h, c, c, (x) => {
       x.save();
-      x.shadowColor = "rgba(0,0,0,.5)";
+      x.shadowColor = "rgba(0,0,0,.55)";
       x.shadowBlur = r * 0.5;
-      x.shadowOffsetY = r * 0.15;
-      pinPath(x, pad, pad, side, r * 0.45, tail);
-      x.fillStyle = fill;
+      x.shadowOffsetY = r * 0.12;
+      x.beginPath();
+      x.arc(c, c, r, 0, Math.PI * 2);
+      x.fillStyle = "#0b1626";
       x.fill();
       x.restore();
-      x.lineWidth = Math.max(1.5, r * 0.13);
-      x.strokeStyle = "#F5EFE6";
+      x.beginPath();
+      x.arc(c, c, r - Math.max(1.5, r * 0.16), 0, Math.PI * 2);
+      x.fillStyle = fill;
+      x.fill();
+      x.lineWidth = Math.max(0.75, r * 0.07);
+      x.strokeStyle = "rgba(255,255,255,.45)";
       x.stroke();
-      const g = side * 0.62,
+      const g = side * 0.54,
         gx = pad + (side - g) / 2;
       x.globalAlpha = done ? 0.55 : 1;
       if (ICONS[kind] && isLight(fill)) {
@@ -266,7 +253,7 @@ export async function createMap(o: MapOptions) {
         x.drawImage(t, pad, pad, side, side);
       }
       x.globalAlpha = 1;
-      if (enter) doorMark(x, pad + side, pad + 1, Math.max(4, r * 0.42));
+      if (enter) doorMark(x, c + r * 0.78, c - r * 0.78, Math.max(3.5, r * 0.36));
     });
   }
   /** A hand-drawn pin, tail tip on the spot; found ones go grey. */
@@ -293,11 +280,9 @@ export async function createMap(o: MapOptions) {
     );
   }
   const badgeUrl = (kind: string) => badge(kind, 12, false, false).toDataURL();
-  const itemIcon = (it: Item) => (it.pin && PINS[it.pin] ? `icons/pins/${it.pin}.webp` : badgeUrl(it.kind));
-  const kindIcon = (kind: string) => {
-    const pin = o.data.kindPin[kind];
-    return pin && PINS[pin] ? `icons/pins/${pin}.webp` : badgeUrl(kind);
-  };
+  // Every marker is a blip of one design now; the hand-drawn pins mixed too many styles.
+  const itemIcon = (it: Item) => badgeUrl(it.kind);
+  const kindIcon = (kind: string) => badgeUrl(kind);
 
   const inDistrict = (it: Item, f: Filters) => !f.district || it.district === f.district;
   const visible = (it: Item) =>
@@ -378,13 +363,6 @@ export async function createMap(o: MapOptions) {
     "|",
     ["to-string", ["get", "ent"]],
   ];
-  // Badges leave shadow room under their tail, so their spot is that many px above the image bottom.
-  const tailGap = (gap: number): ExpressionSpecification => [
-    "case",
-    ["==", ["get", "isPin"], 1],
-    ["literal", [0, 0]],
-    ["literal", [0, gap]],
-  ];
   const clusterImage: ExpressionSpecification = [
     "concat",
     "cl|",
@@ -396,7 +374,7 @@ export async function createMap(o: MapOptions) {
   const pinData = (): GeoJSON.FeatureCollection<GeoJSON.Point> => ({
     type: "FeatureCollection",
     features: items.filter(visible).map((it) => {
-      const isPin = !!(it.pin && PINS[it.pin]);
+      const isPin = false;
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: at.get(it.id)! },
@@ -539,9 +517,16 @@ export async function createMap(o: MapOptions) {
         source: "pins",
         filter: ["!", ["has", "point_count"]],
         layout: {
-          "icon-image": ["step", ["zoom"], sized("10"), toMapZoom(PIN_GROWS_AT), sized("12")],
-          "icon-anchor": "bottom",
-          "icon-offset": ["step", ["zoom"], tailGap(7), toMapZoom(PIN_GROWS_AT), tailGap(8)],
+          "icon-image": [
+            "step",
+            ["zoom"],
+            sized("8"),
+            toMapZoom(PIN_GROWS_AT),
+            sized("10"),
+            toMapZoom(PIN_GROWS_AT + 1.5),
+            sized("12"),
+          ],
+          "icon-anchor": "center",
           "icon-allow-overlap": true,
           "icon-ignore-placement": true,
         },
@@ -627,6 +612,7 @@ export async function createMap(o: MapOptions) {
   });
   await new Promise((resolve) => map.once("load", resolve));
   applyBasemap(map, filters.style, filters.enter);
+  const streets = addStreetNames(map, "names", () => filters.style === "night");
 
   const control = (el: HTMLElement, position: ControlPosition) => {
     const box = document.createElement("div");
@@ -686,7 +672,7 @@ export async function createMap(o: MapOptions) {
     panIntoView(p);
     return p;
   }
-  const openItem = (it: Item) => openPopup(at.get(it.id)!, popup(it), { minWidth: 280, offset: 22, ring: true });
+  const openItem = (it: Item) => openPopup(at.get(it.id)!, popup(it), { minWidth: 280, offset: 16, ring: true });
 
   /** The description: its prose (in Portuguese where translated), then its "Label: value" facts as a list. */
   const describe = (it: Item) => {
@@ -810,7 +796,7 @@ export async function createMap(o: MapOptions) {
     setHoverDistrict(layer?.startsWith("district") ? String(f!.properties.name) : undefined);
     if (layer === "pins") {
       const it = byId.get(String(f!.properties.id))!;
-      tip.setOffset(28).setLngLat(at.get(it.id)!).setHTML(esc(it.label)).addTo(map);
+      tip.setOffset(16).setLngLat(at.get(it.id)!).setHTML(esc(it.label)).addTo(map);
     } else if (layer === "clusters") {
       tip
         .setOffset(18)
@@ -981,7 +967,9 @@ export async function createMap(o: MapOptions) {
     setFilters(f: Filters) {
       if (f.style !== "oficial") loadBasemap();
       if (f.style !== filters.style || f.enter !== filters.enter) applyBasemap(map, f.style, f.enter);
+      const darkChanged = (f.style === "night") !== (filters.style === "night");
       filters = f;
+      if (darkChanged) void streets.then((s) => s?.restyle());
       render();
     },
     /** Call after the found set changes: repaints pins and re-applies "hide found". */

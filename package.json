@@ -23,7 +23,7 @@
     "pins": "node scripts/make-pins.ts",
     "sync:wiki": "node scripts/sync-wiki.ts",
     "export:pages": "node scripts/export-pages.ts",
-    "basemap": "node scripts/build-basemap.ts"
+    "basemap": "node scripts/build-basemap.ts && node scripts/build-streetnames.ts"
   },
   "dependencies": {
     "@solidjs/web": "2.0.4",
