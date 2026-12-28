@@ -95,8 +95,6 @@ const width = (units: number, min: number): ExpressionSpecification => {
   const z0 = Math.min(10.5, Math.max(3, Math.log2(min / units) + 4));
   return ["interpolate", ["exponential", 2], ["zoom"], z0, min, 11, units * 128];
 };
-/** Road lines give way to the poster's street areas as you zoom in. */
-const fadeOut = (o: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 6.5, o, 7.5, 0];
 const ROADS: { kind: string; units: number; min: number; from: number }[] = [
   { kind: "minor", units: 0.12, min: 0.5, from: 5 },
   { kind: "street", units: 0.19, min: 0.7, from: 4.5 },
@@ -140,7 +138,8 @@ function paintedLayers(style: Style): LayerSpecification[] {
       source: src,
       minzoom: 5.5,
       "source-layer": "street-area",
-      paint: { "fill-color": p.street, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 1] },
+      // Traced areas stay under the road lines, faint: they add the poster's alleys and car parks.
+      paint: { "fill-color": p.street, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 0.55] },
     },
     {
       id: "v-highway-area",
@@ -197,11 +196,10 @@ function paintedLayers(style: Style): LayerSpecification[] {
       "source-layer": "road",
       filter: ["==", ["get", "kind"], r.kind],
       layout: { "line-cap": "round", "line-join": "round" },
-      ...(r.kind === "highway" ? {} : { maxzoom: 7.5 }),
       paint: {
         "line-color": p.casing,
         "line-width": width(r.units * 1.45, r.min + 1),
-        "line-opacity": r.kind === "highway" ? 0.9 : fadeOut(0.9),
+        "line-opacity": 0.9,
       },
     })),
     ...ROADS.map((r): LayerSpecification => ({
@@ -212,11 +210,10 @@ function paintedLayers(style: Style): LayerSpecification[] {
       "source-layer": "road",
       filter: ["==", ["get", "kind"], r.kind],
       layout: { "line-cap": "round", "line-join": "round" },
-      ...(r.kind === "highway" ? {} : { maxzoom: 7.5 }),
       paint: {
         "line-color": p[r.kind as "minor"],
         "line-width": width(r.units, r.min),
-        "line-opacity": r.kind === "highway" ? 1 : fadeOut(1),
+        "line-opacity": 1,
       },
     })),
   ];

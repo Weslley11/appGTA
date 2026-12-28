@@ -1883,3 +1883,64 @@ dialog .row input[type="checkbox"] {
   content-visibility: auto;
   contain-intrinsic-size: auto 84px;
 }
+
+/* "Ver só": one category at a time, chips in a row over the top of the map. */
+.quick {
+  position: absolute;
+  z-index: 900;
+  top: 12px;
+  left: 126px;
+  right: 2px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 10px;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+}
+.quick::-webkit-scrollbar {
+  display: none;
+}
+body:not(.closed) .quick {
+  left: 360px;
+}
+body:not([data-page="map"]) .quick {
+  display: none;
+}
+.quick .chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--gulf-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--bone);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  /* no drop shadow: the scrolling row would clip it to a visible box */
+}
+.quick .chip:first-child {
+  padding-left: 12px;
+}
+.quick .chip img {
+  width: 22px;
+  height: 22px;
+}
+.quick .chip[aria-pressed="true"] {
+  background: var(--bone);
+  color: var(--deep);
+  border-color: var(--bone);
+}
+@media (max-width: 799px) {
+  body:not(.closed) .quick {
+    display: none;
+  }
+}

@@ -265,6 +265,20 @@ test("a category group collapses from its heading, and Show all / Hide all sit o
   await expect(page).toHaveURL(/kinds=/);
 });
 
+test("a chip over the map shows only one category, and a second tap or Tudo brings the rest back", async ({ page }) => {
+  await page.goto("./#mapa");
+  await mapReady(page);
+  const chips = page.getByRole("navigation", { name: "Ver só uma categoria" });
+  await chips.getByRole("button", { name: "Cestas" }).click();
+  await expect(page).toHaveURL(/kinds=hoop(&|$)/);
+  await expect(chips.getByRole("button", { name: "Cestas" })).toHaveAttribute("aria-pressed", "true");
+  await chips.getByRole("button", { name: "Segredos" }).click();
+  await expect(page).toHaveURL(/kinds=easteregg(&|$)/);
+  await chips.getByRole("button", { name: "Segredos" }).click();
+  await expect(page).not.toHaveURL(/kinds=/);
+  await expect(chips.getByRole("button", { name: "Tudo" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("Next nearby jumps to the closest unfound location of the same category", async ({ page }) => {
   await page.goto("./?id=meteorite-001");
   await mapReady(page);

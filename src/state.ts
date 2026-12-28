@@ -191,6 +191,8 @@ export function createAppState(data: Data) {
       history.pushState(null, "", `${location.pathname}${location.search}${PAGE_HASH.map}`);
     },
     /** Zooms to a location. Before the map has loaded, it is remembered and shown once the map is ready. */
+    /** Back to the categories the map opens with. */
+    showAll: () => setKinds(new Set(data.defaultKinds)),
     /** Search: show only one category and fit the map to it. */
     showOnly(kind: string) {
       setPageSignal("map");

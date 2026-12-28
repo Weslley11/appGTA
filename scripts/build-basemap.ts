@@ -38,6 +38,34 @@ const ring = (pts: XY[], tolerance: number) => {
   return r.length >= 4 ? r : null;
 };
 
+/**
+ * Shapes traced from the poster follow its pixels, a staircase that shows when zoomed in. Two rounds
+ * of Chaikin corner cutting (each corner replaced by points at 1/4 and 3/4 of its sides) turn it into
+ * the smooth edge the poster's artist drew.
+ */
+const chaikin = (pts: XY[], rounds = 2): XY[] => {
+  let p = pts.at(-1)![0] === pts[0][0] && pts.at(-1)![1] === pts[0][1] ? pts.slice(0, -1) : pts;
+  for (let k = 0; k < rounds && p.length >= 3; k++) {
+    const next: XY[] = [];
+    for (let i = 0; i < p.length; i++) {
+      const [ax, ay] = p[i],
+        [bx, by] = p[(i + 1) % p.length];
+      next.push([0.75 * ax + 0.25 * bx, 0.75 * ay + 0.25 * by], [0.25 * ax + 0.75 * bx, 0.25 * ay + 0.75 * by]);
+    }
+    p = next;
+  }
+  return p;
+};
+/** A poster-traced ring: the pixel staircase dropped first (under one poster pixel, 1/12 unit), then rounded. */
+const smooth = (r: XY[]): XY[] =>
+  chaikin(
+    simplify(
+      r.map(([x, y]) => ({ x, y })),
+      0.07,
+      true,
+    ).map(({ x, y }): XY => [x, y]),
+  );
+
 const out: Feature[] = [];
 const polygon = (layer: string, rings: XY[][], tolerance: number, extra: Record<string, string> = {}) => {
   const rs = rings.map((r) => ring(r, tolerance)).filter((r): r is XY[] => !!r);
@@ -62,9 +90,10 @@ for (const layer of ["shallow", "sand"])
 // Built-up ground, parks and every street as areas, traced from the poster (scripts/tiles/streets.py):
 // the poster draws far more streets than data/roads.json has lines for.
 const streets = read<Record<"urban" | "park" | "road" | "highway", XY[][][]>>("streets");
-for (const rings of streets.urban) polygon("urban", rings, 0.03);
-for (const f of surface.features) if (f.properties.layer === "paved") polygon("paved", f.geometry.coordinates, 0.04);
-for (const rings of streets.park) polygon("park", rings, 0.03);
+for (const rings of streets.urban) polygon("urban", rings.map(smooth), 0.02);
+for (const f of surface.features)
+  if (f.properties.layer === "paved") polygon("paved", f.geometry.coordinates.map(smooth), 0.02);
+for (const rings of streets.park) polygon("park", rings.map(smooth), 0.02);
 // Buildings traced from Rockstar's poster (scripts/tiles/buildings.py). The poster, like the game's own
 // map, draws two blues: the dark one is taken as a building you can go into.
 const buildings = read<{ features: { properties: { enterable: boolean }; geometry: { coordinates: XY[][] } }[] }>(
@@ -72,8 +101,8 @@ const buildings = read<{ features: { properties: { enterable: boolean }; geometr
 );
 for (const f of buildings.features)
   polygon("building", f.geometry.coordinates, 0.01, { enterable: f.properties.enterable ? "1" : "0" });
-for (const rings of streets.road) polygon("street-area", rings, 0.015);
-for (const rings of streets.highway) polygon("highway-area", rings, 0.015);
+for (const rings of streets.road) polygon("street-area", rings.map(smooth), 0.01);
+for (const rings of streets.highway) polygon("highway-area", rings.map(smooth), 0.01);
 for (const f of read<{ features: { geometry: { coordinates: XY[] } }[] }>("rails").features)
   line("rail", f.geometry.coordinates, 0.03);
 const roads = read<{ features: { properties: { kind: string }; geometry: { coordinates: XY[] } }[] }>("roads");
