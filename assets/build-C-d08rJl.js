@@ -1,1 +1,0 @@
-var e=`assets/data-b7e4ed85.json`,t=`assets/details-2633084b.json`,n=`assets/icons-d0db9e4d.json`,r=`4523651f`,i=`26824c40`;export{r as a,n as i,e as n,t as r,i as t};
