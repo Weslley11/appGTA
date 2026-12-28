@@ -571,7 +571,7 @@ export async function createMap(o: MapOptions) {
       ? { center: lngLat(o.view.x, o.view.y), zoom: toMapZoom(o.view.zoom) }
       : { bounds: firstBounds, fitBoundsOptions: { padding: { left: o.panelWidth(), top: 0, right: 0, bottom: 0 } } }),
     minZoom: toMapZoom(-1),
-    maxZoom: toMapZoom(5.5),
+    maxZoom: toMapZoom(6),
     fadeDuration: 0,
     refreshExpiredTiles: false,
     maxTileCacheSize: TILE_CACHE,

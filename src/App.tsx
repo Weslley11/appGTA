@@ -2,6 +2,7 @@ import { createEffect, createMemo, lazy, Loading, onSettled, Show, untrack } fro
 import type { Data } from "./data";
 import { AppContext, createAppState } from "./state";
 import { loadMapCode, MapView } from "./components/MapView";
+import { QuickFilter } from "./components/QuickFilter";
 import { Panel } from "./components/Panel";
 import { EmbedDialog } from "./components/EmbedDialog";
 import { ProgressDialog } from "./components/ProgressDialog";
@@ -72,6 +73,9 @@ export function App(props: { data: Data }) {
     <AppContext value={app}>
       <Show when={mapOpened()}>
         <MapView />
+        <Show when={!app.init.embed}>
+          <QuickFilter />
+        </Show>
         <Panel />
       </Show>
       <Show when={app.page() === "central"}>
