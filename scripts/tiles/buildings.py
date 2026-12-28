@@ -1,5 +1,5 @@
-# Building footprints from the poster (run in this folder after pcls.py): blue-grey pixels that are not
-# labels, traced to polygons in map units. "dark" is the share in the darker blue, which the game map uses
+# Building footprints from the poster (run in this folder after pcls.py): blue-grey pixels
+# traced to polygons in map units. "dark" is the share in the darker blue, which the game map uses
 # for buildings you can go into. Writes buildings.json; convert it to ../../public/data/buildings.json.
 import numpy as np, cv2, json
 from PIL import Image
@@ -7,9 +7,11 @@ Image.MAX_IMAGE_PIXELS=None
 P=np.asarray(Image.open('poster.png')).astype(np.int16)
 R,G,B=P[...,0],P[...,1],P[...,2]
 lum=(R+G+B)/3
-cls=np.load('pcls.npy'); lab=np.load('plabel.npy')
+cls=np.load('pcls.npy')
 blue=(B-R>22)&(B-R<70)&(R>110)&(lum>140)&(lum<205)&(G<B)
-m=(blue&~lab&np.isin(cls,(4,5,6))).astype(np.uint8)
+# Not masked by labels: lettering is cream and dark, never this blue, and the buildings around a
+# district name are real.
+m=(blue&np.isin(cls,(4,5,6))).astype(np.uint8)
 m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((2,2),np.uint8))
 m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
 dark=(lum<176)
@@ -20,7 +22,7 @@ feats=[]
 dk=np.bincount(cc.ravel(),weights=(dark&(m>0)).ravel(),minlength=n)
 for i in range(1,n):
     x,y,w,h,a=st[i]
-    if a<12: continue
+    if a<6: continue  # 6 poster pixels: a small house
     sub=(cc[y:y+h,x:x+w]==i).astype(np.uint8)
     cs,hier=cv2.findContours(sub,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
     rings=[]
