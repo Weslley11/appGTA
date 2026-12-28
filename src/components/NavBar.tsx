@@ -13,13 +13,18 @@ const ITEMS: { page: Page; label: string; icon: string }[] = [
     icon: "M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14",
   },
   {
+    page: "guide",
+    label: "Guia",
+    icon: "M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zm0 0v14",
+  },
+  {
     page: "platinum",
     label: "Platina",
     icon: "M8 21h8m-4-4v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3m10-4h3v1a3 3 0 0 1-3 3",
   },
 ];
 
-/** Moves between the hub, the map and the trophies: a bar at the bottom on phones, a pill at the top on wide screens. */
+/** Moves between the hub, the map, the guide and the trophies: a bar at the bottom on phones, a pill at the top on wide screens. */
 export function NavBar() {
   const app = useApp();
   return (

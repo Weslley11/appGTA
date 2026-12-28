@@ -127,6 +127,16 @@ export function Central() {
               <span>Checklist com filtros por tipo e categoria. Faltam {TROPHIES.length - trophiesDone()}.</span>
             </span>
           </button>
+          <button class="card card-guide" type="button" onClick={() => app.setPage("guide")}>
+            <span class="card-icon" aria-hidden="true">
+              🧭
+            </span>
+            <span class="card-copy">
+              <span class="eyebrow">GUIA DA PLATINA</span>
+              <strong>Roteiro, segredos e rotas</strong>
+              <span>O que fazer em cada capítulo, as 35 linhas dos 100%, missões escondidas e rotas no mapa.</span>
+            </span>
+          </button>
           <For each={groups()}>
             {(g) => (
               <button class={`card card-${GROUP_LOOK[g.g].tone}`} type="button" onClick={() => app.openGroup(g.g)}>

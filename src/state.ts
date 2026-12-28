@@ -4,9 +4,9 @@ import type { MapController } from "./map";
 import { readUrl, writeUrl, type Filters, type Style } from "./url";
 import { decodeProgress, encodeProgress, trackableIds, type Decoded } from "./progress";
 
-/** The three screens: the hub, the map, and the trophy checklist. Each has its own address (#mapa...). */
-export type Page = "central" | "map" | "platinum";
-const PAGE_HASH: Record<Page, string> = { central: "#central", map: "#mapa", platinum: "#platina" };
+/** The screens: the hub, the map, the platinum guide, and the trophy checklist. Each has its own address (#mapa...). */
+export type Page = "central" | "map" | "guide" | "platinum";
+const PAGE_HASH: Record<Page, string> = { central: "#central", map: "#mapa", guide: "#guia", platinum: "#platina" };
 const pageFromHash = (hash: string): Page | undefined =>
   (Object.keys(PAGE_HASH) as Page[]).find((p) => PAGE_HASH[p] === hash);
 const TROPHY_KEY = "gta6-trophies";
@@ -48,10 +48,13 @@ export function createAppState(data: Data) {
   // Opens on the hub, unless the address asks for a page or points at something on the map.
   const linked = init.embed || !!init.id || !!init.progress || !!init.filters.district || location.search.length > 1;
   const [page, setPageSignal] = createSignal<Page>(pageFromHash(location.hash) ?? (linked ? "map" : "central"));
-  addEventListener("hashchange", () => {
+  const followHash = () => {
     const p = pageFromHash(location.hash);
     if (p) setPageSignal(p);
-  });
+  };
+  addEventListener("hashchange", followHash);
+  // Going back to an entry whose filters differ too is no hashchange, only a popstate.
+  addEventListener("popstate", followHash);
   const [trophies, setTrophies] = createSignal(
     new Set(store.get<unknown[]>(TROPHY_KEY, []).filter((t): t is string => typeof t === "string")),
   );
@@ -213,6 +216,12 @@ export function createAppState(data: Data) {
       const ready = readyMap ?? untrack(map);
       if (ready) ready.focus(it.id);
       else pendingFocus = it.id;
+    },
+    /** From a page: opens a location on the map, and the phone's back button returns to the page. */
+    openPin(id: string) {
+      if (untrack(page) !== "map")
+        history.pushState(null, "", `${location.pathname}${location.search}${PAGE_HASH.map}`);
+      this.focus(id);
     },
     /** Called once by MapView when the map is ready: shows the location picked while it loaded. */
     takePendingFocus() {

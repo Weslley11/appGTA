@@ -1,6 +1,9 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
 import { LEVEL_LABELS, TROPHIES, type TrophyLevel } from "../trophies";
 import { useApp } from "../state";
+import { TIPS } from "../guide/tips";
+import { openRoute } from "../guide/progress";
+import { Pins, TrustTag } from "./GuideBits";
 
 const LEVELS: TrophyLevel[] = ["platinum", "gold", "silver", "bronze"];
 
@@ -113,26 +116,43 @@ export function PlatinumPage() {
         <div class="trophy-list">
           <For each={filtered()}>
             {(trophy) => (
-              <label class={`trophy-card${app.trophies().has(trophy.id) ? " done" : ""}`}>
-                <input
-                  type="checkbox"
-                  checked={app.trophies().has(trophy.id)}
-                  onChange={() => app.toggleTrophy(trophy.id)}
-                />
-                <span class={`trophy-icon ${trophy.level}`} aria-hidden="true">
-                  {trophy.level === "platinum" ? "✦" : "●"}
-                </span>
-                <span class="trophy-copy">
-                  <strong>{trophy.name}</strong>
-                  <small>
-                    {trophy.hidden ? "Troféu oculto · " : ""}
-                    {trophy.description}
-                  </small>
-                  <em>
-                    {trophy.category} · {LEVEL_LABELS[trophy.level]}
-                  </em>
-                </span>
-              </label>
+              <div class="trophy-item">
+                <label class={`trophy-card${app.trophies().has(trophy.id) ? " done" : ""}`}>
+                  <input
+                    type="checkbox"
+                    checked={app.trophies().has(trophy.id)}
+                    onChange={() => app.toggleTrophy(trophy.id)}
+                  />
+                  <span class={`trophy-icon ${trophy.level}`} aria-hidden="true">
+                    {trophy.level === "platinum" ? "✦" : "●"}
+                  </span>
+                  <span class="trophy-copy">
+                    <strong>{trophy.name}</strong>
+                    <small>
+                      {trophy.hidden ? "Troféu oculto · " : ""}
+                      {trophy.description}
+                    </small>
+                    <em>
+                      {trophy.category} · {LEVEL_LABELS[trophy.level]}
+                    </em>
+                  </span>
+                </label>
+                <details class="how">
+                  <summary>Como fazer</summary>
+                  <p>{TIPS[trophy.id].how}</p>
+                  <Pins pins={TIPS[trophy.id].pins} />
+                  <div class="guide-row">
+                    <TrustTag trust={TIPS[trophy.id].trust} />
+                    <Show when={TIPS[trophy.id].route}>
+                      {(route) => (
+                        <button class="btn" type="button" onClick={() => openRoute(app, route())}>
+                          Ver rota
+                        </button>
+                      )}
+                    </Show>
+                  </div>
+                </details>
+              </div>
             )}
           </For>
         </div>
@@ -140,8 +160,8 @@ export function PlatinumPage() {
           <p class="trophy-empty">Nenhum troféu encontrado. Tente outro filtro.</p>
         </Show>
         <p class="trophy-note">
-          Seu progresso fica salvo neste aparelho. A lista e os requisitos podem mudar conforme novas informações
-          oficiais forem confirmadas.
+          Seu progresso fica salvo neste aparelho. Lista conferida em dezembro de 2026. As dicas são nossas, escritas a
+          partir de guias publicados; não é um guia oficial.
         </p>
       </section>
     </main>

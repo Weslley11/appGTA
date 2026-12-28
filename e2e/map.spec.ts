@@ -316,3 +316,31 @@ test("opens on the Central hub, and the nav moves between the hub, the map and t
   await expect(page.getByRole("heading", { name: "Central GTA VI" })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("the guide ticks steps, counts the 100% and leads a route over the map", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("./#guia");
+  await expect(page.getByRole("heading", { name: "Do zero à Platina" })).toBeVisible();
+  await page.getByText("Escaneie com o WAiNK todo veículo").click();
+  await expect(page.locator(".guide-card").first().locator(".tally")).toHaveText("1/5");
+
+  await page.getByRole("button", { name: "100%", exact: true }).click();
+  await page.getByRole("spinbutton", { name: /^Bancos/ }).fill("22");
+  await page.getByRole("spinbutton", { name: /^Bancos/ }).blur();
+  await expect(page.locator(".trophy-progress-top")).toContainText("1 de 35");
+  await expect(page.locator(".trophy-progress-top")).toContainText("2%");
+
+  await page.getByRole("button", { name: "Rotas", exact: true }).click();
+  await page.getByRole("button", { name: /^Payday Loans/ }).click();
+  await page.getByRole("button", { name: "Começar no mapa" }).click();
+  await expect(page).toHaveURL(/#mapa$/);
+  await mapReady(page);
+  const bar = page.locator(".route-bar");
+  await expect(bar).toContainText("1 de 7");
+  await bar.getByRole("button", { name: "Feito, próxima" }).click();
+  await expect(bar).toContainText("2 de 7");
+  await page.goBack();
+  await expect(page.getByRole("button", { name: "Continuar no mapa" })).toBeVisible();
+  await expect(page.locator(".stops .done")).toHaveCount(1);
+  expect(errors).toEqual([]);
+});

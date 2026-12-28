@@ -1,0 +1,333 @@
+/* The platinum guide page, the "how to" under each trophy, and the bar that follows a route on the map. */
+.guide-page > * {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.guide-head h1 {
+  margin: 4px 0 14px;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  font-stretch: var(--wide);
+}
+.guide-tabs {
+  position: sticky;
+  top: -1px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--gulf);
+}
+.guide-tabs button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--haze);
+  font-weight: 650;
+  cursor: pointer;
+}
+.guide-tabs button.on {
+  color: var(--gulf);
+  background: var(--bone);
+}
+.guide-lead {
+  margin: 10px 0 14px;
+  color: #c4cbe0;
+  line-height: 1.5;
+}
+.guide-h2 {
+  margin: 24px 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.guide-card {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(15, 29, 48, 0.8);
+}
+.guide-card.done {
+  border-color: rgba(63, 224, 208, 0.45);
+}
+.guide-card summary,
+.route-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+.guide-card summary {
+  min-height: 44px;
+  margin: -8px 0;
+  list-style: none;
+}
+.guide-card summary::-webkit-details-marker {
+  display: none;
+}
+.guide-card.secret summary {
+  margin: -4px 0;
+}
+.guide-card summary > :first-child {
+  flex: 1;
+}
+.guide-card summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border: solid var(--haze);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.guide-card[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.guide-card strong {
+  font-size: 15px;
+}
+.guide-card small {
+  display: block;
+  margin-top: 2px;
+  color: var(--haze);
+  font-size: 13px;
+}
+.guide-card p,
+.guide-card ol,
+.how p {
+  margin: 10px 0;
+  color: #c4cbe0;
+  line-height: 1.5;
+}
+.guide-card ol {
+  padding-left: 22px;
+}
+.guide-card ol li {
+  margin: 6px 0;
+}
+.guide-card p.warn {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 200, 107, 0.1);
+  color: var(--sand);
+}
+.tally {
+  color: var(--teal);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps label {
+  display: flex;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.steps input,
+.check-top > input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--teal);
+}
+.steps input:checked + span {
+  color: var(--haze);
+}
+.check-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.check-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--haze);
+  white-space: nowrap;
+}
+.check-count input {
+  width: 84px;
+  min-height: 40px;
+  padding: 4px 8px;
+  text-align: right;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--deep);
+}
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.pins-label {
+  color: var(--haze);
+}
+.pin-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(245, 239, 230, 0.06);
+  cursor: pointer;
+}
+.pin-btn.on {
+  border-color: var(--teal);
+  background: rgba(63, 224, 208, 0.14);
+}
+.guide-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.guide-row .chip,
+.guide-row .btn {
+  margin-left: auto;
+}
+.trust {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(245, 239, 230, 0.08);
+  color: var(--haze);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.trust.ok {
+  color: var(--teal);
+  background: rgba(63, 224, 208, 0.12);
+}
+.trust.one,
+.trust.split {
+  color: #ffc86b;
+  background: rgba(255, 200, 107, 0.12);
+}
+.route-go {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+.stops button {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.stops .done span {
+  color: var(--haze);
+  text-decoration: line-through;
+}
+.guide-foot {
+  margin-top: 28px;
+  color: var(--haze);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.guide-foot a {
+  color: var(--bone);
+}
+.card-guide {
+  border-color: rgba(63, 224, 208, 0.3);
+}
+
+.trophy-item {
+  display: grid;
+  align-content: start;
+}
+.how {
+  margin: 0 4px;
+  padding: 0 10px;
+}
+.how summary {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--teal);
+  font-weight: 650;
+  cursor: pointer;
+}
+.how p {
+  margin: 0 0 10px;
+}
+.how .guide-row {
+  padding-bottom: 12px;
+}
+
+.route-bar {
+  position: fixed;
+  z-index: 1200;
+  left: 50%;
+  bottom: 24px;
+  width: min(440px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  padding: 10px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--gulf);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+.route-name {
+  display: block;
+  width: 100%;
+  padding: 0 0 8px;
+  overflow: hidden;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.route-name small {
+  display: block;
+  color: var(--teal);
+}
+.route-name strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.route-btns {
+  display: flex;
+  gap: 6px;
+}
+.route-btns .btn {
+  min-height: 44px;
+}
+.route-btns .primary {
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+}
+.route-btns .btn:disabled {
+  opacity: 0.4;
+}
+@media (max-width: 799px) {
+  .route-bar {
+    bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
+  }
+}
