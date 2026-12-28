@@ -223,6 +223,7 @@ function Hundred() {
 const KINDS: SecretKind[] = ["missao", "bonus", "egg"];
 
 function Secrets() {
+  const app = useApp();
   const [only, setOnly] = createSignal<SecretKind | "all">("all");
   return (
     <>
@@ -273,6 +274,13 @@ function Secrets() {
                       <p class="warn">{s.doubt}</p>
                     </Show>
                     <Pins pins={s.pins} />
+                    <Show when={s.route}>
+                      {(route) => (
+                        <button class="btn" type="button" onClick={() => openRoute(app, route())}>
+                          Ver rota
+                        </button>
+                      )}
+                    </Show>
                     <div class="guide-row">
                       <TrustTag trust={s.trust} />
                       <Show when={s.counts}>

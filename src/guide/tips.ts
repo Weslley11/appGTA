@@ -165,6 +165,7 @@ export const TIPS: Record<string, Tip> = {
   "capital-offense": {
     how: "Precisa do Key Cloner, da missão do Zorrusso do Randy (Capítulo 3). De dia, vá à Sunrise Premium Autos, em Southside, entre o aeroporto e Peacock Bay. Clone a chave do Banshee azul, mire no meio da vitrine e acelere.",
     trust: "ok",
+    pins: [{ id: "car-dealership-004", label: "Sunrise Premium Autos" }],
   },
   "lets-go-bowling": {
     how: "É uma operação da Kolt & Associates no boliche abandonado de Port Gellhorn. Pegue os 3 itens e despiste a polícia.",
@@ -187,10 +188,7 @@ export const TIPS: Record<string, Tip> = {
   "truth-is-out-there": {
     how: "Sozinho, depois das 2h da manhã, procure um carro com as luzes piscando na estrada perto do Starlet Motel. Siga a trilha, fale com a mulher e volte ao carro. Não apareceu? Tente em outra noite.",
     trust: "ok",
-    pins: [
-      { id: "random-event-016", label: "Carro suspeito (relato 1)" },
-      { id: "random-event-291", label: "Carro suspeito (relato 2)" },
-    ],
+    pins: [{ id: "side-mission-043", label: "Carro abandonado" }],
   },
   "ten-pin": {
     how: "Numa calçada cheia, como a de Ocean Beach, passe de moto chutando. São 10 em 60 segundos.",

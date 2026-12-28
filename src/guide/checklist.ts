@@ -40,7 +40,7 @@ export const CHECKS: Check[] = [
   { id: "kenton", name: "Conjuntos do Kenton", need: 5, total: 7, weight: 1, group: E, tip: "Pense em fazer os 7: as descobertas submarinas também pedem os naufrágios.", route: "naufragios" },
   { id: "cartas", name: "Coleções de cartas", need: 15, total: 18, weight: 1, group: E, tip: "Só coleção completa conta. Deixe de fora as três mais trabalhosas." },
   { id: "waink", name: "Locais WAiNK", need: 100, weight: 1, group: E, tip: "Pontos turísticos, curiosidades e esculturas.", mapTypes: ["WAiNK curiosity", "WAiNK landmark", "WAiNK sculpture"], route: "waink" },
-  { id: "submarinas", name: "Descobertas submarinas", need: 33, total: 33, weight: 1, group: E, tip: "É uma das poucas linhas que exige tudo. Nosso mapa ainda não tem as 33.", mapTypes: ["Underwater discovery"], route: "submarinas" },
+  { id: "submarinas", name: "Descobertas submarinas", need: 33, total: 33, weight: 1, group: E, tip: "É uma das poucas linhas que exige tudo. As 33 estão no nosso mapa.", mapTypes: ["Underwater discovery"], route: "submarinas" },
   { id: "revistas", name: "Revistas, livros e HQs", need: 30, total: 34, weight: 1, group: E, tip: "Só edições diferentes. As trocas de livros contam aqui." },
   { id: "meditacao", name: "Meditações", need: 15, total: 18, weight: 1, group: E, tip: "O mesmo ponto vale com Jason e com Lucia. Para o troféu, faça todas.", route: "meditacao" },
   { id: "flamingos", name: "Flamingos de cocaína", need: 100, total: 125, weight: 1, group: E, tip: "Atire nos cor-de-rosa de bico preto e branco. Os de bico amarelo são enfeite. O jogo não marca os que você já quebrou, então marque aqui.", mapTypes: ["Cocaine Flamingo"], route: "flamingos" },

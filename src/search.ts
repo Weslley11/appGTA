@@ -11,6 +11,8 @@ export type Searchable = {
   real_life?: string;
   description?: string;
   district?: string;
+  label?: string;
+  l10n?: { type?: string; description?: string };
 };
 
 /** Lowercase, accents removed, punctuation to spaces: "Señora's" and "senoras" match. */
@@ -29,7 +31,18 @@ export function buildIndex<T extends Searchable>(items: T[], categoryName: (kind
     it,
     name: normalize(it.name),
     text: normalize(
-      [it.name, it.type, categoryName(it.kind), it.district, it.area, it.real_life, it.description].join(" "),
+      [
+        it.name,
+        it.label,
+        it.type,
+        it.l10n?.type,
+        categoryName(it.kind),
+        it.district,
+        it.area,
+        it.real_life,
+        it.description,
+        it.l10n?.description,
+      ].join(" "),
     ),
   }));
 }

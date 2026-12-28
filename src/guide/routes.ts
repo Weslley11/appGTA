@@ -1,4 +1,14 @@
-export type Spot = { id: string; name: string; kind: string; type?: string; x: number; y: number; district?: string };
+export type Spot = {
+  id: string;
+  name: string;
+  /** The name in Portuguese, once the app has loaded the translations. */
+  label?: string;
+  kind: string;
+  type?: string;
+  x: number;
+  y: number;
+  district?: string;
+};
 export type Stop = { ids: string[]; name: string; x: number; y: number; district?: string };
 
 export type RouteDef = {
@@ -49,7 +59,7 @@ export const ROUTES: RouteDef[] = [
     id: "flamingos",
     name: "Flamingos de cocaína",
     vehicle: "Carro ou moto",
-    tip: "Só os de bico preto e branco contam. Nosso mapa ainda não tem todos os 125, então quebre também os que achar fora da rota.",
+    tip: "Só os de bico preto e branco contam, e você precisa de 100. O mapa tem alguns pontos a mais que os 125 do jogo, então pode haver repetidos.",
     types: ["Cocaine Flamingo"],
   },
   {
@@ -71,7 +81,7 @@ export const ROUTES: RouteDef[] = [
     id: "submarinas",
     name: "Descobertas submarinas",
     vehicle: "Barco com equipamento de mergulho",
-    tip: "Junte com os naufrágios do Kenton. O mapa ainda não tem as 33.",
+    tip: "Junte com os naufrágios do Kenton. Aqui é preciso fazer todas.",
     types: ["Underwater discovery"],
   },
   {
@@ -87,6 +97,13 @@ export const ROUTES: RouteDef[] = [
     vehicle: "Carro com porta-malas",
     tip: "Limpe tudo na primeira visita e venda os narcóticos no caminho.",
     types: ["Gang operation", "Gang Operation"],
+  },
+  {
+    id: "portal",
+    name: "Portal de 2002",
+    vehicle: "Carro, sempre dirigindo você mesmo",
+    tip: "A ordem é obrigatória. Viagem rápida e direção automática quebram a sequência. O botão de cada subestação está na descrição do ponto. O reator, no fim, só entre 19h e 6h.",
+    ids: Array.from({ length: 14 }, (_, i) => `vice-city-portal-0${String(i + 1).padStart(2, "0")}`),
   },
   {
     id: "laboratorios",
@@ -141,7 +158,7 @@ export function toStops(spots: Spot[], grouped = false): Stop[] {
   for (const s of spots) {
     const at = grouped ? stops.find((t) => dist(t, s) < SAME) : undefined;
     if (at) at.ids.push(s.id);
-    else stops.push({ ids: [s.id], name: s.name, x: s.x, y: s.y, district: s.district });
+    else stops.push({ ids: [s.id], name: s.label ?? s.name, x: s.x, y: s.y, district: s.district });
   }
   return stops;
 }

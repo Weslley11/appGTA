@@ -15,6 +15,8 @@ export type Secret = {
   /** What the sources disagree on, or what nobody has confirmed. */
   doubt?: string;
   pins?: Pin[];
+  /** A route (./routes.ts) that visits its places in order. */
+  route?: string;
 };
 
 export const KIND_LABEL: Record<SecretKind, string> = {
@@ -60,8 +62,8 @@ export const SECRETS: Secret[] = [
     counts: true,
     trust: "ok",
     pins: [
-      { id: "easter-egg-140", label: "Panfleto" },
-      { id: "bar-012", label: "Skeeter's" },
+      { id: "side-mission-052", label: "Panfleto em Key Lento" },
+      { id: "side-mission-040", label: "Skeeter's" },
       { id: "unique-weapon-073", label: "Parte final" },
     ],
   },
@@ -97,7 +99,7 @@ export const SECRETS: Secret[] = [
     trust: "ok",
     doubt: "Um guia relata que a linha quebra se o Kyle morrer antes. Salve antes de cada parte.",
     pins: [
-      { id: "safehouse-003", label: "Starlet Motel" },
+      { id: "side-mission-041", label: "Panfleto" },
       { id: "random-event-105", label: "Fazenda" },
     ],
   },
@@ -116,9 +118,12 @@ export const SECRETS: Secret[] = [
     counts: true,
     trust: "ok",
     pins: [
-      { id: "random-event-027", label: "Galpão" },
-      { id: "random-event-044", label: "Carro rosa" },
-      { id: "random-event-043", label: "Carro no lago" },
+      { id: "side-mission-042", label: "Cartaz" },
+      { id: "random-event-922", label: "Galpão" },
+      { id: "random-event-044", label: "Ferro-velho" },
+      { id: "random-event-1132", label: "Trailer" },
+      { id: "random-event-916", label: "Carro no lago" },
+      { id: "random-event-687", label: "Mina" },
     ],
   },
   {
@@ -164,7 +169,7 @@ export const SECRETS: Secret[] = [
     name: "Dodos Rising",
     kind: "missao",
     where: "Ativistas no Oceanarium, em Catalan Key",
-    when: "Os guias divergem: Capítulo 1 ou 3",
+    when: "Capítulo 3, segundo a maioria. Dois guias dizem que dá para começar antes.",
     steps: [
       "Faça Sisters of the Sea e Bring Out the Chimp, em qualquer ordem.",
       "Espere a mensagem do Noah e siga com Twin Flames e Dodo, Rise!",
@@ -173,7 +178,7 @@ export const SECRETS: Secret[] = [
     counts: true,
     trust: "split",
     doubt: "Dois guias contam esta linha para Strangers & Freaks; outro não a lista.",
-    pins: [{ id: "landmark-021", label: "Oceanarium" }],
+    pins: [{ id: "strangers-011", label: "Oceanarium" }],
   },
   {
     id: "ovni",
@@ -191,8 +196,7 @@ export const SECRETS: Secret[] = [
     trust: "split",
     doubt: "Já foram relatados códigos diferentes. Confie no seu sonho, não em código de internet.",
     pins: [
-      { id: "random-event-016", label: "Carro (relato 1)" },
-      { id: "random-event-291", label: "Carro (relato 2)" },
+      { id: "side-mission-043", label: "Carro abandonado" },
       { id: "easter-egg-019", label: "Prédio do código" },
     ],
   },
@@ -210,7 +214,7 @@ export const SECRETS: Secret[] = [
     reward: "Vida permanente e escopeta única",
     trust: "ok",
     pins: [
-      { id: "easter-egg-005", label: "Garagem" },
+      { id: "side-mission-039", label: "Garagem" },
       { id: "unique-weapon-006", label: "Trono" },
     ],
   },
@@ -249,19 +253,14 @@ export const SECRETS: Secret[] = [
     when: "Final entre 19h e 6h, sozinho",
     steps: [
       "Na torre, ligue a chave de força e aperte o botão ao lado da TV.",
-      "Visite nesta ordem: Downtown, Balsero, Key Lento (norte da loja do Kenton), Penmarch Isle, Crosstown, Port Gellhorn (norte do Moses), Hamlet leste, Gloriana Key, Hamlet oeste, Gellhorn Raceway, Hamlet sul e norte de Mariana (sul da Breakwater Quarry).",
+      "Visite as 12 subestações na ordem exata da nossa rota e aperte o botão que cada parada indica.",
       "Dirija você mesmo. Viagem rápida ou direção automática quebra a sequência; ser preso ou morrer provavelmente também.",
       "Quando chegar a mensagem de um desconhecido, vá ao Reator 2 da usina de Turtle Head.",
     ],
     reward: "Camisa do Tommy Vercetti e moto",
     trust: "ok",
     doubt: "Um guia fala em limite de 24 horas do jogo. Faça de uma vez só.",
-    pins: [
-      { id: "easter-egg-081", label: "Torre" },
-      { id: "easter-egg-082", label: "Downtown" },
-      { id: "easter-egg-083", label: "Key Lento" },
-      { id: "easter-egg-085", label: "Reator 2" },
-    ],
+    route: "portal",
   },
   {
     id: "karen",

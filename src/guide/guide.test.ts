@@ -28,7 +28,7 @@ describe("the guide's content", () => {
 
   it("only points at locations and routes that exist", () => {
     const pins = [...Object.values(TIPS), ...SECRETS].flatMap((e) => e.pins ?? []).map((p) => p.id);
-    const used = [...Object.values(TIPS), ...CHECKS].flatMap((e) => (e.route ? [e.route] : []));
+    const used = [...Object.values(TIPS), ...CHECKS, ...SECRETS].flatMap((e) => (e.route ? [e.route] : []));
     expect(pins.filter((id) => !ids.has(id))).toEqual([]);
     expect(used.filter((id) => !routes.has(id))).toEqual([]);
   });
