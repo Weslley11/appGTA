@@ -6,7 +6,7 @@
 // A tile you never zoomed to stays blank offline.
 // ponytail: tiles viewed are kept until the drawing changes; add a size limit if that ever matters.
 
-const SHELL = ["./","assets/index-CBhdzVgr.js","assets/GuideBits-D3auCop4.js","assets/GuidePage-Ff7uaAYB.js","assets/PlatinumPanel-Bu_dr2LU.js","assets/build-Dk51cTbN.js","assets/coords-CM_woTlF.js","assets/map-CWqHP-eS.js","assets/progress-BeZF8wIZ.js","assets/repo-DNvmBTxm.js","assets/trophies-D7y23BCq.js","assets/archivo-latin-DXrUVZxZ.woff2","assets/index-CHf8xOf4.css","assets/maplibre-gl-worker-BZdkatZW.mjs","assets/monoton-latin-DPi0BM-w.woff2","assets/data-b7e4ed85.json","assets/details-2633084b.json","assets/icons-d0db9e4d.json"];
+const SHELL = ["./","assets/index-B-VP4ss8.js","assets/GuideBits-D3auCop4.js","assets/GuidePage-zYyi-vgJ.js","assets/PlatinumPanel-Bu_dr2LU.js","assets/build-Dk51cTbN.js","assets/coords-CM_woTlF.js","assets/map-CWqHP-eS.js","assets/progress-BeZF8wIZ.js","assets/repo-DNvmBTxm.js","assets/trophies-D7y23BCq.js","assets/archivo-latin-DXrUVZxZ.woff2","assets/index-DFNNlEmY.css","assets/maplibre-gl-worker-BZdkatZW.mjs","assets/monoton-latin-DPi0BM-w.woff2","assets/data-b7e4ed85.json","assets/details-2633084b.json","assets/icons-d0db9e4d.json"];
 const CACHE = `map2:${self.registration.scope}`; // PR previews live under the same origin; keep them apart
 const SLOW = 1500;
 const FRESH_FIRST = /\/data\/[^/]+\.json$/;
