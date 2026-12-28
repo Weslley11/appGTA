@@ -26,6 +26,7 @@ import { LICENSE_URL, REPO_URL } from "./repo";
 import { lngLatToUnits, tilePath, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
 import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
 import { enterInfo, isEnterable, markEnterable } from "./interiors";
+import { splitFacts } from "./facts";
 import {
   districtAt,
   missingLocationUrl,
@@ -342,7 +343,7 @@ export async function createMap(o: MapOptions) {
       font = `600 11px Archivo, system-ui, sans-serif`;
     const m = document.createElement("canvas").getContext("2d")!;
     m.font = font;
-    const name = it.name.length > 28 ? `${it.name.slice(0, 27)}…` : it.name;
+    const name = it.label.length > 28 ? `${it.label.slice(0, 27)}…` : it.label;
     const tw = Math.ceil(m.measureText(name).width),
       lead = enter ? 14 : 0,
       w = tw + lead + 8,
@@ -687,16 +688,28 @@ export async function createMap(o: MapOptions) {
   }
   const openItem = (it: Item) => openPopup(at.get(it.id)!, popup(it), { minWidth: 280, offset: 22, ring: true });
 
+  /** The description: its prose (in Portuguese where translated), then its "Label: value" facts as a list. */
+  const describe = (it: Item) => {
+    if (!it.description) return "";
+    const { text, facts } = splitFacts(it.description);
+    const prose = it.l10n?.description || text;
+    return `${prose ? `<p>${esc(prose)}</p>` : ""}${
+      facts.length
+        ? `<dl class="pop-facts">${facts.map(([k, v]) => `<dt>${esc(o.data.factLabel(k))}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+        : ""
+    }`;
+  };
   function popup(it: Item) {
     const c = catBy[it.kind];
     const el = document.createElement("div");
     el.className = "pop";
     el.innerHTML = `
-      ${it.screenshot ? `<a class="pop-shot" href="${esc(it.screenshot)}" target="_blank" rel="noopener"><img src="${esc(it.screenshot)}" alt="Imagem de ${esc(it.name)}" loading="lazy"></a>` : ""}
+      ${it.screenshot ? `<a class="pop-shot" href="${esc(it.screenshot)}" target="_blank" rel="noopener"><img src="${esc(it.screenshot)}" alt="Imagem de ${esc(it.label)}" loading="lazy"></a>` : ""}
       <div class="pop-body">
-        <div class="pop-kind"><img src="${itemIcon(it)}" alt="">${esc(it.type || c.name)}</div>
-        <h3>${esc(it.name)}</h3>
-        ${it.description ? `<p>${esc(it.description)}</p>` : ""}
+        <div class="pop-kind"><img src="${itemIcon(it)}" alt="">${esc(it.l10n?.type || it.type || c.name)}</div>
+        <h3>${esc(it.label)}</h3>
+        ${it.label !== it.name ? `<p class="muted">${esc(it.name)}</p>` : ""}
+        ${describe(it)}
         ${it.area || it.district ? `<p class="muted">${esc(it.area || it.district)}</p>` : ""}
         ${it.real_life ? `<p><span class="muted">Na vida real:</span> <a href="${esc(realWorldMapUrl(it.real_life, it.real_life_lat, it.real_life_lng))}" target="_blank" rel="noopener">${esc(it.real_life)}</a>${it.real_life_street_view_pano ? ` (<a href="${esc(streetViewUrl(it.real_life_street_view_pano))}" target="_blank" rel="noopener">Street View</a>)` : ""}</p>` : ""}
         ${it.service ? `<p><span class="muted">Serviço:</span> ${esc(it.service)}</p>` : ""}
@@ -797,7 +810,7 @@ export async function createMap(o: MapOptions) {
     setHoverDistrict(layer?.startsWith("district") ? String(f!.properties.name) : undefined);
     if (layer === "pins") {
       const it = byId.get(String(f!.properties.id))!;
-      tip.setOffset(28).setLngLat(at.get(it.id)!).setHTML(esc(it.name)).addTo(map);
+      tip.setOffset(28).setLngLat(at.get(it.id)!).setHTML(esc(it.label)).addTo(map);
     } else if (layer === "clusters") {
       tip
         .setOffset(18)
