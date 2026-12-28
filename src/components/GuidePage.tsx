@@ -21,6 +21,7 @@ import {
   type Tab,
 } from "../guide/progress";
 import { Pins, TrustTag } from "./GuideBits";
+import { LegSnap, ThumbSnap } from "./MapSnap";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "roteiro", label: "Roteiro" },
@@ -78,6 +79,10 @@ export default function GuidePage() {
               </>
             )}
           </For>
+          . Imagens do mapa:{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+            Open GTA 6 Map, CC BY 4.0
+          </a>
           .
         </p>
       </footer>
@@ -227,7 +232,7 @@ function Secrets() {
   const [only, setOnly] = createSignal<SecretKind | "all">("all");
   return (
     <>
-      <p class="guide-lead">Contém spoilers. Toque num item para ver o passo a passo e abrir o ponto no mapa.</p>
+      <p class="guide-lead">Contém spoilers. Toque num item para ver o passo a passo e onde fica no mapa.</p>
       <div class="pins">
         <button class={`pin-btn${only() === "all" ? " on" : ""}`} type="button" onClick={() => setOnly("all")}>
           Tudo
@@ -396,15 +401,20 @@ function RouteView(props: { def: RouteDef }) {
                 {leg.filter((s) => stopDone(app.found(), s)).length}/{leg.length}
               </span>
             </summary>
+            <LegSnap stops={leg} first={i() * LEG + 1} done={(n) => stopDone(app.found(), leg[n])} />
             <ol class="stops" start={i() * LEG + 1}>
               <For each={leg}>
                 {(s, n) => (
                   <li class={stopDone(app.found(), s) ? "done" : ""}>
                     <button type="button" onClick={() => start(i() * LEG + n())}>
-                      <span>{s.name}</span>
-                      <Show when={s.district}>
-                        <small>{s.district}</small>
-                      </Show>
+                      <b class="snap-num">{i() * LEG + n() + 1}</b>
+                      <span class="stop-name">
+                        <span>{s.name}</span>
+                        <Show when={s.district}>
+                          <small>{s.district}</small>
+                        </Show>
+                      </span>
+                      <ThumbSnap point={s} />
                     </button>
                   </li>
                 )}

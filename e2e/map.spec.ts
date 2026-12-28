@@ -345,6 +345,33 @@ test("the guide ticks steps, counts the 100% and leads a route over the map", as
   expect(errors).toEqual([]);
 });
 
+test("the guide shows where each place is on a picture of the map", async ({ page }) => {
+  const errors = watchErrors(page);
+  const tiles: string[] = [];
+  page.on("request", (r) => {
+    if (/\/tiles(-low)?\//.test(r.url())) tiles.push(r.url());
+  });
+  const drawn = (snap: ReturnType<typeof page.locator>) =>
+    expect
+      .poll(() => snap.locator("img").evaluateAll((l) => l.every((i) => (i as HTMLImageElement).naturalWidth > 0)))
+      .toBe(true);
+  await page.goto("./#guia");
+  await page.getByRole("button", { name: "Segredos", exact: true }).click();
+  expect(tiles).toEqual([]); // closed cards cost nothing
+  await page.locator(".secret summary").filter({ hasText: "Oceanarium" }).first().click();
+  const place = page.locator(".secret[open] .place-btn");
+  await expect(place).toBeVisible();
+  await drawn(place);
+
+  await page.getByRole("button", { name: "Rotas", exact: true }).click();
+  await page.getByRole("button", { name: /^Payday Loans/ }).click();
+  const leg = page.getByRole("img", { name: "Mapa das paradas 1 a 7" });
+  await leg.scrollIntoViewIfNeeded();
+  await drawn(leg);
+  await expect(leg.locator(".snap-num")).toHaveCount(7);
+  expect(errors).toEqual([]);
+});
+
 test("the hub opens without downloading the map, and a close view reads only its own tiles", async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (r) => asked.push(new URL(r.url()).pathname));

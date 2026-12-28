@@ -229,7 +229,14 @@
   justify-content: center;
   text-align: center;
 }
+.guide-card ol.stops {
+  padding: 0;
+  list-style: none;
+}
 .stops button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   width: 100%;
   min-height: 44px;
   padding: 4px 0;
@@ -238,10 +245,158 @@
   background: none;
   cursor: pointer;
 }
-.stops .done span {
+.stops .done .stop-name > span {
   color: var(--haze);
   text-decoration: line-through;
 }
+.stop-name {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Pictures of the map: tiles, markers and lines placed by percentage, so they fit any width. */
+.snap {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #2fb4cf; /* the poster's sea, until the tiles come */
+}
+.snap img {
+  position: absolute;
+  max-width: none;
+}
+.snap.place {
+  aspect-ratio: 16 / 9;
+}
+.snap.leg {
+  max-width: 560px;
+  margin: 14px auto;
+  aspect-ratio: 4 / 3;
+}
+.snap.thumb {
+  flex: none;
+  width: 84px;
+  aspect-ratio: 4 / 3;
+}
+.snap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.snap polyline {
+  fill: none;
+  stroke: var(--gulf);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.snap-pin,
+.snap-dot,
+.snap .snap-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.snap-pin {
+  width: 26px;
+  height: 26px;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  background: #e5267f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -121%) rotate(-45deg); /* its tip is on the spot */
+}
+.snap-pin::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.snap-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e5267f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.snap-whole {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 24%;
+  aspect-ratio: 672 / 640;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: #2fb4cf;
+}
+.snap-whole.left {
+  right: auto;
+  left: 8px;
+}
+.snap-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: #c2186a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.snap .snap-num {
+  min-width: 21px;
+  height: 21px;
+  padding: 0 2px;
+  font-size: 11px;
+}
+.snap-num.done,
+.stops .done .snap-num {
+  background: #56627a;
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.place-btn {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(245, 239, 230, 0.06);
+  cursor: pointer;
+}
+.place-btn .snap.place {
+  grid-column: 1 / -1;
+}
+.place-name {
+  padding-left: 6px;
+}
+.place-name small {
+  display: block;
+  color: var(--haze);
+}
+.place-open {
+  padding-right: 6px;
+  color: var(--teal);
+  font-weight: 650;
+}
+
 .guide-foot {
   margin-top: 28px;
   color: var(--haze);
