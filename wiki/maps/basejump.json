@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -756,6 +756,646 @@
 			"popup": {
 				"title": "Parachutes (rooftop)",
 				"description": "Location: [[Vice Beach]]<br/>A chest of parachutes on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "47",
+			"position": [
+				-3157,
+				1794
+			],
+			"popup": {
+				"title": "Parachute (top of the tower)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>At the top of the tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "48",
+			"position": [
+				-1036,
+				982
+			],
+			"popup": {
+				"title": "Parachute (Rockridge Hospital)",
+				"description": "Location: [[Vice City]]<br/>On the hospital helipad.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "49",
+			"position": [
+				-466,
+				309
+			],
+			"popup": {
+				"title": "Parachute (hotel roof)",
+				"description": "Location: [[Vice City]]<br/>Take the red elevator to the roof (the other one does not get you there): the parachute is just outside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "50",
+			"position": [
+				-4489,
+				835
+			],
+			"popup": {
+				"title": "Parachute (tower)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>At the top of the tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "51",
+			"position": [
+				-2840,
+				-3583
+			],
+			"popup": {
+				"title": "Parachute (Southern Hamlet)",
+				"description": "Location: [[Hamlet]]<br/>At the top of the telecommunications tower in southern Hamlet: climb to the metal platform, the orange parachute bag rests against the railing.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "52",
+			"position": [
+				-4005,
+				-2418
+			],
+			"popup": {
+				"title": "Parachute (radio tower)",
+				"description": "Location: [[Watson Bay]]<br/>A parachute at the top of the radio tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "53",
+			"position": [
+				-2454,
+				832
+			],
+			"popup": {
+				"title": "Parachute (north tower)",
+				"description": "Location: [[Vice City]]<br/>A parachute and a wallet at the top of the northern of the two towers.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "54",
+			"position": [
+				-819,
+				-1312
+			],
+			"popup": {
+				"title": "Parachute (top of the tower)",
+				"description": "Location: [[Vice City]]<br/>At the top of the tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "55",
+			"position": [
+				-13,
+				2367
+			],
+			"popup": {
+				"title": "Parachutes (rooftop)",
+				"description": "Location: [[Vice City]]<br/>Take the elevator to the rooftop: several parachutes are right there.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "56",
+			"position": [
+				1082,
+				1849
+			],
+			"popup": {
+				"title": "Parachute (Penmarch radio tower)",
+				"description": "Location: [[Vice Beach]]<br/>At the top of the radio tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "57",
+			"position": [
+				1734,
+				-199
+			],
+			"popup": {
+				"title": "Parachute (Annabelle tower roof)",
+				"description": "Location: [[Vice Beach]]<br/>Parachute on the roof of the Annabelle tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "58",
+			"position": [
+				1666,
+				1831
+			],
+			"popup": {
+				"title": "Parachute (Hotel Sapphire roof)",
+				"description": "Location: [[Vice Beach]]<br/>Take the lift to the roof access.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "59",
+			"position": [
+				-5411,
+				1002
+			],
+			"popup": {
+				"title": "Parachute (radio tower)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On top of the radio tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "60",
+			"position": [
+				-2668,
+				-4180
+			],
+			"popup": {
+				"title": "Parachute (tower)",
+				"description": "Location: [[Hamlet]]<br/>At the very top of the tower there is a parachute, so you can jump off.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "61",
+			"position": [
+				-578,
+				1164
+			],
+			"popup": {
+				"title": "Parachute (rooftop)",
+				"description": "Location: [[Vice City]]<br/>South-east corner of the building's roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "62",
+			"position": [
+				-6162,
+				347
+			],
+			"popup": {
+				"title": "Parachute (Emerald Bridge)",
+				"description": "Location: [[Capri]]<br/>On top of the stairs of the bridge structure.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "63",
+			"position": [
+				1323,
+				978
+			],
+			"popup": {
+				"title": "Parachutes (rooftop, helicopter)",
+				"description": "Location: [[Vice Beach]]<br/>On the roof of the building, next to the yellow box: you need a helicopter to get there.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "64",
+			"position": [
+				-3216,
+				-2486
+			],
+			"popup": {
+				"title": "Parachute (radio tower)",
+				"description": "Location: [[Hamlet]]<br/>A parachute at the top of the radio/cell tower: you may be able to glide into the prison.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "65",
+			"position": [
+				-91,
+				-869
+			],
+			"popup": {
+				"title": "Parachute (top of the crane)",
+				"description": "Location: [[Vice City]]<br/>At the top of the construction crane.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "66",
+			"position": [
+				-249,
+				-811
+			],
+			"popup": {
+				"title": "Parachute (high-rise rooftop)",
+				"description": "Location: [[Vice City]]<br/>A box of parachutes on the roof of the high-rise.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "67",
+			"position": [
+				1501,
+				2646
+			],
+			"popup": {
+				"title": "Parachute (Aichi Condo terrace)",
+				"description": "Location: [[Vice Beach]]<br/>On the rooftop of the Aichi Condo, by the second terrace.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "68",
+			"position": [
+				-394,
+				2207
+			],
+			"popup": {
+				"title": "Parachute (rooftop bin)",
+				"description": "Location: [[Vice City]]<br/>A bin of parachutes on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "69",
+			"position": [
+				-362,
+				1606
+			],
+			"popup": {
+				"title": "Parachute (bank roof)",
+				"description": "Location: [[Vice City]]<br/>On the roof of the bank.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "70",
+			"position": [
+				-6369,
+				-6288
+			],
+			"popup": {
+				"title": "Parachute (radio tower)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On top of the radio tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "71",
+			"position": [
+				-745,
+				320
+			],
+			"popup": {
+				"title": "Parachute (rooftop, north edge)",
+				"description": "Location: [[Vice City]]<br/>On the north edge of the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "72",
+			"position": [
+				-957,
+				-984
+			],
+			"popup": {
+				"title": "Parachute (rooftop by the gym courtyard)",
+				"description": "Location: [[Vice City]]<br/>On the rooftop above the courtyard outside the gym: take the stairs on the left side of the courtyard.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "73",
+			"position": [
+				-6408,
+				3400
+			],
+			"popup": {
+				"title": "Parachute (radio tower)",
+				"description": "Location: [[Port Gellhorn]]<br/>On top of the radio tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "74",
+			"position": [
+				-593,
+				1330
+			],
+			"popup": {
+				"title": "Parachutes (rooftop lockup)",
+				"description": "Location: [[Vice City]]<br/>A lockup with several parachutes on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "75",
+			"position": [
+				1480,
+				2619
+			],
+			"popup": {
+				"title": "Parachute (pool terrace)",
+				"description": "Location: [[Vice Beach]]<br/>On the rooftop pool terrace, at the bottom of the stairs.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "76",
+			"position": [
+				1629,
+				321
+			],
+			"popup": {
+				"title": "Parachute (Ocean Beach Plus parking garage)",
+				"description": "Location: [[Vice Beach]]<br/>On the 4th floor of the parking garage, at the top of the stairs.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "77",
+			"position": [
+				-846,
+				-112
+			],
+			"popup": {
+				"title": "Parachute (Circolocko tower)",
+				"description": "Location: [[Vice City]]<br/>On top of the Circolocko tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "78",
+			"position": [
+				-4989,
+				-3157
+			],
+			"popup": {
+				"title": "Parachute (Triangle Tower)",
+				"description": "Location: [[Watson Bay]]<br/>At the top of the triangle-shaped tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "79",
+			"position": [
+				-776,
+				-1257
+			],
+			"popup": {
+				"title": "Parachute (By the Helipad)",
+				"description": "Location: [[Vice City]]<br/>In the crate on the metal walkway, on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "80",
+			"position": [
+				-991,
+				-1358
+			],
+			"popup": {
+				"title": "Parachute (By the Stairs)",
+				"description": "Location: [[Vice City]]<br/>In the crate against the wall, near the stairs.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "81",
+			"position": [
+				-864,
+				-1308
+			],
+			"popup": {
+				"title": "Parachute (Rooftop Walkway)",
+				"description": "Location: [[Vice City]]<br/>In the crate on the metal walkway, at the edge of the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "82",
+			"position": [
+				-312,
+				961
+			],
+			"popup": {
+				"title": "Parachute (Gemini Tower)",
+				"description": "Location: [[Vice City]]<br/>On the left as you come out of the roof access.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "83",
+			"position": [
+				-1011,
+				-1253
+			],
+			"popup": {
+				"title": "Parachute (Grand Majestic Roof)",
+				"description": "Location: [[Vice City]]<br/>In the crate on the metal walkway, on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "84",
+			"position": [
+				-1439,
+				-1208
+			],
+			"popup": {
+				"title": "Parachute (Rooftop Wall)",
+				"description": "Location: [[Vice City]]<br/>In the crate against the wall, on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "85",
+			"position": [
+				1931,
+				1775
+			],
+			"popup": {
+				"title": "Parachute (Albany Hotel)",
+				"description": "Location: [[Vice Beach]]<br/>In the crate on the roof, next to the double doors.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "86",
+			"position": [
+				1696,
+				2289
+			],
+			"popup": {
+				"title": "Parachute: Washington Beach #3",
+				"description": "Location: [[Vice Beach]]<br/>In the crate against the wall.",
 				"link": {
 					"url": "",
 					"label": ""

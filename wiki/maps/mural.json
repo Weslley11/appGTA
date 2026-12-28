@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -83,7 +83,7 @@
 			],
 			"popup": {
 				"title": "1010 Mural: Extraction Service",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Across the street from the BuckMe building, in front of a parking spot.",
 				"link": {
 					"url": "",
 					"label": ""

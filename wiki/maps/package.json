@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -46,22 +46,6 @@
 			"categoryId": "1",
 			"id": "2",
 			"position": [
-				-3971,
-				-4083
-			],
-			"popup": {
-				"title": "Easter Egg: Giant Grab",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Enter a dead spot and activate the power box, the same one you use when entering the house. Go to the left room, interact with the paper, and use the last word as the computer password. Access the computer to get your sentence. Then, go to the safe in the house and enter the code “0072” to collect your items. Walk to the back, where you can explore for small health items. Find the dock, keep walking, and you’ll find a pin “0212” you will find a mp5 and $10k",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "3",
-			"position": [
 				-6109,
 				-6506
 			],
@@ -76,103 +60,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "4",
-			"position": [
-				-5917,
-				-6166
-			],
-			"popup": {
-				"title": "Stamped Magazine Tattoo Scan",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>On the floor, up the ramp on the shack with the UV Bug zapper",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "5",
-			"position": [
-				-5901,
-				-6182
-			],
-			"popup": {
-				"title": "Scuba Gear",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Scuba Gear on the small white boat next to the shack (not the black RIB boat).",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "6",
-			"position": [
-				-3878,
-				-4970
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Destroy the flamingo to find two half cocaine bricks",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "7",
-			"position": [
-				-5917,
-				-6176
-			],
-			"popup": {
-				"title": "Cocaine Flamingo (beach party)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>At the beach party",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "8",
-			"position": [
-				-7875,
-				-6733
-			],
-			"popup": {
-				"title": "Half Brick of Cocaine",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the door of the southern-most building on the east side of the island. Room also contains beer, E Cola and chips",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "9",
-			"position": [
-				-966,
-				-4022
-			],
-			"popup": {
-				"title": "Easter Egg: QR Code (NoFlushers)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>A QR code on a \"Stop! Don't flush\" poster. It leads to a seized FIB page on Rockstar's website.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "10",
+			"id": "3",
 			"position": [
 				-3597,
 				-7930
@@ -188,23 +76,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "11",
-			"position": [
-				-7904,
-				-6710
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>In the same building as the other cocaine, among the candles.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "12",
+			"id": "4",
 			"position": [
 				-6106,
 				-6499
@@ -220,7 +92,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "13",
+			"id": "5",
 			"position": [
 				-3942,
 				-4592
@@ -236,7 +108,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "14",
+			"id": "6",
 			"position": [
 				-5414,
 				-7293
@@ -252,7 +124,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "15",
+			"id": "7",
 			"position": [
 				-2346,
 				-5638
@@ -268,23 +140,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "16",
-			"position": [
-				-2752,
-				-3078
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Hamlet]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "17",
+			"id": "8",
 			"position": [
 				-2221,
 				-6346
@@ -300,7 +156,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "18",
+			"id": "9",
 			"position": [
 				-6374,
 				-6406
@@ -316,7 +172,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "19",
+			"id": "10",
 			"position": [
 				-6384,
 				-6275
@@ -332,71 +188,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "20",
-			"position": [
-				-6762,
-				3936
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "21",
-			"position": [
-				-3994,
-				-3078
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Watson Bay]]<br/>In the corner",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "22",
-			"position": [
-				-2182,
-				-5798
-			],
-			"popup": {
-				"title": "Cocaine Flamingo ($160)",
-				"description": "Location: [[Key Lento]]<br/>$160 half a brick of cocaine. In left from yard of house. Use focus to see highlighted in white",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "23",
-			"position": [
-				-2899,
-				-6538
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Key Lento]]<br/>There's a unique house here with a lot of weird decoration. There is a cocaine flamingo here with some cocaine (1 of 32)",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "24",
+			"id": "11",
 			"position": [
 				-4160,
 				-4378
@@ -412,7 +204,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "25",
+			"id": "12",
 			"position": [
 				-947,
 				-3997
@@ -428,7 +220,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "26",
+			"id": "13",
 			"position": [
 				-1222,
 				8384
@@ -444,7 +236,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "27",
+			"id": "14",
 			"position": [
 				566,
 				-1850
@@ -460,71 +252,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "28",
-			"position": [
-				-6160,
-				-6979
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside a small building, on the table.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "29",
-			"position": [
-				-2125,
-				-5194
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Key Lento]]<br/>Lying on the ground in the corner between two trees, left of the fire hydrant.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "30",
-			"position": [
-				-5519,
-				-5980
-			],
-			"popup": {
-				"title": "Aviator Sunglasses",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>On a table in a small hut.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "31",
-			"position": [
-				-8032,
-				4300
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>On top of the garbage mountain, under the fridge.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "32",
+			"id": "15",
 			"position": [
 				-3209,
 				-6700
@@ -540,7 +268,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "33",
+			"id": "16",
 			"position": [
 				-3180,
 				-4671
@@ -556,7 +284,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "34",
+			"id": "17",
 			"position": [
 				-2255,
 				-5653
@@ -572,7 +300,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "35",
+			"id": "18",
 			"position": [
 				-3894,
 				1610
@@ -588,7 +316,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "36",
+			"id": "19",
 			"position": [
 				75,
 				-3046
@@ -604,39 +332,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "37",
-			"position": [
-				-8353,
-				-315
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Next to the sunken ship, among a group of flamingos: use Focus to make it light up.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "38",
-			"position": [
-				-7990,
-				-530
-			],
-			"popup": {
-				"title": "Cocaine Flamingos (dock)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>3 cocaine flamingos: 1 on the dock next to the dead man, the other 2 closer to the music. Use Focus to find them.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "39",
+			"id": "20",
 			"position": [
 				-6574,
 				3496
@@ -652,7 +348,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "40",
+			"id": "21",
 			"position": [
 				-2006,
 				-5353
@@ -668,23 +364,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "41",
-			"position": [
-				-8752,
-				495
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Under the dock.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "42",
+			"id": "22",
 			"position": [
 				-3612,
 				2075
@@ -700,23 +380,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "43",
-			"position": [
-				-4150,
-				-7423
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Among the flamingos on the beach. Use focus to spot the right one.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "44",
+			"id": "23",
 			"position": [
 				-3911,
 				-2108
@@ -732,23 +396,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "45",
-			"position": [
-				-2760,
-				-6099
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Key Lento]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "46",
+			"id": "24",
 			"position": [
 				-4505,
 				-3343
@@ -764,7 +412,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "47",
+			"id": "25",
 			"position": [
 				-5041,
 				-3171
@@ -780,87 +428,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "48",
-			"position": [
-				-1196,
-				698
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Vice City]]<br/>In the store lockup.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "49",
-			"position": [
-				-6520,
-				3718
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "50",
-			"position": [
-				-6175,
-				-6991
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Near the one inside the house: walk out, go straight to the damaged wall and look far right.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "51",
-			"position": [
-				-6450,
-				2831
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>At the front of the house.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "52",
-			"position": [
-				-6309,
-				4435
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>On the roof (white beak).",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "53",
+			"id": "26",
 			"position": [
 				-4339,
 				1972
@@ -876,23 +444,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "54",
-			"position": [
-				-4760,
-				-2408
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>In the small cave off the side of the road.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "55",
+			"id": "27",
 			"position": [
 				-5188,
 				-2061
@@ -908,87 +460,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "56",
-			"position": [
-				-7206,
-				635
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Capri]]<br/>White beak, behind the grill.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "57",
-			"position": [
-				-8642,
-				-358
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Near the shipping containers, by the burning pile.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "58",
-			"position": [
-				-2199,
-				-5462
-			],
-			"popup": {
-				"title": "Easter Egg: Evidence of a Murder",
-				"description": "Location: [[Key Lento]]<br/>Behind Mandy's house: a plastic drum big enough to fit a person, next to a body-sized patch of dug-up dirt.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "59",
-			"position": [
-				-6652,
-				49
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Capri]]<br/>Among the flamingos in the middle of the Halloween House's front yard.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "60",
-			"position": [
-				-6475,
-				3356
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>In front of the house by the highway.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "61",
+			"id": "28",
 			"position": [
 				-6123,
 				-5897
@@ -1004,23 +476,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "62",
-			"position": [
-				-2550,
-				-2336
-			],
-			"popup": {
-				"title": "Easter Egg: Bird Nest on the Mast",
-				"description": "Location: [[Hamlet]]<br/>Climb the mast all the way up to find a nest with an egg. Nothing to keep: you can only throw it.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "63",
+			"id": "29",
 			"position": [
 				145,
 				4980
@@ -1036,7 +492,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "64",
+			"id": "30",
 			"position": [
 				205,
 				5381
@@ -1052,7 +508,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "65",
+			"id": "31",
 			"position": [
 				-6269,
 				-6789
@@ -1068,7 +524,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "66",
+			"id": "32",
 			"position": [
 				-3896,
 				8386
@@ -1084,39 +540,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "67",
-			"position": [
-				-1715,
-				-1917
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Vice City]]<br/>In front of the brick and white house with the hearts.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "68",
-			"position": [
-				-4425,
-				5352
-			],
-			"popup": {
-				"title": "Easter Egg: Beeping Bed (observatory)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Enter the dome from the top and go all the way down. Sit on the chair, get up and walk to the bed on the floor to find something to interact with.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "69",
+			"id": "33",
 			"position": [
 				-1841,
 				-5376
@@ -1132,39 +556,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "70",
-			"position": [
-				-2704,
-				-3562
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Hamlet]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "71",
-			"position": [
-				-2829,
-				-3331
-			],
-			"popup": {
-				"title": "Gentrificator Mask",
-				"description": "Location: [[Hamlet]]<br/>After the caravan fight, go inside to find a mask you can use to hide your face in robberies.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "72",
+			"id": "34",
 			"position": [
 				-2758,
 				-3520
@@ -1180,7 +572,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "73",
+			"id": "35",
 			"position": [
 				-4286,
 				1948
@@ -1196,7 +588,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "74",
+			"id": "36",
 			"position": [
 				-2627,
 				-2134
@@ -1212,7 +604,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "75",
+			"id": "37",
 			"position": [
 				-4028,
 				2657
@@ -1228,87 +620,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "76",
-			"position": [
-				-3890,
-				3004
-			],
-			"popup": {
-				"title": "Scoop Shipping container",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Scoop Shipping container Require cutting tool from chapter 3",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "77",
-			"position": [
-				-7198,
-				1433
-			],
-			"popup": {
-				"title": "Exploding Beached Whale",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Get close to the beached whale and it explodes, scattering cocaine bricks, a gun and a wheelchair.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "78",
-			"position": [
-				-8048,
-				-6794
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>In the house.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "79",
-			"position": [
-				-2240,
-				-5394
-			],
-			"popup": {
-				"title": "Easter Egg: Sex Dungeon",
-				"description": "Location: [[Key Lento]]<br/>In the garage of the house: a hidden sex room.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "80",
-			"position": [
-				-6455,
-				4179
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>In the backyard full of flamingos: use focus to find the right one.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "81",
+			"id": "38",
 			"position": [
 				-1924,
 				-5478
@@ -1324,39 +636,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "82",
-			"position": [
-				-3909,
-				1384
-			],
-			"popup": {
-				"title": "Cocaine Flamingo (floating)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Floating plastic flamingos: shoot one of them to reveal packs of cocaine.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "83",
-			"position": [
-				-6637,
-				72
-			],
-			"popup": {
-				"title": "Easter Egg: Halloween House",
-				"description": "Location: [[Capri]]<br/>A house decorated for Halloween; it unlocks a Halloween car livery.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "84",
+			"id": "39",
 			"position": [
 				-7458,
 				-5364
@@ -1372,7 +652,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "85",
+			"id": "40",
 			"position": [
 				-3876,
 				7910
@@ -1388,23 +668,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "86",
-			"position": [
-				-879,
-				1473
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Vice City]]<br/>Hidden in the alley.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "87",
+			"id": "41",
 			"position": [
 				-6801,
 				3952
@@ -1420,39 +684,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "88",
-			"position": [
-				-7040,
-				116
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Capri]]<br/>In the garden at the hotel entrance.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "89",
-			"position": [
-				-6290,
-				3625
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>Two flamingos: shoot one of them for the cocaine.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "90",
+			"id": "42",
 			"position": [
 				-3748,
 				1370
@@ -1468,23 +700,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "91",
-			"position": [
-				-3768,
-				4214
-			],
-			"popup": {
-				"title": "Easter Egg: Porn Studio Basement",
-				"description": "Location: [[Ambrosia]]<br/>In the basement at the side of the house: go down and check it out.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "92",
+			"id": "43",
 			"position": [
 				-9398,
 				2695
@@ -1500,39 +716,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "93",
-			"position": [
-				-3724,
-				1353
-			],
-			"popup": {
-				"title": "Lickable Frog",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Drugs on the porch, and a frog you can lick inside a plastic bin. The building is hidden.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "94",
-			"position": [
-				-6418,
-				4045
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Port Gellhorn]]<br/>At the middle building.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "95",
+			"id": "44",
 			"position": [
 				-5892,
 				6588
@@ -1548,39 +732,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "96",
-			"position": [
-				-5230,
-				8117
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Two of them: one in the water and one on top of a shipping crate. The ones standing upright have cocaine inside.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "97",
-			"position": [
-				-1637,
-				-4853
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Key Lento]]<br/>Among the real flamingos.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "98",
+			"id": "45",
 			"position": [
 				-5710,
 				-1639
@@ -1596,39 +748,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "99",
-			"position": [
-				-2996,
-				-6319
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>The flamingo standing on the shore, near several flamingos drifting on the water.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "100",
-			"position": [
-				-4937,
-				-2976
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Watson Bay]]<br/>Next to the palm tree in front of the house.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "101",
+			"id": "46",
 			"position": [
 				-2688,
 				-5941
@@ -1644,7 +764,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "102",
+			"id": "47",
 			"position": [
 				-5964,
 				4765
@@ -1660,7 +780,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "103",
+			"id": "48",
 			"position": [
 				-5409,
 				-7265
@@ -1676,7 +796,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "104",
+			"id": "49",
 			"position": [
 				-141,
 				-3487
@@ -1692,7 +812,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "105",
+			"id": "50",
 			"position": [
 				778,
 				-1793
@@ -1708,23 +828,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "106",
-			"position": [
-				-7975,
-				-498
-			],
-			"popup": {
-				"title": "Cocaine Flamingo (lighthouse)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>At the top of the light tower.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "107",
+			"id": "51",
 			"position": [
 				-3936,
 				4195
@@ -1740,39 +844,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "108",
-			"position": [
-				-7860,
-				-494
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>In the dock.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "109",
-			"position": [
-				-1505,
-				2976
-			],
-			"popup": {
-				"title": "Easter Egg: GTA San Andreas Definitive Edition House",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>This house was found in 2021 in GTA San Andreas: The Definitive Edition and was thought to tease a GTA 6 location.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "110",
+			"id": "52",
 			"position": [
 				-2349,
 				-5532
@@ -1788,23 +860,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "111",
-			"position": [
-				-7122,
-				444
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Capri]]<br/>In the yard of the blue house, among a large group of flamingos: the coke flamingo is in the centre.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "112",
+			"id": "53",
 			"position": [
 				-4134,
 				3128
@@ -1820,7 +876,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "113",
+			"id": "54",
 			"position": [
 				-1001,
 				-3968
@@ -1836,39 +892,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "114",
-			"position": [
-				-3967,
-				-4100
-			],
-			"popup": {
-				"title": "Mutated Giant Crab (research lab)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>A research facility where they experimented on crabs and created a monster one. A member looted $18,000 here.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "115",
-			"position": [
-				-6839,
-				-63
-			],
-			"popup": {
-				"title": "Fountain of Youth",
-				"description": "Location: [[Capri]]<br/>A water fountain under a gazebo: a quick drink fills health, stamina and the third bar to their temporary max.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "116",
+			"id": "55",
 			"position": [
 				-5634,
 				1067
@@ -1884,7 +908,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "117",
+			"id": "56",
 			"position": [
 				-6240,
 				4768
@@ -1900,7 +924,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "118",
+			"id": "57",
 			"position": [
 				-3190,
 				3878
@@ -1916,23 +940,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "119",
-			"position": [
-				812,
-				3508
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Behind the car in the garage.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "120",
+			"id": "58",
 			"position": [
 				-268,
 				1867
@@ -1948,7 +956,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "121",
+			"id": "59",
 			"position": [
 				-6382,
 				-6717
@@ -1964,7 +972,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "122",
+			"id": "60",
 			"position": [
 				-4846,
 				6457
@@ -1980,7 +988,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "123",
+			"id": "61",
 			"position": [
 				-5053,
 				8902
@@ -1996,23 +1004,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "124",
-			"position": [
-				-5431,
-				8213
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>A short distance from the yellow loot box.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "125",
+			"id": "62",
 			"position": [
 				-2283,
 				-5878
@@ -2028,39 +1020,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "126",
-			"position": [
-				-83,
-				5723
-			],
-			"popup": {
-				"title": "Cocaine Flamingos (2)",
-				"description": "Location: [[State of Leonida|Leonida]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "127",
-			"position": [
-				-5283,
-				8124
-			],
-			"popup": {
-				"title": "Cocaine Flamingo (shipwreck container)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>On top of a container that fell off the shipwreck. Destroy the flamingo that is still standing.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "128",
+			"id": "63",
 			"position": [
 				-2680,
 				-6005
@@ -2076,23 +1036,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "129",
-			"position": [
-				-4228,
-				9407
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>At the very top of the island. Just the one flamingo.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "130",
+			"id": "64",
 			"position": [
 				-1164,
 				-959
@@ -2108,7 +1052,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "131",
+			"id": "65",
 			"position": [
 				-1494,
 				-643
@@ -2124,7 +1068,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "132",
+			"id": "66",
 			"position": [
 				-7313,
 				719
@@ -2140,7 +1084,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "133",
+			"id": "67",
 			"position": [
 				-1118,
 				-222
@@ -2156,55 +1100,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "134",
-			"position": [
-				-8013,
-				4746
-			],
-			"popup": {
-				"title": "Scuba Gear",
-				"description": "Location: [[Port Gellhorn]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "135",
-			"position": [
-				5,
-				57
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Vice City]]<br/>Right in front of the cabana, on the boardwalk.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "136",
-			"position": [
-				-1314,
-				2989
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>In front of the house.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "137",
+			"id": "68",
 			"position": [
 				-370,
 				-2648
@@ -2220,7 +1116,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "138",
+			"id": "69",
 			"position": [
 				-375,
 				-2637
@@ -2236,7 +1132,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "139",
+			"id": "70",
 			"position": [
 				-5109,
 				-2430
@@ -2252,7 +1148,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "140",
+			"id": "71",
 			"position": [
 				-8515,
 				4773
@@ -2268,55 +1164,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "141",
-			"position": [
-				-5472,
-				8214
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Near the washed-up plastic flamingos.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "142",
-			"position": [
-				-5444,
-				8323
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Lying on the beach.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "143",
-			"position": [
-				-3812,
-				7442
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Lying flat on a rock next to the river.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "144",
+			"id": "72",
 			"position": [
 				-6498,
 				3902
@@ -2332,7 +1180,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "145",
+			"id": "73",
 			"position": [
 				-7538,
 				2017
@@ -2348,7 +1196,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "146",
+			"id": "74",
 			"position": [
 				-7532,
 				2008
@@ -2364,7 +1212,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "147",
+			"id": "75",
 			"position": [
 				-3986,
 				2128
@@ -2380,55 +1228,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "148",
-			"position": [
-				-2324,
-				3812
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[Ambrosia]]<br/>Next to the woman vendor.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "149",
-			"position": [
-				663,
-				1050
-			],
-			"popup": {
-				"title": "Cocaine Flamingos",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Just below the For Sale / For Lease sign.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "150",
-			"position": [
-				-5502,
-				6976
-			],
-			"popup": {
-				"title": "Cocaine Flamingo",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>In front of the house.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "151",
+			"id": "76",
 			"position": [
 				-832,
 				1433
@@ -2444,7 +1244,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "152",
+			"id": "77",
 			"position": [
 				-5411,
 				6855
@@ -2460,7 +1260,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "153",
+			"id": "78",
 			"position": [
 				-2904,
 				7479
@@ -2476,7 +1276,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "154",
+			"id": "79",
 			"position": [
 				-350,
 				4492
@@ -2492,7 +1292,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "155",
+			"id": "80",
 			"position": [
 				-1103,
 				1481
@@ -2508,7 +1308,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "156",
+			"id": "81",
 			"position": [
 				-4747,
 				2470
@@ -2524,7 +1324,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "157",
+			"id": "82",
 			"position": [
 				-4487,
 				-3042
@@ -2540,7 +1340,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "158",
+			"id": "83",
 			"position": [
 				-763,
 				1247
@@ -2556,7 +1356,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "159",
+			"id": "84",
 			"position": [
 				-2945,
 				-3144
@@ -2572,7 +1372,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "160",
+			"id": "85",
 			"position": [
 				-5073,
 				3897
@@ -2588,7 +1388,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "161",
+			"id": "86",
 			"position": [
 				-837,
 				1395
@@ -2604,7 +1404,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "162",
+			"id": "87",
 			"position": [
 				-279,
 				-2578
@@ -2620,7 +1420,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "163",
+			"id": "88",
 			"position": [
 				-5210,
 				-3468
@@ -2636,7 +1436,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "164",
+			"id": "89",
 			"position": [
 				-491,
 				4469
@@ -2652,7 +1452,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "165",
+			"id": "90",
 			"position": [
 				-7956,
 				-559
@@ -2668,7 +1468,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "166",
+			"id": "91",
 			"position": [
 				-2745,
 				-3169
@@ -2684,7 +1484,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "167",
+			"id": "92",
 			"position": [
 				-1515,
 				4499
@@ -2700,23 +1500,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "168",
-			"position": [
-				-2703,
-				7403
-			],
-			"popup": {
-				"title": "Shrooms",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Free shrooms.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "169",
+			"id": "93",
 			"position": [
 				-2443,
 				6475
@@ -2732,7 +1516,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "170",
+			"id": "94",
 			"position": [
 				-6464,
 				3104
@@ -2748,7 +1532,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "171",
+			"id": "95",
 			"position": [
 				-2803,
 				7468
@@ -2764,7 +1548,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "172",
+			"id": "96",
 			"position": [
 				-3819,
 				7462
@@ -2780,7 +1564,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "173",
+			"id": "97",
 			"position": [
 				-6762,
 				3778
@@ -2796,7 +1580,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "174",
+			"id": "98",
 			"position": [
 				-6013,
 				-2449
@@ -2812,7 +1596,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "175",
+			"id": "99",
 			"position": [
 				-1300,
 				-640
@@ -2828,7 +1612,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "176",
+			"id": "100",
 			"position": [
 				-2510,
 				-3633
@@ -2844,7 +1628,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "177",
+			"id": "101",
 			"position": [
 				-1169,
 				-714
@@ -2860,7 +1644,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "178",
+			"id": "102",
 			"position": [
 				-1098,
 				-670
@@ -2876,7 +1660,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "179",
+			"id": "103",
 			"position": [
 				1814,
 				-1602
@@ -2892,7 +1676,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "180",
+			"id": "104",
 			"position": [
 				-594,
 				1086
@@ -2908,7 +1692,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "181",
+			"id": "105",
 			"position": [
 				-2695,
 				4307
@@ -2924,7 +1708,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "182",
+			"id": "106",
 			"position": [
 				-4285,
 				1982
@@ -2940,7 +1724,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "183",
+			"id": "107",
 			"position": [
 				-6347,
 				-6451
@@ -2956,7 +1740,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "184",
+			"id": "108",
 			"position": [
 				-7413,
 				548
@@ -2972,7 +1756,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "185",
+			"id": "109",
 			"position": [
 				-3018,
 				-6394
@@ -2988,7 +1772,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "186",
+			"id": "110",
 			"position": [
 				-2874,
 				-6555
@@ -3004,7 +1788,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "187",
+			"id": "111",
 			"position": [
 				614,
 				1169
@@ -3020,7 +1804,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "188",
+			"id": "112",
 			"position": [
 				-3066,
 				3863
@@ -3036,7 +1820,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "189",
+			"id": "113",
 			"position": [
 				-4535,
 				-2382
@@ -3052,7 +1836,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "190",
+			"id": "114",
 			"position": [
 				-3900,
 				8343
@@ -3068,7 +1852,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "191",
+			"id": "115",
 			"position": [
 				-5982,
 				3311
@@ -3084,7 +1868,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "192",
+			"id": "116",
 			"position": [
 				-4673,
 				7150
@@ -3100,7 +1884,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "193",
+			"id": "117",
 			"position": [
 				-5548,
 				-3066
@@ -3116,7 +1900,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "194",
+			"id": "118",
 			"position": [
 				-6526,
 				3756
@@ -3132,7 +1916,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "195",
+			"id": "119",
 			"position": [
 				-7448,
 				674
@@ -3148,7 +1932,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "196",
+			"id": "120",
 			"position": [
 				-4077,
 				7398
@@ -3164,7 +1948,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "197",
+			"id": "121",
 			"position": [
 				-226,
 				2313
@@ -3180,7 +1964,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "198",
+			"id": "122",
 			"position": [
 				-1976,
 				6988
@@ -3196,7 +1980,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "199",
+			"id": "123",
 			"position": [
 				-2906,
 				-6181
@@ -3212,7 +1996,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "200",
+			"id": "124",
 			"position": [
 				-4073,
 				7397
@@ -3228,7 +2012,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "201",
+			"id": "125",
 			"position": [
 				-2565,
 				-6272
@@ -3244,7 +2028,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "202",
+			"id": "126",
 			"position": [
 				-6671,
 				27
@@ -3260,7 +2044,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "203",
+			"id": "127",
 			"position": [
 				-6712,
 				-56
@@ -3276,7 +2060,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "204",
+			"id": "128",
 			"position": [
 				-1424,
 				2993
@@ -3292,7 +2076,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "205",
+			"id": "129",
 			"position": [
 				-1447,
 				-589
@@ -3308,7 +2092,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "206",
+			"id": "130",
 			"position": [
 				-6494,
 				3872
@@ -3324,7 +2108,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "207",
+			"id": "131",
 			"position": [
 				-4568,
 				-3224
@@ -3340,7 +2124,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "208",
+			"id": "132",
 			"position": [
 				-5780,
 				6437
@@ -3356,7 +2140,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "209",
+			"id": "133",
 			"position": [
 				-1211,
 				-40
@@ -3372,7 +2156,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "210",
+			"id": "134",
 			"position": [
 				-7146,
 				421
@@ -3388,7 +2172,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "211",
+			"id": "135",
 			"position": [
 				-6505,
 				3562
@@ -3404,7 +2188,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "212",
+			"id": "136",
 			"position": [
 				-5665,
 				6745
@@ -3420,7 +2204,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "213",
+			"id": "137",
 			"position": [
 				-6810,
 				-1064
@@ -3436,7 +2220,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "214",
+			"id": "138",
 			"position": [
 				-6452,
 				3678
@@ -3452,7 +2236,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "215",
+			"id": "139",
 			"position": [
 				-6353,
 				2750
@@ -3468,7 +2252,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "216",
+			"id": "140",
 			"position": [
 				-2595,
 				-3284
@@ -3484,7 +2268,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "217",
+			"id": "141",
 			"position": [
 				-6452,
 				2817
@@ -3500,7 +2284,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "218",
+			"id": "142",
 			"position": [
 				-4484,
 				2563
@@ -3516,7 +2300,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "219",
+			"id": "143",
 			"position": [
 				-6382,
 				3236
@@ -3532,7 +2316,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "220",
+			"id": "144",
 			"position": [
 				-1224,
 				7216
@@ -3548,7 +2332,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "221",
+			"id": "145",
 			"position": [
 				1506,
 				1172
@@ -3564,7 +2348,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "222",
+			"id": "146",
 			"position": [
 				1310,
 				1255
@@ -3580,7 +2364,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "223",
+			"id": "147",
 			"position": [
 				-649,
 				1111
@@ -3596,7 +2380,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "224",
+			"id": "148",
 			"position": [
 				-917,
 				-1871
@@ -3612,7 +2396,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "225",
+			"id": "149",
 			"position": [
 				-858,
 				-1860
@@ -3628,7 +2412,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "226",
+			"id": "150",
 			"position": [
 				-3321,
 				-5298
@@ -3644,7 +2428,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "227",
+			"id": "151",
 			"position": [
 				-3648,
 				7927
@@ -3660,7 +2444,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "228",
+			"id": "152",
 			"position": [
 				-6542,
 				-40
@@ -3676,7 +2460,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "229",
+			"id": "153",
 			"position": [
 				-5749,
 				-72
@@ -3692,23 +2476,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "230",
-			"position": [
-				-6553,
-				3223
-			],
-			"popup": {
-				"title": "Crystal (inside the car)",
-				"description": "Location: [[Port Gellhorn]]<br/>Inside the car",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "231",
+			"id": "154",
 			"position": [
 				-6751,
 				-209
@@ -3724,7 +2492,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "232",
+			"id": "155",
 			"position": [
 				-908,
 				1219
@@ -3740,7 +2508,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "233",
+			"id": "156",
 			"position": [
 				-2238,
 				7948
@@ -3756,7 +2524,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "234",
+			"id": "157",
 			"position": [
 				-2638,
 				-4657
@@ -3772,7 +2540,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "235",
+			"id": "158",
 			"position": [
 				-6728,
 				2508
@@ -3788,13 +2556,13 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "236",
+			"id": "159",
 			"position": [
 				-6554,
 				3223
 			],
 			"popup": {
-				"title": "Drug Stash (car next to a gnome)",
+				"title": "Crystal (car next to a gnome)",
 				"description": "Location: [[Port Gellhorn]]<br/>Inside the car next to the gnome.",
 				"link": {
 					"url": "",
@@ -3804,7 +2572,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "237",
+			"id": "160",
 			"position": [
 				-374,
 				1832
@@ -3820,7 +2588,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "238",
+			"id": "161",
 			"position": [
 				-1081,
 				793
@@ -3836,7 +2604,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "239",
+			"id": "162",
 			"position": [
 				-6912,
 				-51
@@ -3852,7 +2620,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "240",
+			"id": "163",
 			"position": [
 				-3186,
 				3759
@@ -3868,7 +2636,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "241",
+			"id": "164",
 			"position": [
 				535,
 				6103
@@ -3884,7 +2652,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "242",
+			"id": "165",
 			"position": [
 				1820,
 				1053
@@ -3900,7 +2668,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "243",
+			"id": "166",
 			"position": [
 				-6323,
 				4507
@@ -3916,7 +2684,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "244",
+			"id": "167",
 			"position": [
 				-5135,
 				423
@@ -3932,7 +2700,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "245",
+			"id": "168",
 			"position": [
 				-6553,
 				3613
@@ -3948,7 +2716,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "246",
+			"id": "169",
 			"position": [
 				-3554,
 				-2991
@@ -3964,7 +2732,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "247",
+			"id": "170",
 			"position": [
 				-6555,
 				-4485
@@ -3980,7 +2748,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "248",
+			"id": "171",
 			"position": [
 				-2117,
 				8035
@@ -3996,7 +2764,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "249",
+			"id": "172",
 			"position": [
 				-6106,
 				-6505
@@ -4012,7 +2780,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "250",
+			"id": "173",
 			"position": [
 				-5708,
 				-2697
@@ -4028,7 +2796,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "251",
+			"id": "174",
 			"position": [
 				-6873,
 				566
@@ -4044,7 +2812,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "252",
+			"id": "175",
 			"position": [
 				-6570,
 				3784
@@ -4060,7 +2828,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "253",
+			"id": "176",
 			"position": [
 				-931,
 				6336
@@ -4076,7 +2844,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "254",
+			"id": "177",
 			"position": [
 				-1872,
 				7022
@@ -4092,7 +2860,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "255",
+			"id": "178",
 			"position": [
 				-332,
 				1680
@@ -4108,7 +2876,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "256",
+			"id": "179",
 			"position": [
 				-1145,
 				5349
@@ -4124,7 +2892,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "257",
+			"id": "180",
 			"position": [
 				-1449,
 				-1306
@@ -4140,7 +2908,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "258",
+			"id": "181",
 			"position": [
 				-2705,
 				7446
@@ -4156,7 +2924,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "259",
+			"id": "182",
 			"position": [
 				-6024,
 				-2440
@@ -4172,7 +2940,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "260",
+			"id": "183",
 			"position": [
 				-2752,
 				759
@@ -4188,7 +2956,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "261",
+			"id": "184",
 			"position": [
 				-2673,
 				588
@@ -4204,7 +2972,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "262",
+			"id": "185",
 			"position": [
 				-1162,
 				1246
@@ -4220,23 +2988,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "263",
-			"position": [
-				11,
-				-1751
-			],
-			"popup": {
-				"title": "Scuba Gear (garage door)",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Scuba gear by the garage door.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "264",
+			"id": "186",
 			"position": [
 				-4818,
 				-1702
@@ -4252,7 +3004,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "265",
+			"id": "187",
 			"position": [
 				-3550,
 				-5248
@@ -4268,7 +3020,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "266",
+			"id": "188",
 			"position": [
 				-2689,
 				421
@@ -4284,7 +3036,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "267",
+			"id": "189",
 			"position": [
 				-5380,
 				266
@@ -4300,7 +3052,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "268",
+			"id": "190",
 			"position": [
 				-3959,
 				-3400
@@ -4316,7 +3068,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "269",
+			"id": "191",
 			"position": [
 				-1060,
 				8417
@@ -4332,7 +3084,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "270",
+			"id": "192",
 			"position": [
 				-5583,
 				6781
@@ -4340,6 +3092,3990 @@
 			"popup": {
 				"title": "Mailbox (Use focus)",
 				"description": "Location: [[State of Leonida|Leonida]]<br/>Random contents (a card, cash, jewelry.). Kick or shoot to open",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "193",
+			"position": [
+				-2739,
+				-6103
+			],
+			"popup": {
+				"title": "Dolphin Mailbox",
+				"description": "Location: [[Key Lento]]<br/>Kick it for cash, drugs or a random card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "194",
+			"position": [
+				-1428,
+				6811
+			],
+			"popup": {
+				"title": "Black Loot Box (cash)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A member found cash in it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "195",
+			"position": [
+				-4404,
+				5578
+			],
+			"popup": {
+				"title": "Purple Drank (warehouse table)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the table at the back of the warehouse.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "196",
+			"position": [
+				-4801,
+				4916
+			],
+			"popup": {
+				"title": "EJ's Loot Bag",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A loot bag with marked bills, near EJ's K17.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "197",
+			"position": [
+				-2555,
+				-2341
+			],
+			"popup": {
+				"title": "Wallet (antenna mast)",
+				"description": "Location: [[Hamlet]]<br/>Almost at the top of the antenna mast. Holds about $200.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "198",
+			"position": [
+				-1578,
+				2944
+			],
+			"popup": {
+				"title": "Drugs (Mannequin House)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Enter through the back door (the front is locked). Pills in a bedroom and on the living room coffee table, weed in another room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "199",
+			"position": [
+				-1624,
+				2903
+			],
+			"popup": {
+				"title": "Acid and Shrooms",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Acid and shrooms inside the house.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "200",
+			"position": [
+				-1679,
+				2873
+			],
+			"popup": {
+				"title": "Weed (garage shelf)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Open the garage door: a bag of weed is on the shelf with the tyres.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "201",
+			"position": [
+				-1864,
+				-5332
+			],
+			"popup": {
+				"title": "Weed",
+				"description": "Location: [[Key Lento]]<br/>A bag of weed in the upstairs bedroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "202",
+			"position": [
+				-3231,
+				-4829
+			],
+			"popup": {
+				"title": "Drug Camp",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A camp with various drugs lying around.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "203",
+			"position": [
+				-2922,
+				7469
+			],
+			"popup": {
+				"title": "Cash and Frisbee (car trunk)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Cash and a frisbee in the trunk of the car.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "204",
+			"position": [
+				-1437,
+				-6866
+			],
+			"popup": {
+				"title": "Shrooms (Burg Facility 5)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In a basket on the desk inside the Burg facility.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "205",
+			"position": [
+				-509,
+				292
+			],
+			"popup": {
+				"title": "Cash Box (staff-only pallet room)",
+				"description": "Location: [[Vice City]]<br/>In the staff-only area of the pallet room (same area as the yellow box): a black box with $200 cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "206",
+			"position": [
+				-7155,
+				-2412
+			],
+			"popup": {
+				"title": "Stash Bag (cartel boat, lower deck)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the cartel boat: on the main level, around the middle of the boat, a slightly hidden stairway leads down. Cash and a stash bag are at the bottom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "207",
+			"position": [
+				801,
+				1251
+			],
+			"popup": {
+				"title": "Cocaine (top floor table)",
+				"description": "Location: [[Vice Beach]]<br/>On a table on the top floor.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "208",
+			"position": [
+				-2187,
+				-5816
+			],
+			"popup": {
+				"title": "Manatee Mailbox",
+				"description": "Location: [[Key Lento]]<br/>Kick the manatee mailbox: a member found the Diego card (America's Next Top Hooker) in it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "209",
+			"position": [
+				-5320,
+				1075
+			],
+			"popup": {
+				"title": "Cash Box (storage room behind the garage)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Open the garage with the dirt bike, go into the next storage room and grab the cash box. Entering the Xero Food Mart through the garage does not raise an alert.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "210",
+			"position": [
+				-6830,
+				3915
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Port Gellhorn]]<br/>Kick the mailbox for random loot.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "211",
+			"position": [
+				-2241,
+				-5480
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Key Lento]]<br/>Use focus on the mailbox in front of the house: if it is highlighted, kick it (or hit it with a bicycle) for random loot. A member got a collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "212",
+			"position": [
+				-4842,
+				-3368
+			],
+			"popup": {
+				"title": "Cash ($650, gas mart 2nd floor)",
+				"description": "Location: [[Watson Bay]]<br/>On the 2nd floor of the gas mart: $650 cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "213",
+			"position": [
+				-1120,
+				1360
+			],
+			"popup": {
+				"title": "Cocaine ($600, bedroom)",
+				"description": "Location: [[Vice City]]<br/>$600 of cocaine on the bedside table in the bedroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "214",
+			"position": [
+				-1162,
+				1313
+			],
+			"popup": {
+				"title": "Purple Drank and Acid (living room)",
+				"description": "Location: [[Vice City]]<br/>$2,150 of drugs (purple drank and acid) in the living room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "215",
+			"position": [
+				-1643,
+				-584
+			],
+			"popup": {
+				"title": "Purple Drank (bathroom)",
+				"description": "Location: [[Vice City]]<br/>In the same apartment as the luxury watch, in the bathroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "216",
+			"position": [
+				-1649,
+				-585
+			],
+			"popup": {
+				"title": "Purple Drank (old lady's apartment)",
+				"description": "Location: [[Vice City]]<br/>First floor, right side, in the apartment with an old lady.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "217",
+			"position": [
+				590,
+				-1824
+			],
+			"popup": {
+				"title": "Acid and Purple Drank (Aqua Stadium)",
+				"description": "Location: [[Gloriana Key]]<br/>Go up to the top of the bleachers and onto the rusty catwalk in the middle of the stadium. Follow it past two vagrants to the viewing platform: acid and purple drank on a table and on the floor to the left.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "218",
+			"position": [
+				-3560,
+				8152
+			],
+			"popup": {
+				"title": "Cash (fireplace)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Search the fireplace for money.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "219",
+			"position": [
+				-695,
+				1322
+			],
+			"popup": {
+				"title": "Floor Vent Cash",
+				"description": "Location: [[Vice City]]<br/>Through the open door on the second floor: $3,000+ in the vent. A SWAT team may be leaving, and two officers keep watch at the front fence: you can sneak in out of sight.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "220",
+			"position": [
+				-4616,
+				6213
+			],
+			"popup": {
+				"title": "Weed (ruins)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Two packages of weed.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "221",
+			"position": [
+				-1470,
+				2750
+			],
+			"popup": {
+				"title": "Cash Envelope (dining table)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A cash envelope on the dining room table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "222",
+			"position": [
+				-6501,
+				3786
+			],
+			"popup": {
+				"title": "Purple Drank (trailer bathroom)",
+				"description": "Location: [[Port Gellhorn]]<br/>Inside the trailer, in the bathroom next to the sink.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "223",
+			"position": [
+				-5085,
+				3894
+			],
+			"popup": {
+				"title": "Shrooms and Acid (hobo camp)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Under the bridge, in the hobo camp.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "224",
+			"position": [
+				-2032,
+				7596
+			],
+			"popup": {
+				"title": "Cocaine (bag in the bushes)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A bag with 2 cocaine.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "225",
+			"position": [
+				-1554,
+				-86
+			],
+			"popup": {
+				"title": "Cash Box (office filing cabinet)",
+				"description": "Location: [[Vice City]]<br/>Inside the office door, on the white filing cabinet.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "226",
+			"position": [
+				861,
+				3412
+			],
+			"popup": {
+				"title": "Purple Drank (scam call center)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Go through the door, then right: on the table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "227",
+			"position": [
+				999,
+				3406
+			],
+			"popup": {
+				"title": "Purple Drank and Ecstasy (beach)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the beach by the tower, near the mattress and chair.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "228",
+			"position": [
+				934,
+				2928
+			],
+			"popup": {
+				"title": "Weed (mini fridge)",
+				"description": "Location: [[Vice Beach]]<br/>On the mini fridge, near the collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "229",
+			"position": [
+				190,
+				2375
+			],
+			"popup": {
+				"title": "Purple Drank (garage)",
+				"description": "Location: [[Vice City]]<br/>At the back of the garage, on one of the tables.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "230",
+			"position": [
+				-6589,
+				3707
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Port Gellhorn]]<br/>Random loot or nothing.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "231",
+			"position": [
+				-6929,
+				162
+			],
+			"popup": {
+				"title": "Weed (below the card)",
+				"description": "Location: [[Capri]]<br/>Right below the collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "232",
+			"position": [
+				-6660,
+				605
+			],
+			"popup": {
+				"title": "Cash Box (Vulcar Marine)",
+				"description": "Location: [[Capri]]<br/>Inside the office cabin, upstairs.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "233",
+			"position": [
+				-2958,
+				-6398
+			],
+			"popup": {
+				"title": "Manatee Mailbox",
+				"description": "Location: [[Key Lento]]<br/>Hit the manatee mailbox to open it. A member found a collectible card inside (Dimitri Petrov).",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "234",
+			"position": [
+				-4000,
+				-4129
+			],
+			"popup": {
+				"title": "Runaway Bag (shed, code 0212)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the shed (door code 0212), a runaway bag on the ground worth about $18,000.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "235",
+			"position": [
+				-5194,
+				5296
+			],
+			"popup": {
+				"title": "Drug Stash (cave)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Enter the cave to pick up drugs and about $1,350.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "236",
+			"position": [
+				-579,
+				1100
+			],
+			"popup": {
+				"title": "Purple Drank (TV cabinet)",
+				"description": "Location: [[Vice City]]<br/>Purple drank on the TV cabinet.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "237",
+			"position": [
+				-4517,
+				-3094
+			],
+			"popup": {
+				"title": "Weed (bedroom bed)",
+				"description": "Location: [[Watson Bay]]<br/>On the bed in the second room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "238",
+			"position": [
+				-921,
+				1237
+			],
+			"popup": {
+				"title": "Mailbox (shoot it open)",
+				"description": "Location: [[Vice City]]<br/>A mailbox next to the flamingo: shoot it to open it. A member found a collectible card inside (Julian Hall).",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "239",
+			"position": [
+				-4990,
+				-7361
+			],
+			"popup": {
+				"title": "Cocaine (underwater pallet)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Underwater by the shipwreck: a cocaine shipment under a pallet.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "240",
+			"position": [
+				-4275,
+				7545
+			],
+			"popup": {
+				"title": "Pills Stash (by the railway)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Hidden under some metal pieces by the rundown railway.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "241",
+			"position": [
+				-2015,
+				7040
+			],
+			"popup": {
+				"title": "Ecstasy (living room table)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the table in the living room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "242",
+			"position": [
+				1557,
+				1128
+			],
+			"popup": {
+				"title": "Mailbox (slap it open)",
+				"description": "Location: [[Vice Beach]]<br/>The mailbox of the house with the cocaine flamingo: hit it to open it. A member found a collectible card inside (Miguel Ayala).",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "243",
+			"position": [
+				328,
+				4678
+			],
+			"popup": {
+				"title": "Drugs (backyard table)",
+				"description": "Location: [[Waning Sands]]<br/>Drugs on a table in the backyard.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "244",
+			"position": [
+				-4102,
+				-1683
+			],
+			"popup": {
+				"title": "Crystal (abandoned freight car)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the abandoned rusty freight car by the curved railway tracks, on the wooden floor next to a knife.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "245",
+			"position": [
+				-5301,
+				1091
+			],
+			"popup": {
+				"title": "Black Loot Box (storage room)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the small storage room at the back of the store. A member found loot inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "246",
+			"position": [
+				-218,
+				6159
+			],
+			"popup": {
+				"title": "Cocaine (sunken boat)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Cocaine inside the sunken boat.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "247",
+			"position": [
+				857,
+				-1686
+			],
+			"popup": {
+				"title": "Cocaine (grounded red boat)",
+				"description": "Location: [[Gloriana Key]]<br/>Inside the grounded red boat.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "248",
+			"position": [
+				-6014,
+				3339
+			],
+			"popup": {
+				"title": "Weed Package (by the lantern)",
+				"description": "Location: [[Port Gellhorn]]<br/>Next to the lantern.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "249",
+			"position": [
+				-4773,
+				6564
+			],
+			"popup": {
+				"title": "Shrooms (overturned truck)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>By the overturned truck.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "250",
+			"position": [
+				-2653,
+				-6345
+			],
+			"popup": {
+				"title": "Mailbox (in front of the house)",
+				"description": "Location: [[Key Lento]]<br/>Mailbox in front of the house. Kick it open: a card can be inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "251",
+			"position": [
+				-2656,
+				-5921
+			],
+			"popup": {
+				"title": "Mailbox (dolphin)",
+				"description": "Location: [[Key Lento]]<br/>Kick or shoot it open. Random contents: a card, cash or nothing. Use Focus to spot mailboxes with loot.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "252",
+			"position": [
+				1543,
+				539
+			],
+			"popup": {
+				"title": "Cocaine (balcony table)",
+				"description": "Location: [[Vice Beach]]<br/>Two half bricks on the table. Find a ladder to the roof and drop down to the balcony.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "253",
+			"position": [
+				-6563,
+				-13
+			],
+			"popup": {
+				"title": "Mailbox (punch it open)",
+				"description": "Location: [[Capri]]<br/>Punch it open: a card can be inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "254",
+			"position": [
+				1067,
+				904
+			],
+			"popup": {
+				"title": "Wallet (yacht)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the yacht, on the table by the red bench.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "255",
+			"position": [
+				-2775,
+				6861
+			],
+			"popup": {
+				"title": "Hanging Sofa ($200)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Shoot down the sofa hanging from the tree and sit on it to find $200.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "256",
+			"position": [
+				-7199,
+				614
+			],
+			"popup": {
+				"title": "Weed (balcony)",
+				"description": "Location: [[Capri]]<br/>On the balcony floor next to the sofa.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "257",
+			"position": [
+				-9699,
+				3314
+			],
+			"popup": {
+				"title": "Ecstasy (Burg Facility 3 vessel)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the vessel, under the left counter at the end.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "258",
+			"position": [
+				482,
+				1202
+			],
+			"popup": {
+				"title": "Cocaine (Vespucci Mansion table)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A full bag of cocaine on the table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "259",
+			"position": [
+				52,
+				3380
+			],
+			"popup": {
+				"title": "Clutch Bags (yoga studio garage)",
+				"description": "Location: [[Waning Sands]]<br/>Clutch bags full of cash in the yoga studio garage. Enter through the side door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "260",
+			"position": [
+				-4924,
+				-2987
+			],
+			"popup": {
+				"title": "Drugs (house)",
+				"description": "Location: [[Watson Bay]]<br/>Two half bricks of cocaine and two packs of weed: under the bed, under the dresser and on a dining room chair. Some loose cash too.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "261",
+			"position": [
+				-4971,
+				-2911
+			],
+			"popup": {
+				"title": "Cocaine (rear bedroom nightstand)",
+				"description": "Location: [[Watson Bay]]<br/>In the bottom of the nightstand in one of the rear bedrooms.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "262",
+			"position": [
+				-4973,
+				-2905
+			],
+			"popup": {
+				"title": "Weed (under the bed)",
+				"description": "Location: [[Watson Bay]]<br/>Under the bed, in the bedroom with the style magazine and the card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "263",
+			"position": [
+				-4970,
+				-2899
+			],
+			"popup": {
+				"title": "Shrooms (dining room table)",
+				"description": "Location: [[Watson Bay]]<br/>On the dining room table. The front door is alarmed: go up the stairs and round the back to the open sliding door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "264",
+			"position": [
+				-1640,
+				-1650
+			],
+			"popup": {
+				"title": "Cash Box (behind the motorcycle spawn)",
+				"description": "Location: [[Vice City]]<br/>Dark green metal cash box on a barrel next to the electrical boxes, in the rear area behind the motorcycle spawn.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "265",
+			"position": [
+				-1346,
+				6526
+			],
+			"popup": {
+				"title": "Drugs (bed, next to the card)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On or next to the bed, right next to the collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "266",
+			"position": [
+				-7543,
+				2021
+			],
+			"popup": {
+				"title": "Pills (second crate)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside a wooden crate, in a different store room from the other pills crate.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "267",
+			"position": [
+				291,
+				5616
+			],
+			"popup": {
+				"title": "Shrooms (in the water)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the shallow water.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "268",
+			"position": [
+				-6633,
+				1727
+			],
+			"popup": {
+				"title": "Weed (billboard)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On top of the billboard, next to the collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "269",
+			"position": [
+				-6765,
+				845
+			],
+			"popup": {
+				"title": "Weed (next to the couch)",
+				"description": "Location: [[Capri]]<br/>On the floor, right next to the couch.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "270",
+			"position": [
+				-630,
+				1572
+			],
+			"popup": {
+				"title": "Cocaine (trailer)",
+				"description": "Location: [[Vice City]]<br/>One half brick of cocaine near the collectible card and two at the opposite end of the trailer, below the pizza box.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "271",
+			"position": [
+				1935,
+				987
+			],
+			"popup": {
+				"title": "Cash Box (garage office)",
+				"description": "Location: [[Vice Beach]]<br/>A black cash box inside the office, reached from the garage behind the parked truck.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "272",
+			"position": [
+				-679,
+				1610
+			],
+			"popup": {
+				"title": "Crystal Meth (cat house)",
+				"description": "Location: [[Vice City]]<br/>A pack of crystal in the run-down cat house.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "273",
+			"position": [
+				-923,
+				888
+			],
+			"popup": {
+				"title": "Cash and Drugs (Lock'N'Store unit)",
+				"description": "Location: [[Vice City]]<br/>Cash and drugs inside a Lock'N'Store storage unit. A member found the drugs in another unit on the other side: $1,800 of anabolics, plus an adrenaline shot and a usable squat rack.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "274",
+			"position": [
+				-4636,
+				-3170
+			],
+			"popup": {
+				"title": "Pills (living room)",
+				"description": "Location: [[Watson Bay]]<br/>On the coffee table in the living room, right after you enter.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "275",
+			"position": [
+				-2943,
+				-2656
+			],
+			"popup": {
+				"title": "Pills and Purple Drank (store shelves)",
+				"description": "Location: [[Hamlet]]<br/>3 Pills and 1 Purple Drank on the back shelf, and 1 more Pills on the table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "276",
+			"position": [
+				-7317,
+				723
+			],
+			"popup": {
+				"title": "Clutch Bag (garage)",
+				"description": "Location: [[Capri]]<br/>In the same garage as the Purple Drank.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "277",
+			"position": [
+				-3588,
+				8012
+			],
+			"popup": {
+				"title": "Mailbox (shoot it)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Use Focus mode: the mailbox shines white. Shoot it to get a collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "278",
+			"position": [
+				-6294,
+				-6583
+			],
+			"popup": {
+				"title": "Drug Bag (hangar)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A bag full of drugs inside the hangar.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "279",
+			"position": [
+				-3634,
+				-6637
+			],
+			"popup": {
+				"title": "Cocaine in Sunken Car",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Three packages of cocaine in the trunk of a sunken car.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "280",
+			"position": [
+				-7945,
+				-479
+			],
+			"popup": {
+				"title": "Cash (RHIB boat)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Loose cash at the front of the RHIB boat on the trailer (no yellow loot box).",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "281",
+			"position": [
+				-5240,
+				8148
+			],
+			"popup": {
+				"title": "Half Brick of Cocaine",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the floor, next to the collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "282",
+			"position": [
+				-685,
+				1608
+			],
+			"popup": {
+				"title": "Crystal Meth (bedroom with cats)",
+				"description": "Location: [[Vice City]]<br/>In the bedroom with the cats, at the top of the bed.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "283",
+			"position": [
+				-6423,
+				3805
+			],
+			"popup": {
+				"title": "Weed (table)",
+				"description": "Location: [[Port Gellhorn]]<br/>A bag of weed on the table inside the house.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "284",
+			"position": [
+				1791,
+				737
+			],
+			"popup": {
+				"title": "Cocaine (two half bricks)",
+				"description": "Location: [[Vice Beach]]<br/>On a shelf in the garage, next to the Bravado Youga.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "285",
+			"position": [
+				-2609,
+				-1569
+			],
+			"popup": {
+				"title": "Black Loot Box (office desk)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the desk in the office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "286",
+			"position": [
+				-2611,
+				-1563
+			],
+			"popup": {
+				"title": "Purple Drank (office kitchen)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the kitchen area of the office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "287",
+			"position": [
+				-1434,
+				2497
+			],
+			"popup": {
+				"title": "Cash Box (gas station office)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the back office of the Xero gas station. A member found $1,810 inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "288",
+			"position": [
+				-1744,
+				7163
+			],
+			"popup": {
+				"title": "Shrooms (shallow water)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A package of shrooms in the shallow water, just past the plastic chair.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "289",
+			"position": [
+				-476,
+				4428
+			],
+			"popup": {
+				"title": "Weed and Purple Drank (garage)",
+				"description": "Location: [[Waning Sands]]<br/>On the back shelf of the garage: the door is on the left side of the house.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "290",
+			"position": [
+				-13,
+				3528
+			],
+			"popup": {
+				"title": "Purple Drank (garage)",
+				"description": "Location: [[Waning Sands]]<br/>In the back left corner of the garage: enter through the unlocked side door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "291",
+			"position": [
+				-4339,
+				5603
+			],
+			"popup": {
+				"title": "Lockbox (by the basketball hoop)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A small lockbox. Random contents: a member found the Lupin Juarez card here.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "292",
+			"position": [
+				-382,
+				2244
+			],
+			"popup": {
+				"title": "Lockbox (office)",
+				"description": "Location: [[Vice City]]<br/>A black lockbox in the office, in the same room as the card pinned to the wall. Random contents: a member found the J.D. Wild card here.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "293",
+			"position": [
+				-6423,
+				2730
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Port Gellhorn]]<br/>Kick or shoot to open. Random contents: a card, cash, or nothing... Use focus to find mailboxes with loot. A member found the Bingo Johnson card here.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "294",
+			"position": [
+				-2713,
+				-3561
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Hamlet]]<br/>Kick or shoot to open. Random contents: a card, cash, or nothing... Use focus to find mailboxes with loot. A member found the Katie K card here.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "295",
+			"position": [
+				-6648,
+				80
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Capri]]<br/>Kick or shoot to open. Random contents: a card, cash, or nothing... Use focus to find mailboxes with loot. In front of the house with the luxury watch. A member found the Ricardo Zamudio card here.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "296",
+			"position": [
+				-1964,
+				183
+			],
+			"popup": {
+				"title": "Weed (toilet tank)",
+				"description": "Location: [[Vice City]]<br/>In the bathroom: open the toilet tank (on-screen prompt) to find packages of weed.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "297",
+			"position": [
+				-1247,
+				3
+			],
+			"popup": {
+				"title": "Cocaine and Stash (master bedroom)",
+				"description": "Location: [[Vice City]]<br/>In the master bedroom of the house: cocaine and a stash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "298",
+			"position": [
+				644,
+				3880
+			],
+			"popup": {
+				"title": "Purple Drank (house party)",
+				"description": "Location: [[Waning Sands]]<br/>At a house party with coloured lights outside: the purple drank is on the table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "299",
+			"position": [
+				-5538,
+				6912
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Kick or shoot it open: random contents.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "300",
+			"position": [
+				1860,
+				1696
+			],
+			"popup": {
+				"title": "Ecstasy (rooftop tower)",
+				"description": "Location: [[Vice Beach]]<br/>In the small round tower on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "301",
+			"position": [
+				-2882,
+				-6536
+			],
+			"popup": {
+				"title": "Mailbox (manatee)",
+				"description": "Location: [[Key Lento]]<br/>The manatee-shaped mailbox next door to the cocaine flamingo house. Kick or shoot it open: it can hold cocaine.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "302",
+			"position": [
+				-838,
+				1139
+			],
+			"popup": {
+				"title": "Jewellery and Weed (garage)",
+				"description": "Location: [[Vice City]]<br/>In the garage, on the right.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "303",
+			"position": [
+				-1132,
+				397
+			],
+			"popup": {
+				"title": "Hidden Cash Stash (Casa Guardia)",
+				"description": "Location: [[Vice City]]<br/>Under a removable wooden floorboard on the upper floor, near the clock and the ladder.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "304",
+			"position": [
+				-5359,
+				-3130
+			],
+			"popup": {
+				"title": "Cocaine Bricks (Palmer Fishing Warehouse)",
+				"description": "Location: [[Watson Bay]]<br/>Several bricks of cocaine on this table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "305",
+			"position": [
+				-6859,
+				619
+			],
+			"popup": {
+				"title": "Weed (dominoes table)",
+				"description": "Location: [[Capri]]<br/>Where the dominoes table is, at the same spot as the collectible card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "306",
+			"position": [
+				-1273,
+				2691
+			],
+			"popup": {
+				"title": "Cocaine Brick (Cellerica bell tower)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the bell tower. Use a car to climb onto the slanted roof on the left, then reach the bell tower.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "307",
+			"position": [
+				-1871,
+				-2068
+			],
+			"popup": {
+				"title": "Jewellery and Purple Drank (blue house)",
+				"description": "Location: [[Vice City]]<br/>In the enterable blue house: jewellery on the dining table, purple drank on the table next to the side door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "308",
+			"position": [
+				-1142,
+				210
+			],
+			"popup": {
+				"title": "Lockbox",
+				"description": "Location: [[Vice City]]<br/>On the 1st floor, in a room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "309",
+			"position": [
+				1224,
+				1439
+			],
+			"popup": {
+				"title": "Purple Drank and Cash (building by the bridge)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Purple drank and a little cash inside the building by the bridge.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "310",
+			"position": [
+				-7075,
+				447
+			],
+			"popup": {
+				"title": "Clutch Bag (bedroom)",
+				"description": "Location: [[Capri]]<br/>In the bedroom, next to the bed.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "311",
+			"position": [
+				-1250,
+				-86
+			],
+			"popup": {
+				"title": "Cash and Purple Drank (bedroom)",
+				"description": "Location: [[Vice City]]<br/>Cash and purple drank in the bedroom of this house.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "312",
+			"position": [
+				-6327,
+				4426
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Port Gellhorn]]<br/>This mailbox contains a little cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "313",
+			"position": [
+				760,
+				576
+			],
+			"popup": {
+				"title": "Money Case",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A small case of money.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "314",
+			"position": [
+				1042,
+				-1326
+			],
+			"popup": {
+				"title": "Cocaine Bundles (capsized boat)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>About $4,800 in cocaine bundles near a capsized boat, in shallow water.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "315",
+			"position": [
+				-1105,
+				-2772
+			],
+			"popup": {
+				"title": "Purple Drank and Cash (garage)",
+				"description": "Location: [[Vice City]]<br/>In the garage: cash on the couch, purple drank on the wooden crate.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "316",
+			"position": [
+				-1090,
+				942
+			],
+			"popup": {
+				"title": "Cocaine and Pills (pharmacy)",
+				"description": "Location: [[Vice City]]<br/>Half a brick of cocaine and pills in the pharmacy. With the registers it is about $6,000 in all. Best to enter through the back.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "317",
+			"position": [
+				-1891,
+				-349
+			],
+			"popup": {
+				"title": "Cash Case (airport office)",
+				"description": "Location: [[Vice City]]<br/>A case in the office, up the stairs.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "318",
+			"position": [
+				-1178,
+				1180
+			],
+			"popup": {
+				"title": "Black Loot Box (office)",
+				"description": "Location: [[Vice City]]<br/>Inside the office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "319",
+			"position": [
+				-844,
+				1397
+			],
+			"popup": {
+				"title": "Jewellery Stash (5th floor)",
+				"description": "Location: [[Vice City]]<br/>About $300 of jewellery in the bedroom of one of the apartments you can break into, on the 5th floor (not counting the ground floor).",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "320",
+			"position": [
+				-4946,
+				4037
+			],
+			"popup": {
+				"title": "Cash (money truck, after Twist Wrist)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>After completing Twist Wrist, Smash and Grab, the money truck is still here surrounded by police, with about $800 on the ground outside the doors.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "321",
+			"position": [
+				-4550,
+				7531
+			],
+			"popup": {
+				"title": "Stash Bag (garage)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the left side at the back, next to the jeep. A blue stash bag, not a yellow box.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "322",
+			"position": [
+				-2340,
+				-5641
+			],
+			"popup": {
+				"title": "Cash under the Laundry Basket",
+				"description": "Location: [[Key Lento]]<br/>Under the laundry basket next to the steps where you pick up the card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "323",
+			"position": [
+				-3774,
+				-5207
+			],
+			"popup": {
+				"title": "Dead Body (cocaine and cash)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Near the dog beach: a dead body with a baggie of cocaine and $1,200 in his wallet. His car is nearby.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "324",
+			"position": [
+				-732,
+				1806
+			],
+			"popup": {
+				"title": "Gray Loot Box (liquor store storage)",
+				"description": "Location: [[Vice City]]<br/>Go in through the storage door of the liquor store.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "325",
+			"position": [
+				-3264,
+				7995
+			],
+			"popup": {
+				"title": "Anabolics (bathroom)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the cart between the sink and the toilet. There is adrenaline by the rear entrance and the bathroom door: you can enter by the back door and reach both without alarming the owner.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "326",
+			"position": [
+				-1049,
+				-1328
+			],
+			"popup": {
+				"title": "Cash Box (Grand Majestic rooftop)",
+				"description": "Location: [[Vice City]]<br/>On a step stool inside the rooftop maintenance room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "327",
+			"position": [
+				-1879,
+				-1926
+			],
+			"popup": {
+				"title": "Toilet Cash",
+				"description": "Location: [[Vice City]]<br/>In the bathroom: check the toilet for cash (about $700–1,000).",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "328",
+			"position": [
+				-2901,
+				-6383
+			],
+			"popup": {
+				"title": "Black Loot Box (Wonder Whale bar)",
+				"description": "Location: [[Key Lento]]<br/>In the bar counter at the Wonder Whale.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "329",
+			"position": [
+				-2739,
+				-6409
+			],
+			"popup": {
+				"title": "Black Loot Box (hotel pool bar)",
+				"description": "Location: [[Key Lento]]<br/>In the counter of the hotel's swimming pool bar.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "330",
+			"position": [
+				-4505,
+				-4430
+			],
+			"popup": {
+				"title": "Hidden Cash (floorboard)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Under a hidden floorboard near the window of the main building: use focus to find it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "331",
+			"position": [
+				-1643,
+				-590
+			],
+			"popup": {
+				"title": "Narcotics (4th floor apartment)",
+				"description": "Location: [[Vice City]]<br/>On the fourth floor, behind the front door: a bag of narcotics, in the same apartment as the watch and the card.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "332",
+			"position": [
+				-1870,
+				-5331
+			],
+			"popup": {
+				"title": "Cocaine and Ecstasy (kitchen)",
+				"description": "Location: [[Key Lento]]<br/>In the kitchen: one on the counter and one in the sink, right as you walk in.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "333",
+			"position": [
+				-6326,
+				-6549
+			],
+			"popup": {
+				"title": "Mailbox (Chicky's Tiki Bar)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>The mailbox at Chicky's bar: shoot it open. A member found a wrestling card inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "334",
+			"position": [
+				-2184,
+				-5506
+			],
+			"popup": {
+				"title": "Mailbox",
+				"description": "Location: [[Key Lento]]<br/>A member found half a brick of cocaine inside, worth $200.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "335",
+			"position": [
+				-6454,
+				-4316
+			],
+			"popup": {
+				"title": "9 Cocaine Bricks (sunken ship container)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>After Kenton's final mission, go back to the sunken ship: inside an open shipping container there are 9 pieces of cocaine and an H-AT rocket launcher.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "336",
+			"position": [
+				-1401,
+				132
+			],
+			"popup": {
+				"title": "Cocaine (broken boat, dry dock)",
+				"description": "Location: [[Vice City]]<br/>Cocaine packages hidden at the back of the broken boat in the dry dock.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "337",
+			"position": [
+				-4073,
+				2032
+			],
+			"popup": {
+				"title": "Weed (abandoned house)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the abandoned house: weed packages on the table under the broken window.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "338",
+			"position": [
+				-4656,
+				-3283
+			],
+			"popup": {
+				"title": "White Box (boat)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A white box on the boat. Random item.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "339",
+			"position": [
+				-6338,
+				3303
+			],
+			"popup": {
+				"title": "Cash Box (Dale's Shopwell)",
+				"description": "Location: [[Port Gellhorn]]<br/>In the staff-only storage room behind the checkout counter at Dale's Shopwell, Cavalry St, Port Gellhorn: a metal lockbox on a shelving unit.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "340",
+			"position": [
+				-5251,
+				3949
+			],
+			"popup": {
+				"title": "Black Loot Box (by the river)",
+				"description": "Location: [[Port Gellhorn]]<br/>Near a hot dog cart on the river bank. A member found $353 inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "341",
+			"position": [
+				528,
+				1463
+			],
+			"popup": {
+				"title": "Loose Cash (garage)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the garage, on the left as you go through the doorway: loose cash on the table counter.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "342",
+			"position": [
+				133,
+				-1625
+			],
+			"popup": {
+				"title": "First Aid Box (small pool)",
+				"description": "Location: [[Vice City]]<br/>Behind the small pool (behind the big one with the orca): a first aid box with Adrenaline and Zombix.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "343",
+			"position": [
+				-4568,
+				-3131
+			],
+			"popup": {
+				"title": "Pills (outside)",
+				"description": "Location: [[Watson Bay]]<br/>On the table with balloons, at the back of the house.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "344",
+			"position": [
+				-4003,
+				5724
+			],
+			"popup": {
+				"title": "Black Loot Box (Bunch Farms Country Store)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Behind the shop counter, under a table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "345",
+			"position": [
+				-595,
+				1092
+			],
+			"popup": {
+				"title": "Weed and Crystal (crime scene apartment)",
+				"description": "Location: [[Vice City]]<br/>3rd-floor apartment at the end, with crime scene tape across the door. A bag of weed is on the table and crystal is on the floor at the back of the room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "346",
+			"position": [
+				1609,
+				114
+			],
+			"popup": {
+				"title": "Cash Box (LTD Food Mart office)",
+				"description": "Location: [[Vice Beach]]<br/>In the office of the LTD Food Mart, where the security cameras are. Enter through the garage door to avoid the alarm.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "347",
+			"position": [
+				-4798,
+				4418
+			],
+			"popup": {
+				"title": "Weed (by the radio)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A bag of weed next to a radio and fireworks.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "348",
+			"position": [
+				-6359,
+				4334
+			],
+			"popup": {
+				"title": "Cash (wall vent, Stash House)",
+				"description": "Location: [[Port Gellhorn]]<br/>Inside a wall vent on the main wall, opposite the back door. Use Focus to spot it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "349",
+			"position": [
+				-1354,
+				406
+			],
+			"popup": {
+				"title": "Cash Box (garage behind Hyper Ink)",
+				"description": "Location: [[Vice City]]<br/>In the garage behind the tattoo parlor. Break in through the garage door or through the back of the shop.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "350",
+			"position": [
+				-1220,
+				-425
+			],
+			"popup": {
+				"title": "Lockbox (ground-floor storage room)",
+				"description": "Location: [[Vice City]]<br/>In the back storage room on the ground floor.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "351",
+			"position": [
+				1937,
+				1783
+			],
+			"popup": {
+				"title": "Cash Box (Albany Hotel)",
+				"description": "Location: [[Vice Beach]]<br/>Inside the Albany Hotel. Enter through the grey door at the bottom left of the building, on the south side.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "352",
+			"position": [
+				-6837,
+				-3
+			],
+			"popup": {
+				"title": "Antibiotics, Wallet and Anabolics (Pet Pep Veterinary)",
+				"description": "Location: [[Capri]]<br/>Antibiotics, a wallet with cash, an adrenaline shot and anabolics inside the Pet Pep veterinary clinic.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "353",
+			"position": [
+				-1278,
+				988
+			],
+			"popup": {
+				"title": "Weed (store storage room)",
+				"description": "Location: [[Vice City]]<br/>On the freezer in the storage room of the Xero Food Mart.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "354",
+			"position": [
+				-1260,
+				30
+			],
+			"popup": {
+				"title": "Cash (toilet tank)",
+				"description": "Location: [[Vice City]]<br/>Open the toilet tank in the bathroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "355",
+			"position": [
+				-7632,
+				-4805
+			],
+			"popup": {
+				"title": "Weed (Burg Facility 4)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the table inside the underwater facility.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "356",
+			"position": [
+				-8047,
+				-6784
+			],
+			"popup": {
+				"title": "Half Brick of Cocaine (flamingo hideout)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On a table inside, where the Cocaine Flamingo is.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "357",
+			"position": [
+				20,
+				3673
+			],
+			"popup": {
+				"title": "Crystal (garage shelf)",
+				"description": "Location: [[Waning Sands]]<br/>On the metal wire shelf at the back left of the garage.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "358",
+			"position": [
+				-848,
+				1658
+			],
+			"popup": {
+				"title": "Cocaine Brick (back bedroom)",
+				"description": "Location: [[Vice City]]<br/>On the dresser in the back bedroom. The people sleeping inside turn hostile.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "359",
+			"position": [
+				-2814,
+				6162
+			],
+			"popup": {
+				"title": "Weed (on the bench)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A package of weed on the bench.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "360",
+			"position": [
+				1419,
+				2104
+			],
+			"popup": {
+				"title": "Cash Envelope (reception desk)",
+				"description": "Location: [[Vice Beach]]<br/>An envelope of cash behind the receptionist's desk.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "361",
+			"position": [
+				-958,
+				6544
+			],
+			"popup": {
+				"title": "Cash Box (employee break room)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the employee building, on the left, on top of the microwave. The employees turn hostile.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "362",
+			"position": [
+				-950,
+				-2192
+			],
+			"popup": {
+				"title": "Cash Box (City Hall office)",
+				"description": "Location: [[Vice City]]<br/>Through the City Hall back door, straight on and then right into the storage room; the cash box is in the office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "363",
+			"position": [
+				-1410,
+				834
+			],
+			"popup": {
+				"title": "Weed (storage room, by the exit door)",
+				"description": "Location: [[Vice City]]<br/>On the west side of the storage room, next to the exit door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "364",
+			"position": [
+				1734,
+				1928
+			],
+			"popup": {
+				"title": "Cocaine (abandoned boat)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the abandoned boat in the middle of the island. Move the metal sheet to find cocaine and a yellow loot box.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "365",
+			"position": [
+				-1290,
+				800
+			],
+			"popup": {
+				"title": "Cannabis Vape Oil (garage)",
+				"description": "Location: [[Vice City]]<br/>Two packages on the left side of the garage, next to the moped.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "366",
+			"position": [
+				-1448,
+				-1295
+			],
+			"popup": {
+				"title": "Weed and Purple Drank (apartment below the Kitty Litter Lab)",
+				"description": "Location: [[Vice City]]<br/>In the apartment below the Kitty Litter Lab on SW 7th Ave. The people inside turn hostile.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "367",
+			"position": [
+				-2296,
+				3922
+			],
+			"popup": {
+				"title": "Pills (boat workshop)",
+				"description": "Location: [[Ambrosia]]<br/>Pills on the tables next to the boat being stripped in the workshop.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "368",
+			"position": [
+				36,
+				3187
+			],
+			"popup": {
+				"title": "Weed (garage shelf, side door)",
+				"description": "Location: [[Waning Sands]]<br/>Enter the garage through the side door: the weed is on a shelf in the corner on the left.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "369",
+			"position": [
+				895,
+				1279
+			],
+			"popup": {
+				"title": "Lockbox (workbench)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the workbench.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "370",
+			"position": [
+				934,
+				2165
+			],
+			"popup": {
+				"title": "Acid, Pills, Purple Drank and Anabolics (warehouse)",
+				"description": "Location: [[Vice Beach]]<br/>On the shelves behind the barred gates in the warehouse.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "371",
+			"position": [
+				-2690,
+				576
+			],
+			"popup": {
+				"title": "Cash Box (house)",
+				"description": "Location: [[Vice City]]<br/>A box with a small amount of cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "372",
+			"position": [
+				418,
+				1403
+			],
+			"popup": {
+				"title": "Jewellery (bedroom table)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On a table in the bedroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "373",
+			"position": [
+				-3902,
+				-2046
+			],
+			"popup": {
+				"title": "Weed (ruined building)",
+				"description": "Location: [[Watson Bay]]<br/>Four bags of weed on the table in the north-west corner of the ruined building.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "374",
+			"position": [
+				-1904,
+				-5497
+			],
+			"popup": {
+				"title": "Cash Box (Manatee's Rest)",
+				"description": "Location: [[Key Lento]]<br/>In the back of the bar.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "375",
+			"position": [
+				-761,
+				1243
+			],
+			"popup": {
+				"title": "Cash, Wallet and Purple Drank (3rd-floor apartment)",
+				"description": "Location: [[Vice City]]<br/>3rd-floor apartment: a cash bundle on the drawer by the bed, a wallet with cash on the bed, and purple drank by the bathroom mirror.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "376",
+			"position": [
+				-736,
+				1212
+			],
+			"popup": {
+				"title": "Purple Drank (pink living room)",
+				"description": "Location: [[Vice City]]<br/>On the TV cabinet in the pink living room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "377",
+			"position": [
+				-648,
+				1130
+			],
+			"popup": {
+				"title": "Purple Drank and Cash (bedroom drawers)",
+				"description": "Location: [[Vice City]]<br/>In the bedroom: purple drank on the drawer next to the bed and a cash bundle on the large drawer.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "378",
+			"position": [
+				236,
+				-318
+			],
+			"popup": {
+				"title": "Black Package (luggage building storage room)",
+				"description": "Location: [[Vice City]]<br/>In the luggage building: enter door number 2, then the door marked \"Storage\". The package is in the open desk drawer.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "379",
+			"position": [
+				-1215,
+				794
+			],
+			"popup": {
+				"title": "Lockbox (second floor)",
+				"description": "Location: [[Vice City]]<br/>On the second floor, in a room. A member found cash in it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "380",
+			"position": [
+				-473,
+				1807
+			],
+			"popup": {
+				"title": "Clutch Bag and Purple Drank (offices)",
+				"description": "Location: [[Vice City]]<br/>A clutch bag on the desk in the main office, and purple drank in the second-floor office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "381",
+			"position": [
+				-2674,
+				-3488
+			],
+			"popup": {
+				"title": "Cash Box (office, code 8651)",
+				"description": "Location: [[Hamlet]]<br/>Inside the building, behind the door with the code 8651: on the shelf in the office. Drugs are also on the black shelf and by the outside door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "382",
+			"position": [
+				-1114,
+				-207
+			],
+			"popup": {
+				"title": "Cash (rooftop vent)",
+				"description": "Location: [[Vice City]]<br/>On the vent on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "383",
+			"position": [
+				-1044,
+				109
+			],
+			"popup": {
+				"title": "Weed (living room table)",
+				"description": "Location: [[Vice City]]<br/>Inside the house, on the table in the living room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "384",
+			"position": [
+				1467,
+				87
+			],
+			"popup": {
+				"title": "Clutch Bags (lobby and roof)",
+				"description": "Location: [[Vice Beach]]<br/>Two clutch bags: one on the left-hand table in the lobby, the other in the room on the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "385",
+			"position": [
+				-1966,
+				6994
+			],
+			"popup": {
+				"title": "Weed (fireplace)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the fireplace, next to the beers.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "386",
+			"position": [
+				-7565,
+				1971
+			],
+			"popup": {
+				"title": "Lockbox (Coast Guard storage room)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Second floor: cross the office and take the door on the left, then the storage room on the left. The box is on the shelf behind the door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "387",
+			"position": [
+				-2762,
+				490
+			],
+			"popup": {
+				"title": "Weed (abandoned mobile home)",
+				"description": "Location: [[Vice City]]<br/>Inside the abandoned mobile home, where a drifter keeps his stash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "388",
+			"position": [
+				-7236,
+				168
+			],
+			"popup": {
+				"title": "Clutch (front desk)",
+				"description": "Location: [[Capri]]<br/>On the table by the reception desk, on the right as you go into the club. About $80 inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "389",
+			"position": [
+				-1573,
+				4344
+			],
+			"popup": {
+				"title": "Stash (ladies' restroom toilet)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Hidden in the toilet in the ladies' restroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "390",
+			"position": [
+				-4409,
+				-250
+			],
+			"popup": {
+				"title": "Wooden Crate (garage storage)",
+				"description": "Location: [[Vice City]]<br/>In the storage area of the garage: a wooden crate with adrenaline and cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "391",
+			"position": [
+				-4098,
+				-2350
+			],
+			"popup": {
+				"title": "Lockbox (store storage room)",
+				"description": "Location: [[Watson Bay]]<br/>Black lockbox in the largest storage room of the store.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "392",
+			"position": [
+				-1417,
+				800
+			],
+			"popup": {
+				"title": "Purple Drank (2nd-floor living room)",
+				"description": "Location: [[Vice City]]<br/>On the table in the living room, on the second floor.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "393",
+			"position": [
+				-5721,
+				3802
+			],
+			"popup": {
+				"title": "Weed (blanket)",
+				"description": "Location: [[Port Gellhorn]]<br/>A pack of weed on the blanket at the dumping ground.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "394",
+			"position": [
+				1139,
+				2365
+			],
+			"popup": {
+				"title": "Lockbox (on the bed)",
+				"description": "Location: [[Vice Beach]]<br/>On the bed in the bedroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "395",
+			"position": [
+				-2198,
+				-5235
+			],
+			"popup": {
+				"title": "Black Lockbox (upstairs bedroom)",
+				"description": "Location: [[Key Lento]]<br/>In the upstairs bedroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "396",
+			"position": [
+				-3592,
+				-4448
+			],
+			"popup": {
+				"title": "Black Lockbox (boat at the end of the pier)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the boat at the end of the pier: cocaine and cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "397",
+			"position": [
+				-3365,
+				-4500
+			],
+			"popup": {
+				"title": "Black Lockbox (boat by the dock)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the boat moored at the end of the pier: cocaine and cash.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "398",
+			"position": [
+				-2207,
+				-2275
+			],
+			"popup": {
+				"title": "Cash (mausoleum)",
+				"description": "Location: [[Vice City]]<br/>A little cash inside the mausoleum; the door is open.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "399",
+			"position": [
+				-1095,
+				716
+			],
+			"popup": {
+				"title": "Cash Box (Emilio's Auto Center)",
+				"description": "Location: [[Vice City]]<br/>On the office desk. No code or padlock.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "400",
+			"position": [
+				-4594,
+				-2937
+			],
+			"popup": {
+				"title": "Lockbox (garage shelf)",
+				"description": "Location: [[Watson Bay]]<br/>In the garage, on the shelf behind the car. Cash inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "401",
+			"position": [
+				-1334,
+				-903
+			],
+			"popup": {
+				"title": "Cocaine and Purple Drank (storage units)",
+				"description": "Location: [[Vice City]]<br/>Cocaine on the shelf in the third storage unit from the right, purple drank in the second unit from the left.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "402",
+			"position": [
+				-6476,
+				3093
+			],
+			"popup": {
+				"title": "Lockbox (corner room)",
+				"description": "Location: [[Port Gellhorn]]<br/>On a table in the corner of the room behind the single door on the south side of the building. Random contents: a member found a collectible card in it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "403",
+			"position": [
+				-612,
+				1121
+			],
+			"popup": {
+				"title": "Drugs and Cash (apartment 209)",
+				"description": "Location: [[Vice City]]<br/>Second floor, apartment 209: weed in the living room, crystal on the dining table, purple drank in the kitchen and the bathroom, a cash bundle and a black lockbox in the bedroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "404",
+			"position": [
+				-2350,
+				-777
+			],
+			"popup": {
+				"title": "Purple Drank and Cocaine (airport lost and found)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the airport's lost and found room: one purple drank and one brick of cocaine.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "405",
+			"position": [
+				-1721,
+				-1772
+			],
+			"popup": {
+				"title": "Lockbox (store office)",
+				"description": "Location: [[Vice City]]<br/>In the office at the back of the convenience store. Cash inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "406",
+			"position": [
+				-1212,
+				-1211
+			],
+			"popup": {
+				"title": "Lockbox (Frank's Waffles)",
+				"description": "Location: [[Vice City]]<br/>In the back room of Frank's Waffles.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "407",
+			"position": [
+				-1633,
+				1411
+			],
+			"popup": {
+				"title": "Black Lockbox (Warehouse Office)",
+				"description": "Location: [[Vice City]]<br/>On the blue shelves in the office. A member found $1,750 here.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "408",
+			"position": [
+				-1786,
+				142
+			],
+			"popup": {
+				"title": "Cash Box (Ride & Glide Office)",
+				"description": "Location: [[Vice City]]<br/>On the filing cabinet next to the printer, in the small office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "409",
+			"position": [
+				-4493,
+				215
+			],
+			"popup": {
+				"title": "Lockbox (247 Storage Room)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the shelves in the storage room of the store.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "410",
+			"position": [
+				-7622,
+				4856
+			],
+			"popup": {
+				"title": "Weed (Pond)",
+				"description": "Location: [[Port Gellhorn]]<br/>In the pond, on the overturned shopping cart.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "411",
+			"position": [
+				-4523,
+				-4418
+			],
+			"popup": {
+				"title": "Black Lockbox (Fishing Shacks Boat)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the boat moored at the dock. A member found cash and cocaine in it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "412",
+			"position": [
+				-2690,
+				494
+			],
+			"popup": {
+				"title": "Purple Drank (Mobile Home Shelf)",
+				"description": "Location: [[Vice City]]<br/>On the shelf against the wall, inside the mobile home.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "413",
+			"position": [
+				-5163,
+				-2914
+			],
+			"popup": {
+				"title": "Black Lockbox (Garth's Boat Repairs)",
+				"description": "Location: [[Watson Bay]]<br/>On the outdoor workbench.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "414",
+			"position": [
+				-5327,
+				-3038
+			],
+			"popup": {
+				"title": "Black Lockbox (Bait Shop)",
+				"description": "Location: [[Watson Bay]]<br/>Behind the bait shop, on top of the white cooler. A member found some cash in it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "415",
+			"position": [
+				1458,
+				-3
+			],
+			"popup": {
+				"title": "Clutch Bag (Roof Terrace)",
+				"description": "Location: [[Vice Beach]]<br/>Take the elevator to the roof, climb the ladder next to the tower, then go down the ladder on the other side. The bag is on a table. A member also found adrenaline on the next table.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "416",
+			"position": [
+				-1405,
+				-1315
+			],
+			"popup": {
+				"title": "Lockbox (Warehouse Office)",
+				"description": "Location: [[Vice City]]<br/>On the filing cabinet in the office. Cash inside.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "417",
+			"position": [
+				818,
+				1408
+			],
+			"popup": {
+				"title": "Anabolics (Gym Room)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Upstairs in the gym room, on the white console.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "418",
+			"position": [
+				-1178,
+				237
+			],
+			"popup": {
+				"title": "Jewelry Bags (Fast Cash Toilet Tank)",
+				"description": "Location: [[Vice City]]<br/>Three jewelry bags hidden in the toilet tank, in the restricted office area of Fast Cash. Shoot the lid off the tank to reach them.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "419",
+			"position": [
+				-1289,
+				-1676
+			],
+			"popup": {
+				"title": "Cash Box (Bank Storage Room)",
+				"description": "Location: [[Vice City]]<br/>A black cash box on the table in the storage room of the Fleeca bank. Random contents.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "420",
+			"position": [
+				-6760,
+				3772
+			],
+			"popup": {
+				"title": "Weed (Trailer Bed)",
+				"description": "Location: [[Port Gellhorn]]<br/>In the trailer, on the bed.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "421",
+			"position": [
+				-6569,
+				4351
+			],
+			"popup": {
+				"title": "Pills (Boat Crate)",
+				"description": "Location: [[Port Gellhorn]]<br/>In the crate on the boat behind Brooks Boatworks: 3 packs of pills.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "422",
+			"position": [
+				-1142,
+				7045
+			],
+			"popup": {
+				"title": "Weed (Car Trunk)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Two bags of weed in the trunk of the parked car: shoot the trunk to open it.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "423",
+			"position": [
+				-2599,
+				-3180
+			],
+			"popup": {
+				"title": "Purple Drank (Cafeteria Counter)",
+				"description": "Location: [[Hamlet]]<br/>Behind the counter in Mariana's Cafeteria.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "424",
+			"position": [
+				-2641,
+				-3175
+			],
+			"popup": {
+				"title": "Weed and Jewelry (Apartment Table)",
+				"description": "Location: [[Hamlet]]<br/>Top-floor apartment on the right: on the table as you enter.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "425",
+			"position": [
+				-2646,
+				-3184
+			],
+			"popup": {
+				"title": "Purple Drank (Green Bathroom)",
+				"description": "Location: [[Hamlet]]<br/>First-floor apartment on the right, in the bathroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "426",
+			"position": [
+				-2668,
+				-3177
+			],
+			"popup": {
+				"title": "Weed (Bathroom Sink)",
+				"description": "Location: [[Hamlet]]<br/>First-floor apartment on the left, in the bathroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "427",
+			"position": [
+				-6869,
+				3975
+			],
+			"popup": {
+				"title": "Pills (La Cascara Motel, Top Floor)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the tables on the top floor, with 9 more packs in the room with the safe.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "428",
+			"position": [
+				-2680,
+				-3169
+			],
+			"popup": {
+				"title": "Purple Drank (Pink Bathroom)",
+				"description": "Location: [[Hamlet]]<br/>First-floor apartment on the right, in the bathroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "429",
+			"position": [
+				-2693,
+				-3167
+			],
+			"popup": {
+				"title": "Purple Drank (Top-Floor Bathroom)",
+				"description": "Location: [[Hamlet]]<br/>Top-floor apartment on the left, in the bathroom.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "430",
+			"position": [
+				-6385,
+				3893
+			],
+			"popup": {
+				"title": "Cash Box (Shoe Store Storage Room)",
+				"description": "Location: [[Port Gellhorn]]<br/>A black cash box on the shelf with the shoe boxes, near the garage door.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "431",
+			"position": [
+				-1349,
+				7120
+			],
+			"popup": {
+				"title": "Cash (Ventilation Shaft)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>At the back of the building: climb up to the ledge and use Focus to spot the vent.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "432",
+			"position": [
+				-1359,
+				7159
+			],
+			"popup": {
+				"title": "Weed and Explosives (Open Container)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the open container: weed, ammo, sticky bombs, grenades and a grenade launcher.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "433",
+			"position": [
+				-7415,
+				534
+			],
+			"popup": {
+				"title": "Jewelry (Main Bedroom)",
+				"description": "Location: [[Capri]]<br/>On the bedside table, on the counter under the TV and on the table next to the armchair.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "434",
+			"position": [
+				-1103,
+				1203
+			],
+			"popup": {
+				"title": "Cash Box (Blessed Food Market)",
+				"description": "Location: [[Vice City]]<br/>On the desk in the back office.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "435",
+			"position": [
+				-1220,
+				2910
+			],
+			"popup": {
+				"title": "Cash Box (Brilliant Cuts)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the back office, on top of the filing cabinets.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "436",
+			"position": [
+				-834,
+				1448
+			],
+			"popup": {
+				"title": "Cash Box (Room by the Car Park)",
+				"description": "Location: [[Vice City]]<br/>Through the door in the car park: on the shelf, next to the dead plant.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "437",
+			"position": [
+				-4483,
+				-4433
+			],
+			"popup": {
+				"title": "Cocaine (Storage Shed)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the wooden workbench inside the storage shed, next to the digital scale.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "438",
+			"position": [
+				-4689,
+				8028
+			],
+			"popup": {
+				"title": "Cocaine (Wooden Wreck)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Bricks of cocaine in the wooden wreck, underwater.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "439",
+			"position": [
+				-2640,
+				-3525
+			],
+			"popup": {
+				"title": "Crystal (Police Evidence Room)",
+				"description": "Location: [[Hamlet]]<br/>Three packs of crystal in the evidence room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "440",
+			"position": [
+				-2640,
+				-3532
+			],
+			"popup": {
+				"title": "Cash Box (Police Evidence Room)",
+				"description": "Location: [[Hamlet]]<br/>On the shelf in the evidence room.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "441",
+			"position": [
+				-3534,
+				-4101
+			],
+			"popup": {
+				"title": "Weed (Red Bucket)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Two packs of weed under the red bucket.",
 				"link": {
 					"url": "",
 					"label": ""

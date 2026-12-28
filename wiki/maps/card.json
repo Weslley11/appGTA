@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -99,7 +99,7 @@
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the first floor (climb the ladder), on the floor at the back in the middle. A yellow box here holds a second (random) card.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -147,7 +147,7 @@
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Wokester (Blue)",
-				"description": "Location: [[Key Lento]]",
+				"description": "Location: [[Key Lento]]<br/>On a bench on the patio at the side of the shop.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -162,7 +162,7 @@
 				4282
 			],
 			"popup": {
-				"title": "Collectible Card",
+				"title": "Los Santos Corkers card: Anthony Herndon",
 				"description": "Location: [[State of Leonida|Leonida]]<br/>Anthony Herndon",
 				"link": {
 					"url": "",
@@ -211,7 +211,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: MonaLi$a (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Go all the way to the top, above the cockpit.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -227,7 +227,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Chrissie (Deep Red)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the cave, near the radio by the water, on the red carpet.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -259,7 +259,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Lavinia (Purple)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the red train car at the ecology shooting range; the way in is a hole on top.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -291,7 +291,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Braelynn (Purple)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Climb onto the collapsed roof of the church.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -307,7 +307,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Serena (Bronze)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Left of the shed, by the sofa.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -323,7 +323,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Lavinia (Pink)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Enter the building from the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -355,7 +355,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Lexi Campbell (Bronze)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In an underground bunker next to the wooden treehouse/hunting stand: the door in the ground is on the north side, towards the water. The card is on a mattress.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -419,7 +419,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Braelynn (Deep Red)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the observatory: jump on the broken truck to get on the scaffold, then jump in the hole in the dome.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -435,7 +435,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Chrissie (Purple)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In a cave, with a box of shrooms.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -451,7 +451,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Kelly (Deep Red)",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>Inside the caravan, in a bedroom drawer.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -483,7 +483,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Lexi Campbell (Gold)",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>Inside the small safe in the office of the abandoned building. Go around the back, unlock the door and go into the next room. Break the safe open. The building is alarmed.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -499,7 +499,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Chrissie (Pink)",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>Inside the abandoned caravan, on a chair.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -531,7 +531,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Jason (Standard)",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>In the bathroom. A member reports it appears after Delights reopens.; Unlocked: Chapter 3",
 				"link": {
 					"url": "",
 					"label": ""
@@ -563,7 +563,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Zaria RI RI Luckett (Silver)",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>Inside the abandoned yellow train carriage beside the tracks, on the floor in the back left corner next to a backpack. Hard to spot.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -579,7 +579,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Julia (Bronze)",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>In the shed at the base of the tower.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -595,7 +595,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Meghan (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the beach by the pier, beside a dirty mattress.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -643,7 +643,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Malena (Deep Red)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the rear-most room of the house, on top of a desk.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -659,7 +659,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Kelly (Pink)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the floor inside the toilet; you need to break in.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -675,7 +675,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Daisy (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>In the back room of the Xero Food Mart in La Perle.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -691,7 +691,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Malena (Purple)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>At the top of the spiral staircase.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -771,7 +771,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Perla (Standard)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Up on the gantry crane.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -787,7 +787,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Jesenia (Gold)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Upstairs, in the bedroom.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -819,7 +819,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Georgia (Pink)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>In the abandoned house: enter from the top or from the south.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -835,7 +835,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Vanessa (Gold)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the safe at the liquor store. Two members report the safe code 7869. You can also ask the clerk for the code or blow the safe open.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -867,7 +867,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Meghan (Gold)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On top of the big three-sided sign in the middle of the road. A yellow box on the sign holds a second (random) card.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -883,7 +883,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Meghan (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the second floor above Vice City Pawn. Take the yellow metal stairs outside, at the back of the building (east side), and break open the white door at the top. The card is on the shelf on the right in the storage room.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -899,7 +899,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Lenora (Pink)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Apartment 21, 3rd floor.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -915,7 +915,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Jemila (Deep Red)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the roof of the building.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -931,7 +931,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Jemila (Purple)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Take the stairs on the side of the wall. Two packs of pills lie next to it.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -947,7 +947,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Lexi Campbell (Silver)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>In the room behind the front counter, on the desk.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -963,7 +963,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Zaria RI RI Luckett (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>. On top of the billboard to the left of the building.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -995,7 +995,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Amie (Purple)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>On the balcony behind the house: climb the bench, then the lower roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1011,7 +1011,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Julia (Gold)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Climb the ladder in the alley to the roof, then drop down to the balcony.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1027,7 +1027,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Pricilla Pace (Gold)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>On top of the water tower behind the building.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1043,7 +1043,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Louise (Gold)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>. On the roof, on the left tower with the red flag when facing the water tower.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1059,7 +1059,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Christel (Purple)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Take the elevator to parking level 4, go out the doors and turn left: it's up the stairs on the left.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1075,7 +1075,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: MonaLi$a (Bronze)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the men's bathroom.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1123,7 +1123,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Crystal (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Go through one of the office doors, take the stairs to the second floor and out onto the balcony.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1139,7 +1139,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Brianna Blue (Purple)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>Inside the gas station’s break room.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1155,7 +1155,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Clarissa (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the rooftop, in front of the lounge chairs. Take the lift in the ground-floor car park.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1171,7 +1171,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Tracy (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>You can reach the room directly from the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1203,7 +1203,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Cyrus (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the fridge in the purple apartment. A member reports it is on the fridge in the apartment. In the purple apartment, 4th floor on the right, stuck on the fridge.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1219,7 +1219,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Louise (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Climb the ladder to the roof of the Frayed Knot boat services building, then jump across the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1267,7 +1267,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Kelly (Purple)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On top of the red shipping container.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1283,7 +1283,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Vanessa (Silver)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Take an elevator to the roof, turn right twice and climb the ladder onto the roof above the elevator.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1299,7 +1299,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Clarissa (Gold)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Climb to the very top of the building; the ladders are on the back of the tallest part.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1331,7 +1331,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Julia (Silver)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Run up the stairs next to the ice cream shop entrance, follow the balcony to the doors on your right and take the spiral stairs to the roof. A member found it another way: go to the back of the shopping mall, through the pair of open doors and up the stairs, then up a ladder to the highest point; the card is on a balcony railing.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1347,7 +1347,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Mario (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the roof of the small office: there is a ladder.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1363,7 +1363,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Jemila (Pink)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Follow the stairs up to a ladder at the top: climb it, the card is on the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1443,7 +1443,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Nicole (Standard)",
-				"description": "Location: [[Hamlet]]",
+				"description": "Location: [[Hamlet]]<br/>Upstairs: of the four doors, the top-right room; the card is on the table on your left.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1459,7 +1459,7 @@
 			],
 			"popup": {
 				"title": "Jack of Hearts card: Brianna Blue (Deep Red)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Grab it during the Skunk Ape / Mr. Mangrove hunt (Chapter 1).",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1475,7 +1475,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Amie (Pink)",
-				"description": "Location: [[Key Lento]]",
+				"description": "Location: [[Key Lento]]<br/>In the men's toilet at the Rusty Anchor. Members found it both before and after the mission where Lucia gets out of prison.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1507,7 +1507,7 @@
 			],
 			"popup": {
 				"title": "Nine1Nine card: Georgia (Purple)",
-				"description": "Location: [[Key Lento]]",
+				"description": "Location: [[Key Lento]]<br/>Inside the building: get in through the open door in the backyard. A yellow box at the same spot holds a second random item. A member reports it is in the building just north of the marker.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1614,8 +1614,8 @@
 			"categoryId": "1",
 			"id": "100",
 			"position": [
-				-2979,
-				-4051
+				-2952,
+				-4084
 			],
 			"popup": {
 				"title": "Backyard Wrestling card: J.D. Wild",
@@ -1682,7 +1682,7 @@
 				-6525
 			],
 			"popup": {
-				"title": "Taylor Blanc card",
+				"title": "Liberty City Penetrators card: Taylor Blanc",
 				"description": "Location: [[Key Lento]]<br/>In yellow box",
 				"link": {
 					"url": "",
@@ -1795,7 +1795,7 @@
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: Right Wing vs Left Wing (Blue)",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>On a barrel next to a chair, on the back porch of the small saloon-style building. Go over the wooden fence to reach it.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1827,7 +1827,7 @@
 			],
 			"popup": {
 				"title": "Football card",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>Inside the house, on the bedroom floor.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -1938,7 +1938,7 @@
 				-3376
 			],
 			"popup": {
-				"title": "Vaccerine card",
+				"title": "Ed Comics Universe card: Vaccerine",
 				"description": "Location: [[Hamlet]]<br/>At the top of the Ammu-Nation Ad",
 				"link": {
 					"url": "",
@@ -2142,12 +2142,12 @@
 			"categoryId": "1",
 			"id": "133",
 			"position": [
-				-6554,
-				4038
+				-2523,
+				-3296
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Jesus De Fuente",
-				"description": "Location: [[Port Gellhorn]]<br/>Climb to the very top of the highest building.",
+				"description": "Location: [[Hamlet]]<br/>On the second-floor balcony of the large yellow apartment complex on Galerina St, central Hamlet, at the end of the railing.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -2243,7 +2243,7 @@
 			],
 			"popup": {
 				"title": "Vice City Flamingos card: Angel Cienfuegos",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Near the railing on the building, not on the beach.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -2355,7 +2355,7 @@
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: Armando Ibarra Jr.",
-				"description": "Location: [[Gloriana Key]]",
+				"description": "Location: [[Gloriana Key]]<br/>On the desk in the lifeguard tower.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -2483,7 +2483,7 @@
 			],
 			"popup": {
 				"title": "Delights card: Cleo",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>Random contents (a card, cash, jewelry...). A member found the Delights: Cleo card here.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -2786,7 +2786,7 @@
 				3059
 			],
 			"popup": {
-				"title": "Demario Richardson Signed Card",
+				"title": "Liberty City Penetrators card: Demario Richardson (Signed)",
 				"description": "Location: [[Port Gellhorn]]<br/>Rob the Pawn shop will find it in the storage room in the back on the self",
 				"link": {
 					"url": "",
@@ -2835,7 +2835,7 @@
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: Red White & Boom",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>On top of the washing machine.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3203,7 +3203,7 @@
 			],
 			"popup": {
 				"title": "Vice City Flamingos card: Elias Delgado (Silver)",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>Inside the shack/garage, at the bottom of the workbench, to the right of the car.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3278,12 +3278,12 @@
 			"categoryId": "1",
 			"id": "204",
 			"position": [
-				-2922,
-				7293
+				-2458,
+				5863
 			],
 			"popup": {
-				"title": "Ed Comics Universe card: Great Uncle Sam",
-				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the shed, on the table next to the red car.",
+				"title": "Right Wing: America's Hero card: Great Uncle Sam (Blue)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the workbench next to the Albany DriveShaft Devanity.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3298,7 +3298,7 @@
 				1178
 			],
 			"popup": {
-				"title": "Lob Dunks card: Angelou Miles",
+				"title": "Liberty City Penetrators card: D'Angelou Miles",
 				"description": "Location: [[State of Leonida|Leonida]]<br/>In a box up top, near the other card (there are two cards here).",
 				"link": {
 					"url": "",
@@ -3486,22 +3486,6 @@
 			"categoryId": "1",
 			"id": "217",
 			"position": [
-				-5262,
-				3573
-			],
-			"popup": {
-				"title": "Collectible Card",
-				"description": "Location: [[Port Gellhorn]]<br/>On the roof of the gas station.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "218",
-			"position": [
 				-5626,
 				3330
 			],
@@ -3516,7 +3500,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "219",
+			"id": "218",
 			"position": [
 				-2043,
 				3800
@@ -3532,7 +3516,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "220",
+			"id": "219",
 			"position": [
 				-1310,
 				6927
@@ -3548,7 +3532,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "221",
+			"id": "220",
 			"position": [
 				-5825,
 				5261
@@ -3564,7 +3548,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "222",
+			"id": "221",
 			"position": [
 				-5248,
 				5574
@@ -3580,14 +3564,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "223",
+			"id": "222",
 			"position": [
 				291,
 				5595
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Jackson Belton",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Random contents (a card, cash, jewelry...). A member found the Jackson Belton card here.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3596,7 +3580,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "224",
+			"id": "223",
 			"position": [
 				-2149,
 				-5178
@@ -3612,7 +3596,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "225",
+			"id": "224",
 			"position": [
 				-1874,
 				-5424
@@ -3628,7 +3612,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "226",
+			"id": "225",
 			"position": [
 				-6505,
 				3909
@@ -3644,7 +3628,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "227",
+			"id": "226",
 			"position": [
 				-2011,
 				-5668
@@ -3660,14 +3644,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "228",
+			"id": "227",
 			"position": [
 				-2387,
 				365
 			],
 			"popup": {
 				"title": "Vice City Narcos card: Andre Stevenson",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Random contents (a card, cash, jewelry...). A member found the Andre Stevenson card here.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3676,7 +3660,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "229",
+			"id": "228",
 			"position": [
 				-4644,
 				3408
@@ -3692,7 +3676,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "230",
+			"id": "229",
 			"position": [
 				-7085,
 				504
@@ -3708,10 +3692,10 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "231",
+			"id": "230",
 			"position": [
-				-3090,
-				-3223
+				-3005,
+				-3245
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Xavier Gomez",
@@ -3724,7 +3708,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "232",
+			"id": "231",
 			"position": [
 				-5656,
 				6752
@@ -3740,7 +3724,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "233",
+			"id": "232",
 			"position": [
 				-2775,
 				-6227
@@ -3756,7 +3740,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "234",
+			"id": "233",
 			"position": [
 				-6773,
 				3896
@@ -3772,7 +3756,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "235",
+			"id": "234",
 			"position": [
 				-5074,
 				7064
@@ -3788,7 +3772,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "236",
+			"id": "235",
 			"position": [
 				-6247,
 				4358
@@ -3804,7 +3788,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "237",
+			"id": "236",
 			"position": [
 				-6834,
 				3617
@@ -3820,14 +3804,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "238",
+			"id": "237",
 			"position": [
 				-1210,
 				795
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Oluwa Mohammed",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>In the ground-floor apartment (room 2).",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3836,7 +3820,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "239",
+			"id": "238",
 			"position": [
 				-7207,
 				418
@@ -3852,7 +3836,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "240",
+			"id": "239",
 			"position": [
 				-6769,
 				3896
@@ -3868,7 +3852,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "241",
+			"id": "240",
 			"position": [
 				-6262,
 				-706
@@ -3884,7 +3868,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "242",
+			"id": "241",
 			"position": [
 				-1864,
 				-5340
@@ -3900,7 +3884,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "243",
+			"id": "242",
 			"position": [
 				-2754,
 				-6072
@@ -3916,23 +3900,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "244",
-			"position": [
-				-192,
-				2027
-			],
-			"popup": {
-				"title": "Chastity",
-				"description": "Location: [[Vice City]]<br/>In a warehouse, follow the robotic voice saying Daddy inside, and it will be next to a laptop.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "245",
+			"id": "243",
 			"position": [
 				-3880,
 				2386
@@ -3948,7 +3916,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "246",
+			"id": "244",
 			"position": [
 				-1674,
 				-2182
@@ -3964,14 +3932,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "247",
+			"id": "245",
 			"position": [
 				-6893,
 				289
 			],
 			"popup": {
 				"title": "Vice City Flamingos card: Ulysses Whitlock (Bronze)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>Go in through the double white doors at the back: the card is straight ahead on a board.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -3980,7 +3948,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "248",
+			"id": "246",
 			"position": [
 				-1252,
 				7454
@@ -3996,7 +3964,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "249",
+			"id": "247",
 			"position": [
 				-2275,
 				-5919
@@ -4012,7 +3980,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "250",
+			"id": "248",
 			"position": [
 				-2214,
 				-5225
@@ -4028,7 +3996,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "251",
+			"id": "249",
 			"position": [
 				-4454,
 				3904
@@ -4044,7 +4012,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "252",
+			"id": "250",
 			"position": [
 				-1162,
 				-212
@@ -4060,7 +4028,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "253",
+			"id": "251",
 			"position": [
 				-2426,
 				-6137
@@ -4076,14 +4044,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "254",
+			"id": "252",
 			"position": [
 				-994,
 				1078
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Sione Apa",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Apartment 23, 3rd floor.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -4092,7 +4060,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "255",
+			"id": "253",
 			"position": [
 				-2064,
 				3309
@@ -4108,7 +4076,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "256",
+			"id": "254",
 			"position": [
 				-2248,
 				-5645
@@ -4124,7 +4092,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "257",
+			"id": "255",
 			"position": [
 				-3256,
 				4082
@@ -4140,7 +4108,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "258",
+			"id": "256",
 			"position": [
 				-344,
 				2266
@@ -4156,13 +4124,13 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "259",
+			"id": "257",
 			"position": [
 				-2478,
 				-6002
 			],
 			"popup": {
-				"title": "Sue Prettyman card (Standard)",
+				"title": "Vice City Club De Fútbol card: Sue Prettyman (Standard)",
 				"description": "Location: [[Key Lento]]<br/>In a yellow box near the Nine1Nine Georgia card, in the same building.",
 				"link": {
 					"url": "",
@@ -4172,7 +4140,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "260",
+			"id": "258",
 			"position": [
 				-6389,
 				-6380
@@ -4188,7 +4156,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "261",
+			"id": "259",
 			"position": [
 				-6429,
 				-43
@@ -4204,7 +4172,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "262",
+			"id": "260",
 			"position": [
 				-340,
 				1508
@@ -4220,7 +4188,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "263",
+			"id": "261",
 			"position": [
 				-6567,
 				3979
@@ -4236,7 +4204,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "264",
+			"id": "262",
 			"position": [
 				-155,
 				2036
@@ -4252,7 +4220,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "265",
+			"id": "263",
 			"position": [
 				-2630,
 				-6023
@@ -4268,7 +4236,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "266",
+			"id": "264",
 			"position": [
 				616,
 				1221
@@ -4284,7 +4252,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "267",
+			"id": "265",
 			"position": [
 				-7238,
 				3416
@@ -4300,7 +4268,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "268",
+			"id": "266",
 			"position": [
 				-7196,
 				3509
@@ -4316,7 +4284,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "269",
+			"id": "267",
 			"position": [
 				-7342,
 				3192
@@ -4332,7 +4300,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "270",
+			"id": "268",
 			"position": [
 				-3105,
 				3905
@@ -4348,7 +4316,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "271",
+			"id": "269",
 			"position": [
 				-3062,
 				3863
@@ -4364,7 +4332,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "272",
+			"id": "270",
 			"position": [
 				-3180,
 				3748
@@ -4380,7 +4348,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "273",
+			"id": "271",
 			"position": [
 				-7091,
 				454
@@ -4396,7 +4364,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "274",
+			"id": "272",
 			"position": [
 				1409,
 				1759
@@ -4412,7 +4380,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "275",
+			"id": "273",
 			"position": [
 				-1065,
 				1550
@@ -4428,7 +4396,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "276",
+			"id": "274",
 			"position": [
 				-3164,
 				6961
@@ -4444,7 +4412,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "277",
+			"id": "275",
 			"position": [
 				1795,
 				310
@@ -4460,7 +4428,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "278",
+			"id": "276",
 			"position": [
 				-2536,
 				-4590
@@ -4476,7 +4444,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "279",
+			"id": "277",
 			"position": [
 				-4364,
 				-3068
@@ -4492,7 +4460,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "280",
+			"id": "278",
 			"position": [
 				-2262,
 				-5349
@@ -4508,7 +4476,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "281",
+			"id": "279",
 			"position": [
 				-2695,
 				7536
@@ -4524,7 +4492,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "282",
+			"id": "280",
 			"position": [
 				-989,
 				1348
@@ -4540,7 +4508,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "283",
+			"id": "281",
 			"position": [
 				-5599,
 				4486
@@ -4556,7 +4524,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "284",
+			"id": "282",
 			"position": [
 				-4048,
 				-3061
@@ -4572,7 +4540,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "285",
+			"id": "283",
 			"position": [
 				-4096,
 				4655
@@ -4588,7 +4556,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "286",
+			"id": "284",
 			"position": [
 				-5479,
 				6896
@@ -4604,7 +4572,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "287",
+			"id": "285",
 			"position": [
 				-3877,
 				7918
@@ -4620,7 +4588,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "288",
+			"id": "286",
 			"position": [
 				-5605,
 				6867
@@ -4636,7 +4604,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "289",
+			"id": "287",
 			"position": [
 				-2191,
 				-5485
@@ -4652,7 +4620,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "290",
+			"id": "288",
 			"position": [
 				-1310,
 				1185
@@ -4668,7 +4636,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "291",
+			"id": "289",
 			"position": [
 				-6252,
 				4766
@@ -4684,7 +4652,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "292",
+			"id": "290",
 			"position": [
 				-7334,
 				519
@@ -4700,7 +4668,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "293",
+			"id": "291",
 			"position": [
 				-717,
 				-139
@@ -4716,7 +4684,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "294",
+			"id": "292",
 			"position": [
 				-4743,
 				-3344
@@ -4732,7 +4700,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "295",
+			"id": "293",
 			"position": [
 				-3361,
 				4144
@@ -4748,7 +4716,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "296",
+			"id": "294",
 			"position": [
 				76,
 				3679
@@ -4764,7 +4732,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "297",
+			"id": "295",
 			"position": [
 				-260,
 				1774
@@ -4780,7 +4748,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "298",
+			"id": "296",
 			"position": [
 				-5623,
 				6310
@@ -4796,7 +4764,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "299",
+			"id": "297",
 			"position": [
 				-2766,
 				746
@@ -4812,7 +4780,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "300",
+			"id": "298",
 			"position": [
 				-954,
 				-940
@@ -4828,7 +4796,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "301",
+			"id": "299",
 			"position": [
 				-4751,
 				5970
@@ -4844,13 +4812,13 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "302",
+			"id": "300",
 			"position": [
 				-2583,
 				4248
 			],
 			"popup": {
-				"title": "Malik Rivers card",
+				"title": "Vice City Manatees card: Maleek Rivers",
 				"description": "Location: [[Ambrosia]]<br/>In the house, on a shelf in the trophy/sports room. Enter through the back door.",
 				"link": {
 					"url": "",
@@ -4860,7 +4828,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "303",
+			"id": "301",
 			"position": [
 				-1249,
 				77
@@ -4876,7 +4844,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "304",
+			"id": "302",
 			"position": [
 				-1502,
 				2982
@@ -4892,7 +4860,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "305",
+			"id": "303",
 			"position": [
 				-2780,
 				-3064
@@ -4908,7 +4876,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "306",
+			"id": "304",
 			"position": [
 				-490,
 				1225
@@ -4924,7 +4892,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "307",
+			"id": "305",
 			"position": [
 				-3221,
 				-4896
@@ -4940,7 +4908,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "308",
+			"id": "306",
 			"position": [
 				-834,
 				1715
@@ -4956,7 +4924,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "309",
+			"id": "307",
 			"position": [
 				-7358,
 				296
@@ -4972,7 +4940,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "310",
+			"id": "308",
 			"position": [
 				-1324,
 				-1609
@@ -4988,7 +4956,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "311",
+			"id": "309",
 			"position": [
 				-4341,
 				2575
@@ -5004,7 +4972,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "312",
+			"id": "310",
 			"position": [
 				-970,
 				2740
@@ -5020,7 +4988,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "313",
+			"id": "311",
 			"position": [
 				-2210,
 				-3190
@@ -5036,7 +5004,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "314",
+			"id": "312",
 			"position": [
 				-9275,
 				3919
@@ -5052,7 +5020,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "315",
+			"id": "313",
 			"position": [
 				-6621,
 				491
@@ -5068,7 +5036,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "316",
+			"id": "314",
 			"position": [
 				-4487,
 				-3038
@@ -5084,7 +5052,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "317",
+			"id": "315",
 			"position": [
 				679,
 				3796
@@ -5100,7 +5068,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "318",
+			"id": "316",
 			"position": [
 				-622,
 				1134
@@ -5116,7 +5084,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "319",
+			"id": "317",
 			"position": [
 				-1193,
 				2635
@@ -5132,39 +5100,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "320",
-			"position": [
-				-4911,
-				-3239
-			],
-			"popup": {
-				"title": "Collectible Card (water tower)",
-				"description": "Location: [[Watson Bay]]<br/>At the top of the water tower, in the bird's nest.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "321",
-			"position": [
-				-2152,
-				-5178
-			],
-			"popup": {
-				"title": "Yellow Loot Box",
-				"description": "Location: [[Key Lento]]<br/>Random contents (a card, cash, jewelry...). A member found the Los Santos Pounders: Granian Beach card here. At the top of the tower, in the phone box.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "322",
+			"id": "318",
 			"position": [
 				-6597,
 				3241
@@ -5180,23 +5116,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "323",
-			"position": [
-				-7521,
-				3246
-			],
-			"popup": {
-				"title": "Yellow Loot Box",
-				"description": "Location: [[Port Gellhorn]]<br/>Random contents (a card, cash, jewelry...). A member found the Crystal card (America's Next Top Hooker) here. In a yellow box at the top of the tower.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "324",
+			"id": "319",
 			"position": [
 				-1157,
 				1240
@@ -5212,7 +5132,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "325",
+			"id": "320",
 			"position": [
 				-6350,
 				-24
@@ -5228,7 +5148,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "326",
+			"id": "321",
 			"position": [
 				-6299,
 				-6380
@@ -5244,7 +5164,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "327",
+			"id": "322",
 			"position": [
 				-6991,
 				923
@@ -5260,7 +5180,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "328",
+			"id": "323",
 			"position": [
 				1826,
 				899
@@ -5276,7 +5196,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "329",
+			"id": "324",
 			"position": [
 				-277,
 				2269
@@ -5292,14 +5212,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "330",
+			"id": "325",
 			"position": [
 				-5201,
 				8112
 			],
 			"popup": {
 				"title": "Backyard Wrestling card: Danny McLean",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A member got money, another member got a Backyard Wrestling card: Danny McLean",
 				"link": {
 					"url": "",
 					"label": ""
@@ -5308,14 +5228,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "331",
+			"id": "326",
 			"position": [
 				-1131,
 				-986
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Skyla",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the ground floor of the Velvet Palm Executive Motel, by the chair to the right of the reception door.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -5324,7 +5244,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "332",
+			"id": "327",
 			"position": [
 				-1284,
 				993
@@ -5340,7 +5260,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "333",
+			"id": "328",
 			"position": [
 				-274,
 				-811
@@ -5356,7 +5276,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "334",
+			"id": "329",
 			"position": [
 				-2212,
 				7969
@@ -5372,7 +5292,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "335",
+			"id": "330",
 			"position": [
 				-3249,
 				4036
@@ -5388,7 +5308,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "336",
+			"id": "331",
 			"position": [
 				-3803,
 				7696
@@ -5404,7 +5324,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "337",
+			"id": "332",
 			"position": [
 				-979,
 				1496
@@ -5420,7 +5340,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "338",
+			"id": "333",
 			"position": [
 				-4496,
 				221
@@ -5436,7 +5356,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "339",
+			"id": "334",
 			"position": [
 				-278,
 				1797
@@ -5452,7 +5372,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "340",
+			"id": "335",
 			"position": [
 				-867,
 				1581
@@ -5468,7 +5388,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "341",
+			"id": "336",
 			"position": [
 				-875,
 				1569
@@ -5484,7 +5404,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "342",
+			"id": "337",
 			"position": [
 				-1738,
 				-1880
@@ -5500,7 +5420,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "343",
+			"id": "338",
 			"position": [
 				-855,
 				1515
@@ -5516,7 +5436,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "344",
+			"id": "339",
 			"position": [
 				-636,
 				1580
@@ -5532,7 +5452,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "345",
+			"id": "340",
 			"position": [
 				-907,
 				881
@@ -5548,7 +5468,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "346",
+			"id": "341",
 			"position": [
 				-2631,
 				4185
@@ -5564,7 +5484,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "347",
+			"id": "342",
 			"position": [
 				-4905,
 				-2890
@@ -5580,7 +5500,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "348",
+			"id": "343",
 			"position": [
 				-761,
 				1252
@@ -5596,7 +5516,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "349",
+			"id": "344",
 			"position": [
 				-6642,
 				-85
@@ -5612,7 +5532,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "350",
+			"id": "345",
 			"position": [
 				-1109,
 				-879
@@ -5628,7 +5548,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "351",
+			"id": "346",
 			"position": [
 				875,
 				2396
@@ -5644,7 +5564,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "352",
+			"id": "347",
 			"position": [
 				-1123,
 				1356
@@ -5660,7 +5580,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "353",
+			"id": "348",
 			"position": [
 				-7994,
 				-5403
@@ -5676,7 +5596,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "354",
+			"id": "349",
 			"position": [
 				-1426,
 				6808
@@ -5692,7 +5612,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "355",
+			"id": "350",
 			"position": [
 				186,
 				4869
@@ -5708,7 +5628,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "356",
+			"id": "351",
 			"position": [
 				-1289,
 				3156
@@ -5724,7 +5644,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "357",
+			"id": "352",
 			"position": [
 				552,
 				1059
@@ -5740,7 +5660,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "358",
+			"id": "353",
 			"position": [
 				-646,
 				653
@@ -5756,7 +5676,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "359",
+			"id": "354",
 			"position": [
 				-3073,
 				4021
@@ -5772,7 +5692,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "360",
+			"id": "355",
 			"position": [
 				-5471,
 				4841
@@ -5788,7 +5708,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "361",
+			"id": "356",
 			"position": [
 				-3926,
 				-2106
@@ -5804,7 +5724,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "362",
+			"id": "357",
 			"position": [
 				-2816,
 				6159
@@ -5820,7 +5740,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "363",
+			"id": "358",
 			"position": [
 				-1490,
 				880
@@ -5836,7 +5756,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "364",
+			"id": "359",
 			"position": [
 				-7168,
 				455
@@ -5852,7 +5772,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "365",
+			"id": "360",
 			"position": [
 				1504,
 				1168
@@ -5868,7 +5788,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "366",
+			"id": "361",
 			"position": [
 				-7164,
 				448
@@ -5884,7 +5804,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "367",
+			"id": "362",
 			"position": [
 				-2763,
 				910
@@ -5900,7 +5820,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "368",
+			"id": "363",
 			"position": [
 				-2806,
 				4513
@@ -5916,7 +5836,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "369",
+			"id": "364",
 			"position": [
 				-2455,
 				4225
@@ -5932,7 +5852,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "370",
+			"id": "365",
 			"position": [
 				816,
 				3505
@@ -5948,7 +5868,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "371",
+			"id": "366",
 			"position": [
 				-3261,
 				4190
@@ -5964,7 +5884,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "372",
+			"id": "367",
 			"position": [
 				-1858,
 				438
@@ -5980,7 +5900,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "373",
+			"id": "368",
 			"position": [
 				233,
 				-319
@@ -5996,7 +5916,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "374",
+			"id": "369",
 			"position": [
 				-1114,
 				-992
@@ -6012,7 +5932,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "375",
+			"id": "370",
 			"position": [
 				-7432,
 				2189
@@ -6028,14 +5948,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "376",
+			"id": "371",
 			"position": [
 				-6819,
 				-267
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Lalo Velasco (Gold)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>On the shelf in the garage.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -6044,7 +5964,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "377",
+			"id": "372",
 			"position": [
 				-830,
 				-565
@@ -6060,7 +5980,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "378",
+			"id": "373",
 			"position": [
 				811,
 				1411
@@ -6076,7 +5996,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "379",
+			"id": "374",
 			"position": [
 				-56,
 				1925
@@ -6092,7 +6012,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "380",
+			"id": "375",
 			"position": [
 				173,
 				2425
@@ -6108,7 +6028,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "381",
+			"id": "376",
 			"position": [
 				-4008,
 				2125
@@ -6124,7 +6044,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "382",
+			"id": "377",
 			"position": [
 				-3201,
 				4074
@@ -6140,7 +6060,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "383",
+			"id": "378",
 			"position": [
 				-2653,
 				-6350
@@ -6156,7 +6076,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "384",
+			"id": "379",
 			"position": [
 				-3160,
 				4025
@@ -6172,7 +6092,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "385",
+			"id": "380",
 			"position": [
 				1142,
 				2317
@@ -6188,23 +6108,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "386",
-			"position": [
-				-397,
-				236
-			],
-			"popup": {
-				"title": "Vice City Narcos card: Christoph Schulz",
-				"description": "Location: [[Vice City]]<br/>In the clothing store, on a shelf in the staff area.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "387",
+			"id": "381",
 			"position": [
 				-2531,
 				-2342
@@ -6220,7 +6124,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "388",
+			"id": "382",
 			"position": [
 				-827,
 				1711
@@ -6236,7 +6140,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "389",
+			"id": "383",
 			"position": [
 				-7177,
 				448
@@ -6252,7 +6156,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "390",
+			"id": "384",
 			"position": [
 				-62,
 				3663
@@ -6268,7 +6172,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "391",
+			"id": "385",
 			"position": [
 				-1549,
 				1142
@@ -6284,7 +6188,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "392",
+			"id": "386",
 			"position": [
 				-4233,
 				-95
@@ -6300,7 +6204,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "393",
+			"id": "387",
 			"position": [
 				-120,
 				5264
@@ -6316,7 +6220,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "394",
+			"id": "388",
 			"position": [
 				149,
 				3561
@@ -6332,14 +6236,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "395",
+			"id": "389",
 			"position": [
 				-6335,
 				3984
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Christian Freeman",
-				"description": "Location: [[Port Gellhorn]]",
+				"description": "Location: [[Port Gellhorn]]<br/>On top of the marquee. Access via the ladder.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -6348,7 +6252,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "396",
+			"id": "390",
 			"position": [
 				253,
 				3911
@@ -6364,7 +6268,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "397",
+			"id": "391",
 			"position": [
 				-1673,
 				2874
@@ -6380,7 +6284,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "398",
+			"id": "392",
 			"position": [
 				-6778,
 				-1049
@@ -6396,14 +6300,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "399",
+			"id": "393",
 			"position": [
 				-6650,
 				-252
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Leon Correo (Gold)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>Second floor: the room on the right at the top of the main stairs.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -6412,7 +6316,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "400",
+			"id": "394",
 			"position": [
 				-3837,
 				709
@@ -6428,7 +6332,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "401",
+			"id": "395",
 			"position": [
 				512,
 				1155
@@ -6444,7 +6348,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "402",
+			"id": "396",
 			"position": [
 				-4502,
 				-3345
@@ -6460,7 +6364,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "403",
+			"id": "397",
 			"position": [
 				-1204,
 				2965
@@ -6476,7 +6380,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "404",
+			"id": "398",
 			"position": [
 				186,
 				2879
@@ -6492,7 +6396,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "405",
+			"id": "399",
 			"position": [
 				-2649,
 				4154
@@ -6508,7 +6412,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "406",
+			"id": "400",
 			"position": [
 				-255,
 				-2544
@@ -6524,7 +6428,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "407",
+			"id": "401",
 			"position": [
 				-2005,
 				-5618
@@ -6540,7 +6444,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "408",
+			"id": "402",
 			"position": [
 				-1102,
 				-317
@@ -6556,7 +6460,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "409",
+			"id": "403",
 			"position": [
 				-1144,
 				1509
@@ -6572,7 +6476,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "410",
+			"id": "404",
 			"position": [
 				1192,
 				-1513
@@ -6588,7 +6492,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "411",
+			"id": "405",
 			"position": [
 				-4002,
 				-2417
@@ -6604,7 +6508,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "412",
+			"id": "406",
 			"position": [
 				-212,
 				402
@@ -6620,7 +6524,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "413",
+			"id": "407",
 			"position": [
 				-2149,
 				447
@@ -6636,7 +6540,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "414",
+			"id": "408",
 			"position": [
 				-1183,
 				7618
@@ -6652,7 +6556,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "415",
+			"id": "409",
 			"position": [
 				-4045,
 				6908
@@ -6668,7 +6572,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "416",
+			"id": "410",
 			"position": [
 				-3734,
 				5606
@@ -6684,7 +6588,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "417",
+			"id": "411",
 			"position": [
 				-4396,
 				2499
@@ -6700,7 +6604,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "418",
+			"id": "412",
 			"position": [
 				-6560,
 				3677
@@ -6716,7 +6620,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "419",
+			"id": "413",
 			"position": [
 				-338,
 				-1925
@@ -6732,7 +6636,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "420",
+			"id": "414",
 			"position": [
 				-2652,
 				-6036
@@ -6748,7 +6652,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "421",
+			"id": "415",
 			"position": [
 				-6236,
 				3492
@@ -6764,7 +6668,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "422",
+			"id": "416",
 			"position": [
 				-7473,
 				355
@@ -6780,7 +6684,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "423",
+			"id": "417",
 			"position": [
 				-1030,
 				-1288
@@ -6796,7 +6700,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "424",
+			"id": "418",
 			"position": [
 				-1145,
 				219
@@ -6812,7 +6716,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "425",
+			"id": "419",
 			"position": [
 				-1122,
 				7112
@@ -6828,7 +6732,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "426",
+			"id": "420",
 			"position": [
 				-6216,
 				3372
@@ -6844,7 +6748,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "427",
+			"id": "421",
 			"position": [
 				-28,
 				3622
@@ -6860,7 +6764,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "428",
+			"id": "422",
 			"position": [
 				-5111,
 				-2434
@@ -6876,7 +6780,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "429",
+			"id": "423",
 			"position": [
 				2027,
 				-495
@@ -6892,7 +6796,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "430",
+			"id": "424",
 			"position": [
 				-1263,
 				6352
@@ -6908,7 +6812,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "431",
+			"id": "425",
 			"position": [
 				1739,
 				-36
@@ -6924,7 +6828,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "432",
+			"id": "426",
 			"position": [
 				-1257,
 				21
@@ -6940,7 +6844,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "433",
+			"id": "427",
 			"position": [
 				-1135,
 				2721
@@ -6956,23 +6860,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "434",
-			"position": [
-				-7251,
-				3418
-			],
-			"popup": {
-				"title": "Nine1Nine card: Julia (Premium)",
-				"description": "Location: [[Port Gellhorn]]<br/>Inside the small transformer station on the ground, opposite the yellow box.",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "435",
+			"id": "428",
 			"position": [
 				-3552,
 				831
@@ -6988,7 +6876,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "436",
+			"id": "429",
 			"position": [
 				1467,
 				604
@@ -7004,7 +6892,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "437",
+			"id": "430",
 			"position": [
 				-1963,
 				-2060
@@ -7020,7 +6908,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "438",
+			"id": "431",
 			"position": [
 				-1236,
 				-1864
@@ -7036,7 +6924,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "439",
+			"id": "432",
 			"position": [
 				-4857,
 				-3426
@@ -7052,7 +6940,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "440",
+			"id": "433",
 			"position": [
 				-4912,
 				-3241
@@ -7068,7 +6956,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "441",
+			"id": "434",
 			"position": [
 				-2273,
 				-2163
@@ -7084,7 +6972,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "442",
+			"id": "435",
 			"position": [
 				-732,
 				-1270
@@ -7100,7 +6988,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "443",
+			"id": "436",
 			"position": [
 				-1144,
 				1506
@@ -7116,7 +7004,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "444",
+			"id": "437",
 			"position": [
 				-845,
 				1393
@@ -7132,7 +7020,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "445",
+			"id": "438",
 			"position": [
 				-1861,
 				7699
@@ -7148,7 +7036,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "446",
+			"id": "439",
 			"position": [
 				-7806,
 				5681
@@ -7164,7 +7052,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "447",
+			"id": "440",
 			"position": [
 				-632,
 				364
@@ -7180,7 +7068,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "448",
+			"id": "441",
 			"position": [
 				-907,
 				1222
@@ -7196,7 +7084,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "449",
+			"id": "442",
 			"position": [
 				-36,
 				4012
@@ -7212,7 +7100,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "450",
+			"id": "443",
 			"position": [
 				-218,
 				430
@@ -7228,7 +7116,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "451",
+			"id": "444",
 			"position": [
 				1879,
 				1764
@@ -7244,7 +7132,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "452",
+			"id": "445",
 			"position": [
 				-6930,
 				168
@@ -7260,7 +7148,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "453",
+			"id": "446",
 			"position": [
 				-4574,
 				-3235
@@ -7276,7 +7164,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "454",
+			"id": "447",
 			"position": [
 				-2822,
 				-3422
@@ -7292,7 +7180,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "455",
+			"id": "448",
 			"position": [
 				2213,
 				1220
@@ -7308,7 +7196,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "456",
+			"id": "449",
 			"position": [
 				-1303,
 				-1890
@@ -7324,7 +7212,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "457",
+			"id": "450",
 			"position": [
 				-1653,
 				2757
@@ -7340,7 +7228,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "458",
+			"id": "451",
 			"position": [
 				1650,
 				2042
@@ -7356,7 +7244,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "459",
+			"id": "452",
 			"position": [
 				-2313,
 				-753
@@ -7372,7 +7260,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "460",
+			"id": "453",
 			"position": [
 				-5256,
 				-2899
@@ -7388,7 +7276,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "461",
+			"id": "454",
 			"position": [
 				-5252,
 				-3369
@@ -7404,7 +7292,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "462",
+			"id": "455",
 			"position": [
 				2168,
 				-704
@@ -7420,7 +7308,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "463",
+			"id": "456",
 			"position": [
 				2191,
 				685
@@ -7436,14 +7324,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "464",
+			"id": "457",
 			"position": [
 				559,
 				-561
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: Bruce Goosen (Standard)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Enter the fire station and go through the door behind reception: on a shelf on the right side of the hallway.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7452,14 +7340,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "465",
+			"id": "458",
 			"position": [
 				-5132,
 				-3529
 			],
 			"popup": {
 				"title": "Liberty City Penetrators card: Wenyen Deng (Standard)",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>Not on the roof: it's on the back deck of the Yellow Jack bar, behind the ATM. Walk along the propane tank on the left side of the building. The card is on an electrical box next to some crates.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7468,7 +7356,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "466",
+			"id": "459",
 			"position": [
 				-4360,
 				-1903
@@ -7484,7 +7372,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "467",
+			"id": "460",
 			"position": [
 				-2339,
 				-3263
@@ -7500,7 +7388,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "468",
+			"id": "461",
 			"position": [
 				1990,
 				2228
@@ -7516,7 +7404,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "469",
+			"id": "462",
 			"position": [
 				-2571,
 				-6293
@@ -7532,7 +7420,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "470",
+			"id": "463",
 			"position": [
 				1845,
 				218
@@ -7548,7 +7436,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "471",
+			"id": "464",
 			"position": [
 				-1868,
 				-1925
@@ -7564,7 +7452,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "472",
+			"id": "465",
 			"position": [
 				-767,
 				660
@@ -7580,7 +7468,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "473",
+			"id": "466",
 			"position": [
 				-4432,
 				-3298
@@ -7596,7 +7484,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "474",
+			"id": "467",
 			"position": [
 				-1356,
 				-999
@@ -7612,14 +7500,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "475",
+			"id": "468",
 			"position": [
 				-4629,
 				-3181
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Jonah Clemmons (Silver)",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>Upstairs, in the bedroom.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7628,14 +7516,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "476",
+			"id": "469",
 			"position": [
 				-1178,
 				7028
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Terrence Jackson (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside a shipping container by the scrap cars.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7644,7 +7532,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "477",
+			"id": "470",
 			"position": [
 				1710,
 				2576
@@ -7660,14 +7548,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "478",
+			"id": "471",
 			"position": [
 				-834,
 				-811
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Samuel Buono (Deep Red)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On a bench on the top-floor platform.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7676,14 +7564,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "479",
+			"id": "472",
 			"position": [
 				-2341,
 				-799
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Anthony Herndon (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the back room: the door is alarmed, so expect a quick response. A member reports a watch here too.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7692,14 +7580,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "480",
+			"id": "473",
 			"position": [
 				-576,
 				2639
 			],
 			"popup": {
 				"title": "Los Santos Corkers card: Terrence Jackson (Deep Red)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>In the back yard, on the north side of the pool next to the lounge chairs.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7708,14 +7596,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "481",
+			"id": "474",
 			"position": [
 				1445,
 				1827
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Mario Rugama (Deep Red)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Go onto the roof and look for a folding chair. To get up, climb the ladder by the red door at the back of the building. A phone box on the roof holds a second (random) card.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7724,14 +7612,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "482",
+			"id": "475",
 			"position": [
 				-823,
 				48
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Christian Freeman (Deep Red)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the very top floor of the metro, south-east seat.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7740,14 +7628,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "483",
+			"id": "476",
 			"position": [
 				-665,
 				-171
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Juan Carlos Garcia (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Beside the bench at the bus stop, on the left side of the street.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7756,7 +7644,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "484",
+			"id": "477",
 			"position": [
 				1446,
 				1011
@@ -7772,7 +7660,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "485",
+			"id": "478",
 			"position": [
 				-1926,
 				-2419
@@ -7788,7 +7676,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "486",
+			"id": "479",
 			"position": [
 				-2802,
 				8017
@@ -7804,14 +7692,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "487",
+			"id": "480",
 			"position": [
 				-5128,
 				-3245
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Christian Freeman (Navy Blue)",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>In the alley behind the long apartment building, on a ledge next to a baseball, against the fence.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7820,14 +7708,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "488",
+			"id": "481",
 			"position": [
 				-1418,
 				386
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Jakob Markic (Silver)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Facing the apartment building, take the passage straight ahead: the card is on top of the washing machine.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7836,7 +7724,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "489",
+			"id": "482",
 			"position": [
 				-1692,
 				-2013
@@ -7852,30 +7740,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "490",
-			"position": [
-				-1181,
-				7131
-			],
-			"popup": {
-				"title": "Los Santos Panic card: Jakob Markic (Yellow)",
-				"description": "Location: [[State of Leonida|Leonida]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "491",
+			"id": "483",
 			"position": [
 				266,
 				4000
 			],
 			"popup": {
 				"title": "Liberty City Penetrators card: D'Angelou Miles (Standard)",
-				"description": "Location: [[Waning Sands]]",
+				"description": "Location: [[Waning Sands]]<br/>On a chair on the third-floor balcony, back yard side.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7884,14 +7756,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "492",
+			"id": "484",
 			"position": [
 				1922,
 				393
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Lalo Velasco (Silver)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Enter from the back alley through the black door, go up one flight and to the back of the open-air area. On the corner of a half wall in the outdoor hallway between rooms on the second floor of the Atlantis Hotel (Shore Dr, Ocean Beach); enter from the back of the building.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7900,14 +7772,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "493",
+			"id": "485",
 			"position": [
 				-1338,
 				272
 			],
 			"popup": {
 				"title": "Liberty City Penetrators card: Lamont Berry (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the house, on the front of the fridge.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7916,7 +7788,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "494",
+			"id": "486",
 			"position": [
 				753,
 				3264
@@ -7932,14 +7804,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "495",
+			"id": "487",
 			"position": [
 				-2954,
 				4366
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Carl Camp (Standard)",
-				"description": "Location: [[Ambrosia]]",
+				"description": "Location: [[Ambrosia]]<br/>On the bleachers outside the basketball courts, next to a backpack and a water bottle.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7948,14 +7820,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "496",
+			"id": "488",
 			"position": [
 				1488,
 				640
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Damarion Carter (Purple)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>On the second-floor balcony: to the right from the stairs, to the left if you take the elevator. Two members report it is on the first floor, not the second.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7964,14 +7836,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "497",
+			"id": "489",
 			"position": [
 				1236,
 				2664
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Dravy Mease (Silver)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>On the balcony behind the elevator: 2nd floor according to the elevator (first floor in British English).",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7980,14 +7852,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "498",
+			"id": "490",
 			"position": [
 				-602,
 				-930
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Randolph Topolski (Gold)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -7996,14 +7868,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "499",
+			"id": "491",
 			"position": [
 				284,
 				5111
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Zander Paton (Standard)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>On the opposite side of the structure, near the steps.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8012,7 +7884,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "500",
+			"id": "492",
 			"position": [
 				-4269,
 				-862
@@ -8028,14 +7900,142 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "501",
+			"id": "493",
 			"position": [
 				-129,
 				3351
 			],
 			"popup": {
 				"title": "Liberty City Swingers card: Mario Rugama (Navy Blue)",
-				"description": "Location: [[Waning Sands]]",
+				"description": "Location: [[Waning Sands]]<br/>In the garage. If the side entrance on the left of the building is blocked, ram the items out of the way with a truck. The luggage in front of the garage door can be kicked away.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "494",
+			"position": [
+				-1315,
+				-899
+			],
+			"popup": {
+				"title": "Liberty City Penetrators card: Demario Richardson (Bronze)",
+				"description": "Location: [[Vice City]]<br/>In the storage unit all the way to the right.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "495",
+			"position": [
+				-1290,
+				452
+			],
+			"popup": {
+				"title": "Los Santos Panic card: Chibuike Bello (Silver)",
+				"description": "Location: [[Vice City]]<br/>On the roof of the pawn shop: take the ladder on the north side; the card is beside the ladder.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "496",
+			"position": [
+				1330,
+				2456
+			],
+			"popup": {
+				"title": "Los Santos Panic card: Damarion Carter (Silver)",
+				"description": "Location: [[Vice Beach]]<br/>On the very top floor: take the front stairs all the way up to a hangout area with a desk. A member says: run along the balcony to a gate, go through it, and the card is on a set of drawers.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "497",
+			"position": [
+				1715,
+				1170
+			],
+			"popup": {
+				"title": "Liberty City Penetrators card: Demario Richardson (Silver)",
+				"description": "Location: [[Vice Beach]]<br/>On the highest roof: climb the ladder in the narrow alley around the building.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "498",
+			"position": [
+				1384,
+				417
+			],
+			"popup": {
+				"title": "Liberty City Penetrators card: Alexander Avain (Bright Orange)",
+				"description": "Location: [[Vice Beach]]<br/>First floor of the apartment complex (the building has only a ground floor and a first floor), below the couch outside room 16.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "499",
+			"position": [
+				897,
+				1288
+			],
+			"popup": {
+				"title": "Vice City Manatees card: John Morgan (Green)",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the locked garage, behind the gold SUV, on the framed jersey.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "500",
+			"position": [
+				-1354,
+				-507
+			],
+			"popup": {
+				"title": "Los Santos Panic card: Terrance Ericks (Gold)",
+				"description": "Location: [[Vice City]]<br/>On the roof: climb the AC unit next to the stairwell in the corner of the roof.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "501",
+			"position": [
+				-2758,
+				4413
+			],
+			"popup": {
+				"title": "Vice City Manatees card: Maleek Rivers (Silver)",
+				"description": "Location: [[Ambrosia]]<br/>On top of the tower behind the restaurant.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8045,134 +8045,6 @@
 		{
 			"categoryId": "1",
 			"id": "502",
-			"position": [
-				-1315,
-				-899
-			],
-			"popup": {
-				"title": "Liberty City Penetrators card: Demario Richardson (Bronze)",
-				"description": "Location: [[Vice City]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "503",
-			"position": [
-				-1290,
-				452
-			],
-			"popup": {
-				"title": "Los Santos Panic card: Chibuike Bello (Silver)",
-				"description": "Location: [[Vice City]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "504",
-			"position": [
-				1330,
-				2456
-			],
-			"popup": {
-				"title": "Los Santos Panic card: Damarion Carter (Silver)",
-				"description": "Location: [[Vice Beach]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "505",
-			"position": [
-				1715,
-				1170
-			],
-			"popup": {
-				"title": "Liberty City Penetrators card: Demario Richardson (Silver)",
-				"description": "Location: [[Vice Beach]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "506",
-			"position": [
-				1384,
-				417
-			],
-			"popup": {
-				"title": "Liberty City Penetrators card: Alexander Avain (Bright Orange)",
-				"description": "Location: [[Vice Beach]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "507",
-			"position": [
-				897,
-				1288
-			],
-			"popup": {
-				"title": "Vice City Manatees card: John Morgan (Green)",
-				"description": "Location: [[State of Leonida|Leonida]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "508",
-			"position": [
-				-1354,
-				-507
-			],
-			"popup": {
-				"title": "Los Santos Panic card: Terrance Ericks (Gold)",
-				"description": "Location: [[Vice City]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "509",
-			"position": [
-				-2758,
-				4413
-			],
-			"popup": {
-				"title": "Vice City Manatees card: Maleek Rivers (Silver)",
-				"description": "Location: [[Ambrosia]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "510",
 			"position": [
 				-2733,
 				-2598
@@ -8188,7 +8060,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "511",
+			"id": "503",
 			"position": [
 				-1021,
 				-983
@@ -8204,14 +8076,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "512",
+			"id": "504",
 			"position": [
 				-902,
 				-1220
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Jakob Markic (Purple)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>At the train station, one floor above the street, on a bench.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8220,14 +8092,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "513",
+			"id": "505",
 			"position": [
 				-950,
 				-1091
 			],
 			"popup": {
 				"title": "Liberty City Penetrators card: Asher Rodriguez (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Reached through the parking garage, not inside the Fleeca bank building. Enter the Vice Seven Condominiums on the south-west corner and take the elevator to the bar floor. From there, go down the stairs to 1F: the card is by the stairs exit, near a charging station.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8236,7 +8108,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "514",
+			"id": "506",
 			"position": [
 				1095,
 				2192
@@ -8252,14 +8124,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "515",
+			"id": "507",
 			"position": [
 				-5528,
 				-594
 			],
 			"popup": {
 				"title": "Vice City Manatees card: Dominic Brizzolato (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside the small construction office, on a desk surrounded by sports merch.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8268,14 +8140,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "516",
+			"id": "508",
 			"position": [
 				160,
 				4057
 			],
 			"popup": {
 				"title": "Los Santos Panic card: Damarion Carter (Yellow)",
-				"description": "Location: [[Waning Sands]]",
+				"description": "Location: [[Waning Sands]]<br/>On the billboard behind the gas station.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8284,7 +8156,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "517",
+			"id": "509",
 			"position": [
 				-5371,
 				6978
@@ -8300,14 +8172,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "518",
+			"id": "510",
 			"position": [
 				-4273,
 				-356
 			],
 			"popup": {
 				"title": "Vice City Manatees card: Manniken Stills (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the bathroom of the house with the open door.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8316,7 +8188,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "519",
+			"id": "511",
 			"position": [
 				-745,
 				6199
@@ -8332,14 +8204,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "520",
+			"id": "512",
 			"position": [
 				-1419,
 				1045
 			],
 			"popup": {
 				"title": "Vice City Manatees card: Jacob Schneeman (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the wall beside the right elevator door on level 6.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8348,7 +8220,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "521",
+			"id": "513",
 			"position": [
 				-2759,
 				4626
@@ -8364,7 +8236,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "522",
+			"id": "514",
 			"position": [
 				-1222,
 				875
@@ -8380,14 +8252,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "523",
+			"id": "515",
 			"position": [
 				-584,
 				-733
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Badge (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Climb onto the table outside Fin & Farm, use the awning to reach the roof, cross it and use the air ducts to climb over the fence onto the football pitch. Follow the walkway to the second pitch: the card is on a bench beside a backpack.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8396,14 +8268,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "524",
+			"id": "516",
 			"position": [
 				-6658,
 				599
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Oskar Wolff (Dusty Pink)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>Inside the boathouse, upstairs in the office, on the noticeboard.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8412,23 +8284,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "525",
-			"position": [
-				896,
-				1288
-			],
-			"popup": {
-				"title": "Vice City Manatees card: John Morgan (Dusty Pink)",
-				"description": "Location: [[State of Leonida|Leonida]]",
-				"link": {
-					"url": "",
-					"label": ""
-				}
-			}
-		},
-		{
-			"categoryId": "1",
-			"id": "526",
+			"id": "517",
 			"position": [
 				1477,
 				763
@@ -8444,7 +8300,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "527",
+			"id": "518",
 			"position": [
 				-1569,
 				-1957
@@ -8460,7 +8316,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "528",
+			"id": "519",
 			"position": [
 				-1366,
 				-2336
@@ -8476,14 +8332,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "529",
+			"id": "520",
 			"position": [
 				-780,
 				-742
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Diego (Standard)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the first floor, on the floor to the left as soon as you enter (or down the steps if you enter from the second floor).",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8492,14 +8348,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "530",
+			"id": "521",
 			"position": [
 				69,
 				-1733
 			],
 			"popup": {
 				"title": "Vice City Manatees card: Dominic Brizzolato (Gold)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Stuck on the wall below a decorative turtle, inside the shark's jaws in the large dome.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8508,7 +8364,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "531",
+			"id": "522",
 			"position": [
 				21,
 				3787
@@ -8524,14 +8380,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "532",
+			"id": "523",
 			"position": [
 				-5667,
 				6832
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Sione Apa (Yellow)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Found on the right side of the building. Near the barrels.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8540,14 +8396,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "533",
+			"id": "524",
 			"position": [
 				-622,
 				1291
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: B'ryan Barnett (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the rooftop: take the ladder on the side.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8556,14 +8412,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "534",
+			"id": "525",
 			"position": [
 				-767,
 				410
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Emma Croydon (Gold)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the roof of the building. Break in through a door, take the elevator to the 6th floor, then climb to the roof (there may be a guard). It is under a big satellite dish, next to a big ball. A member reports entering through the west door; the card was beside a chair near the north-facing door.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8572,14 +8428,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "535",
+			"id": "526",
 			"position": [
 				-1421,
 				-1136
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Maximus Goldbart (Deep Red)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On a chess table in front of the parking garage.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8588,14 +8444,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "536",
+			"id": "527",
 			"position": [
 				-986,
 				5988
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Tyson Brooks (Standard)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>In the garage, which also has a usable gym.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8604,14 +8460,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "537",
+			"id": "528",
 			"position": [
 				-1871,
 				7024
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Badge (Gold)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>The cabin door only opens after a puzzle: take an in-game picture of the email at BURG facility 1, then of the email with the symbols on the PC in the back room of Popper's convenience store. Then the Evergreen cabin door opens: the card is on the shelf on the first floor. A member reports you first need to go to the Poppers convenience store and photograph the email from Marcus Fielding.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8620,7 +8476,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "538",
+			"id": "529",
 			"position": [
 				-2202,
 				-2311
@@ -8636,14 +8492,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "539",
+			"id": "530",
 			"position": [
 				-4756,
 				-1758
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Angel (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Use a car to get inside; climb the AC unit or boxes inside to get back out. You can also just jump the wall.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8652,14 +8508,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "540",
+			"id": "531",
 			"position": [
 				-2721,
 				487
 			],
 			"popup": {
 				"title": "Los Santos Pounders card: Rider Butler (Bronze)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>In the living room, on the shelf beside the window.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8668,7 +8524,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "541",
+			"id": "532",
 			"position": [
 				-1438,
 				-2271
@@ -8684,14 +8540,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "542",
+			"id": "533",
 			"position": [
 				26,
 				3321
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: James Bowery (Navy Blue)",
-				"description": "Location: [[Waning Sands]]",
+				"description": "Location: [[Waning Sands]]<br/>On the hot tub in the garden.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8700,14 +8556,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "543",
+			"id": "534",
 			"position": [
 				-188,
 				-41
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Anne Florence (Dusty Pink)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the ground floor in front of the boats, on the blue jet ski stand below the stairs.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8716,14 +8572,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "544",
+			"id": "535",
 			"position": [
 				-6349,
 				-192
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: Christian Yee (Silver)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>At the top of the bleachers.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8732,14 +8588,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "545",
+			"id": "536",
 			"position": [
 				-2039,
 				2843
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Ellie Burke (Dusty Pink)",
-				"description": "Location: [[Ambrosia]]",
+				"description": "Location: [[Ambrosia]]<br/>On the steps of the rear porch.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8748,14 +8604,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "546",
+			"id": "537",
 			"position": [
 				-1042,
 				6223
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Boris (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Purple drank is also at the top of the stairs.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8764,14 +8620,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "547",
+			"id": "538",
 			"position": [
 				1553,
 				1601
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Oskar Wolff (Silver)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>On the steps of a ground-floor apartment, next to a portable speaker, in a garden with a kids' soccer net and ball.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8780,14 +8636,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "548",
+			"id": "539",
 			"position": [
 				-6536,
 				-1181
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: B'ryan Barnett (Silver)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>On the counter of Perry’s food trailer.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8796,14 +8652,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "549",
+			"id": "540",
 			"position": [
 				-2653,
 				462
 			],
 			"popup": {
 				"title": "Vice City Club De Fútbol card: Badge (Dusty Pink)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the child's bedroom, at the back left of the house.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8812,7 +8668,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "550",
+			"id": "541",
 			"position": [
 				-34,
 				3233
@@ -8828,7 +8684,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "551",
+			"id": "542",
 			"position": [
 				-3429,
 				-2372
@@ -8844,14 +8700,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "552",
+			"id": "543",
 			"position": [
 				1556,
 				566
 			],
 			"popup": {
 				"title": "Liberty City Wrath card: Christian Yee (Navy Blue)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>In the alley between the buildings: go up the stairs, the card is under the second staircase.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8860,7 +8716,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "553",
+			"id": "544",
 			"position": [
 				-1345,
 				-679
@@ -8876,7 +8732,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "554",
+			"id": "545",
 			"position": [
 				-6191,
 				-620
@@ -8892,14 +8748,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "555",
+			"id": "546",
 			"position": [
 				-2948,
 				-1699
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Beverly (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Break into the abandoned garage: the card is on the shelf between two boxes. At night an armed man may be in the garage watching TV.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8908,14 +8764,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "556",
+			"id": "547",
 			"position": [
 				946,
 				2917
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Boris (Bronze)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Inside the back room of the gas station, on a dirty mattress (not on the roof).",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8924,14 +8780,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "557",
+			"id": "548",
 			"position": [
 				249,
 				1249
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Angel (Gold)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Park a vehicle by one of the covered walkways between the garages and the house, climb up: it's on the roof of the house.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8940,14 +8796,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "558",
+			"id": "549",
 			"position": [
 				-4465,
 				8211
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Kalisha (Silver)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>At the end of the jetty, on the left, next to the chair.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8956,7 +8812,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "559",
+			"id": "550",
 			"position": [
 				-1412,
 				-1959
@@ -8972,14 +8828,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "560",
+			"id": "551",
 			"position": [
 				-1936,
 				-2643
 			],
 			"popup": {
 				"title": "Ed Comics Universe card: Diagnosis (Pink)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On top of a billboard sign: there is a ladder.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -8988,14 +8844,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "561",
+			"id": "552",
 			"position": [
 				10,
 				-1443
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: Flamer (Blue)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On a viewing dock on the north side of Catalan Key: on the railing at the end of the pier.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9004,7 +8860,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "562",
+			"id": "553",
 			"position": [
 				-2644,
 				-4725
@@ -9020,7 +8876,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "563",
+			"id": "554",
 			"position": [
 				-1230,
 				7075
@@ -9036,14 +8892,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "564",
+			"id": "555",
 			"position": [
 				-672,
 				852
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Diddler (Purple)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On top of the billboard: climb the ladder.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9052,14 +8908,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "565",
+			"id": "556",
 			"position": [
 				-3975,
 				4991
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: Right Wing's Truck (Red)",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>At the top of the tower.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9068,14 +8924,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "566",
+			"id": "557",
 			"position": [
 				-2680,
 				418
 			],
 			"popup": {
 				"title": "Ed Comics Universe card: Funny Bones (Light Blue)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the run-down caravan, in a drawer next to the cooker.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9084,14 +8940,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "567",
+			"id": "558",
 			"position": [
 				1491,
 				413
 			],
 			"popup": {
 				"title": "Ed Comics Universe card: Ratface (Gold)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>On top of the tall red radio tower on the rooftop parking.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9100,14 +8956,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "568",
+			"id": "559",
 			"position": [
 				1665,
 				1736
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: Great Uncle Sam (Red)",
-				"description": "Location: [[Vice Beach]]",
+				"description": "Location: [[Vice Beach]]<br/>Break into the back room of the gas station: the card is on the bathroom floor.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9116,7 +8972,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "569",
+			"id": "560",
 			"position": [
 				-6866,
 				619
@@ -9132,7 +8988,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "570",
+			"id": "561",
 			"position": [
 				-2860,
 				-1580
@@ -9148,14 +9004,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "571",
+			"id": "562",
 			"position": [
 				-584,
 				472
 			],
 			"popup": {
 				"title": "Ed Comics Universe card: MR.I (Orange)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Enter from the north side of the building into the homeless area, then climb the ladder: it is on the south side of the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9164,7 +9020,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "572",
+			"id": "563",
 			"position": [
 				-1240,
 				-1742
@@ -9180,14 +9036,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "573",
+			"id": "564",
 			"position": [
 				-5899,
 				-70
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Diddler (Maroon)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>On top of the watchtower.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9196,14 +9052,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "574",
+			"id": "565",
 			"position": [
 				-353,
 				1826
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Illuminaughty (Maroon)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the roof, not on the sidewalk: use the ladder round the side of Dr Froogal to get up, then drop down to the lower part of the roof. The card is by the gnome, under the painted \"What is... Out There?\" wall.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9212,7 +9068,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "575",
+			"id": "566",
 			"position": [
 				-1416,
 				-1245
@@ -9228,7 +9084,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "576",
+			"id": "567",
 			"position": [
 				-401,
 				4285
@@ -9244,14 +9100,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "577",
+			"id": "568",
 			"position": [
 				-1056,
 				218
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: They (Blue)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the fridge in the break room.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9260,7 +9116,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "578",
+			"id": "569",
 			"position": [
 				-1174,
 				1368
@@ -9276,14 +9132,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "579",
+			"id": "570",
 			"position": [
 				-2991,
 				4649
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: Right Wing's Truck (Blue)",
-				"description": "Location: [[Ambrosia]]",
+				"description": "Location: [[Ambrosia]]<br/>Under the bleachers at the start, on a metal shelf.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9292,7 +9148,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "580",
+			"id": "571",
 			"position": [
 				-4061,
 				1026
@@ -9308,14 +9164,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "581",
+			"id": "572",
 			"position": [
 				-2822,
 				548
 			],
 			"popup": {
 				"title": "Right Wing: America's Hero card: They (Red)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Climb the ladder onto the billboard walkway.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9324,7 +9180,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "582",
+			"id": "573",
 			"position": [
 				-1508,
 				-642
@@ -9340,14 +9196,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "583",
+			"id": "574",
 			"position": [
 				-1659,
 				-558
 			],
 			"popup": {
 				"title": "Ed Comics Universe card: Rightwing (Gold)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Ground floor, second door from the right.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9356,14 +9212,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "584",
+			"id": "575",
 			"position": [
 				-2648,
 				641
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: iFred (Purple)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the caravan, on a shelf in the bedroom.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9372,7 +9228,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "585",
+			"id": "576",
 			"position": [
 				-6877,
 				145
@@ -9388,7 +9244,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "586",
+			"id": "577",
 			"position": [
 				-1168,
 				7188
@@ -9404,14 +9260,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "587",
+			"id": "578",
 			"position": [
 				558,
 				-1838
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Diddler (Blue)",
-				"description": "Location: [[Gloriana Key]]",
+				"description": "Location: [[Gloriana Key]]<br/>Under the stadium stairs: enter from the west side of the building, it is on the right.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9420,14 +9276,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "588",
+			"id": "579",
 			"position": [
 				-5621,
 				154
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Disastrous Duo (Purple)",
-				"description": "Location: [[Capri]]",
+				"description": "Location: [[Capri]]<br/>On the wooden railing of the cabin closest to the river and the dock.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9436,7 +9292,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "589",
+			"id": "580",
 			"position": [
 				-2204,
 				152
@@ -9452,14 +9308,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "590",
+			"id": "581",
 			"position": [
 				-22,
 				91
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: iFred (Blue)",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>On the roof.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9468,7 +9324,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "591",
+			"id": "582",
 			"position": [
 				1615,
 				113
@@ -9484,14 +9340,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "592",
+			"id": "583",
 			"position": [
 				-4850,
 				-3372
 			],
 			"popup": {
 				"title": "The Legends of Ratface card: Wokester (Maroon)",
-				"description": "Location: [[Watson Bay]]",
+				"description": "Location: [[Watson Bay]]<br/>Go through the garage bay, take the left door, past the office on the right: it is in the main hallway on the ground floor, across from the bathroom.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9500,7 +9356,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "593",
+			"id": "584",
 			"position": [
 				-2196,
 				-5240
@@ -9516,14 +9372,14 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "594",
+			"id": "585",
 			"position": [
 				-197,
 				2026
 			],
 			"popup": {
 				"title": "America's Next Top Hooker card: Chastity (Standard)",
-				"description": "Location: [[Vice City]]<br/>Inside the warehouse, next to the computer. Second spot for this card.",
+				"description": "Location: [[Vice City]]<br/>Inside the warehouse: follow the robotic voice saying Daddy, and the card is next to the computer. Second spot for this card.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -9532,7 +9388,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "595",
+			"id": "586",
 			"position": [
 				-5335,
 				3438
@@ -9548,7 +9404,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "596",
+			"id": "587",
 			"position": [
 				-5363,
 				3474
@@ -9564,7 +9420,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "597",
+			"id": "588",
 			"position": [
 				-6952,
 				3677
@@ -9580,7 +9436,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "598",
+			"id": "589",
 			"position": [
 				1467,
 				1406
@@ -9596,7 +9452,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "599",
+			"id": "590",
 			"position": [
 				-3688,
 				6946
@@ -9612,7 +9468,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "600",
+			"id": "591",
 			"position": [
 				-3691,
 				6938
@@ -9628,7 +9484,7 @@
 		},
 		{
 			"categoryId": "1",
-			"id": "601",
+			"id": "592",
 			"position": [
 				1692,
 				1136
@@ -9636,6 +9492,70 @@
 			"popup": {
 				"title": "ATONGA ALAALATOA",
 				"description": "Location: [[Vice Beach]]<br/>on the top of the building",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "593",
+			"position": [
+				-467,
+				1241
+			],
+			"popup": {
+				"title": "Right Wing (Red) · Right Wing: America's Hero card",
+				"description": "Location: [[Vice City]]<br/>On the ground floor of the apartment building, next to the door to the pool.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "594",
+			"position": [
+				-390,
+				2278
+			],
+			"popup": {
+				"title": "Danny McLean (Standard) · Backyard Wrestling card",
+				"description": "Location: [[Vice City]]<br/>In a Scoop cargo container",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "595",
+			"position": [
+				-2485,
+				-6016
+			],
+			"popup": {
+				"title": "Jacob Schneeman (Standard) · Vice City Manatees card",
+				"description": "Location: [[Key Lento]]<br/>In the same room as the Nine1Nine card. The back door of the building is open.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "596",
+			"position": [
+				-3685,
+				6943
+			],
+			"popup": {
+				"title": "Kalvyn · America's Next Top Hooker card",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Inside a shipping container, next to a yellow loot box.",
 				"link": {
 					"url": "",
 					"label": ""

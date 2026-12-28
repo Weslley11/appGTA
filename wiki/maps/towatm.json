@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -1267,7 +1267,7 @@
 			],
 			"popup": {
 				"title": "Towable ATM",
-				"description": "Location: [[Vice City]]",
+				"description": "Location: [[Vice City]]<br/>Inside the parking lot.",
 				"link": {
 					"url": "",
 					"label": ""

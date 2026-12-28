@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -67,7 +67,7 @@
 			],
 			"popup": {
 				"title": "Bang For Your Buck",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Found on the side of the diner",
 				"link": {
 					"url": "",
 					"label": ""
@@ -547,7 +547,7 @@
 			],
 			"popup": {
 				"title": "Dino Golf Challenge",
-				"description": "Location: [[Ambrosia]]",
+				"description": "Location: [[Ambrosia]]<br/>A member reports the mini golf is abandoned and the club is gone after finishing the story.",
 				"link": {
 					"url": "",
 					"label": ""

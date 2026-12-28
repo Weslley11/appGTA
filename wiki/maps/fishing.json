@@ -13,7 +13,7 @@
 	],
 	"pageCategories": [],
 	"defaultSort": "",
-	"description": "Marker data from [https://github.com/fbritoferreira/gta6 Open GTA 6 Map] (CC BY 4.0).",
+	"description": "Marker data from [https://github.com/Weslley11/appGTA Open GTA 6 Map] (CC BY 4.0).",
 	"useMarkerClustering": true,
 	"categories": [
 		{
@@ -211,7 +211,7 @@
 			],
 			"popup": {
 				"title": "Hotspot - Cobia",
-				"description": "Location: [[State of Leonida|Leonida]]",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>A member reports this is a freshwater spot for large catfish (Cal's fish challenge), not Cobia: use medium freshwater bait.",
 				"link": {
 					"url": "",
 					"label": ""
@@ -596,6 +596,54 @@
 			"popup": {
 				"title": "Hotspot - Atlantic Spadefish",
 				"description": "Location: [[State of Leonida|Leonida]]<br/>Part of Cal's fishing quest.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "37",
+			"position": [
+				-2120,
+				8912
+			],
+			"popup": {
+				"title": "Hotspot - Striped Bass",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Around the waters surrounding the small island in Partridge Bay. Needs a Medium Saltwater Lure.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "38",
+			"position": [
+				-2589,
+				-8398
+			],
+			"popup": {
+				"title": "Hotspot - Northern Red Snapper",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Fishing spot for Northern Red Snapper.",
+				"link": {
+					"url": "",
+					"label": ""
+				}
+			}
+		},
+		{
+			"categoryId": "1",
+			"id": "39",
+			"position": [
+				-3193,
+				306
+			],
+			"popup": {
+				"title": "Hotspot - Largemouth Bass",
+				"description": "Location: [[State of Leonida|Leonida]]<br/>Plenty of Largemouth Bass in and around this spot.",
 				"link": {
 					"url": "",
 					"label": ""
