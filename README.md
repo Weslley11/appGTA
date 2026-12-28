@@ -53,8 +53,8 @@ Three styles, picked under **Filtros**:
 
 - **Oficial** (default): Rockstar's printable Leonida poster cut into tiles (`public/tiles/oficial/`,
   `scripts/tiles/poster_tiles.py`). The poster sits on the map at 12 px per map unit.
-- **Noite** and **Dia**: a vector map drawn on the GPU from `public/data/basemap.json` and
-  `basemap-buildings.json` (`pnpm basemap`), so streets and buildings stay sharp at every zoom. Streets,
+- **Noite** and **Dia**: a vector map drawn on the GPU from the vector tiles in
+  `public/basemap/` (`pnpm basemap` cuts them from `public/data/`), so streets and buildings stay sharp at every zoom. Streets,
   built-up ground and parks are traced from the poster (`scripts/tiles/streets.py`), buildings too
   (`scripts/tiles/buildings.py`, about 3,000 footprints).
 

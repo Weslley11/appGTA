@@ -47,14 +47,14 @@ export function createAppState(data: Data) {
   const [embedOpen, setEmbedOpen] = createSignal(false);
   // Opens on the hub, unless the address asks for a page or points at something on the map.
   const linked = init.embed || !!init.id || !!init.progress || !!init.filters.district || location.search.length > 1;
-  const [page, setPageSignal] = createSignal<Page>(pageFromHash(location.hash) ?? (linked ? "map" : "central"));
-  const followHash = () => {
-    const p = pageFromHash(location.hash);
+  const firstPage: Page = linked ? "map" : "central";
+  const [page, setPageSignal] = createSignal<Page>(pageFromHash(location.hash) ?? firstPage);
+  // popstate, not hashchange: that one stays quiet when the filters in the address changed as well.
+  addEventListener("popstate", () => {
+    // No hash: back at the address the app was opened with.
+    const p = location.hash ? pageFromHash(location.hash) : firstPage;
     if (p) setPageSignal(p);
-  };
-  addEventListener("hashchange", followHash);
-  // Going back to an entry whose filters differ too is no hashchange, only a popstate.
-  addEventListener("popstate", followHash);
+  });
   const [trophies, setTrophies] = createSignal(
     new Set(store.get<unknown[]>(TROPHY_KEY, []).filter((t): t is string => typeof t === "string")),
   );

@@ -1,40 +1,33 @@
-import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
-import { buildIndex, search } from "../search";
+import { createMemo, createSignal, For, Show } from "solid-js";
+import type { Item } from "../data";
+import { buildIndex, search, type Results } from "../search";
 import { useApp } from "../state";
 import { SearchIcon } from "./icons";
 
 type Option = { id: string; label: string; detail: string; icon?: string; pin?: boolean; run: () => void };
 type Group = { name: string; options: Option[] };
+const NOTHING: Results<Item> = { districts: [], categories: [], items: [], more: 0, fuzzy: false };
 
 /**
  * Finds districts, categories and locations by anything a player might type: a name, what it is, its
  * district or area, or the real-world place it is based on. Up and down move through the results,
- * Enter picks one, Escape clears. "/" anywhere on the page jumps here.
+ * Enter picks one, Escape clears. "/" anywhere on the page jumps here (App.tsx).
  */
 export function Search() {
   const app = useApp();
   const [query, setQuery] = createSignal("");
   const [active, setActive] = createSignal(0);
-  const index = buildIndex(app.data.items, (kind) => app.data.catBy[kind].name);
+  // Made on the first search: going through every text takes a phone a moment, and most visits don't search.
+  let index: ReturnType<typeof buildIndex<Item>> | undefined;
   const districts = app.data.districts.map((d) => d.name);
   const categories = app.data.shownKinds.map((k) => ({ kind: k.key, name: k.name }));
-  let input!: HTMLInputElement;
 
-  onSettled(() => {
-    const onSlash = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName)) return;
-      e.preventDefault();
-      app.setPage("map");
-      app.setPanelOpen(true);
-      input.focus();
-    };
-    document.addEventListener("keydown", onSlash);
-    return () => document.removeEventListener("keydown", onSlash);
+  const results = createMemo(() => {
+    const q = query();
+    if (q.trim().length < 2) return NOTHING;
+    index ??= buildIndex(app.data.items, (kind) => app.data.catBy[kind].name);
+    return search(index, q, districts, categories);
   });
-
-  const results = createMemo(() => search(index, query(), districts, categories));
   const groups = createMemo((): Group[] => {
     const r = results();
     return [
@@ -101,7 +94,6 @@ export function Search() {
         <SearchIcon />
         <input
           id="q"
-          ref={input}
           aria-keyshortcuts="/"
           type="search"
           role="combobox"

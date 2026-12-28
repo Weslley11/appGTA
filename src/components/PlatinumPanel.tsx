@@ -8,7 +8,7 @@ import { Pins, TrustTag } from "./GuideBits";
 const LEVELS: TrophyLevel[] = ["platinum", "gold", "silver", "bronze"];
 
 /** The trophy checklist as a page of its own, with its progress saved on this device. */
-export function PlatinumPage() {
+export default function PlatinumPage() {
   const app = useApp();
   const [query, setQuery] = createSignal("");
   const [level, setLevel] = createSignal<"all" | TrophyLevel>("all");

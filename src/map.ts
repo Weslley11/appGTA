@@ -23,11 +23,12 @@ import type { Data, Item } from "./data";
 import type { Filters, View } from "./url";
 import { copy } from "./copy";
 import { LICENSE_URL, REPO_URL } from "./repo";
-import { lngLatToUnits, tilePath, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
+import { BASEMAP_VERSION, ICONS_URL, TILES_VERSION } from "./build";
+import { lngLatToUnits, tilePath, TILES, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
 import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
 import { enterInfo, isEnterable, markEnterable } from "./interiors";
 import { splitFacts } from "./facts";
-import { addStreetNames } from "./streets";
+import { streetNames } from "./streets";
 import {
   districtAt,
   missingLocationUrl,
@@ -66,15 +67,23 @@ const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IOS =
   /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-// Tiles exist for map units 160..832 (x) and 160..800 (y). Zooms below are Leaflet's (coords.ts converts).
-const TILES = { minX: 160, minY: 160, maxX: 832, maxY: 800 };
+/**
+ * Pixels drawn per CSS pixel. Phones have 3, but the eye can't tell 3 from 2 on a moving map, and 2
+ * means less than half the pixels to paint on every frame.
+ */
+const RATIO = Math.min(devicePixelRatio || 1, 2);
+const PHONE = matchMedia("(pointer: coarse)").matches;
+/** Tiles kept per source after leaving the screen. Each poster tile takes 4 MB decoded; Safari closes pages that hoard. */
+const TILE_CACHE = PHONE ? 20 : 100;
+
+// Zooms below are Leaflet's (coords.ts converts).
 const PAN_PAD = 0.3; // how far past the tiles the view may go, as a share of their size
 const CLUSTER_BELOW = 3; // clusters below this zoom (whole levels only: MapLibre clusters per level)
 const CLUSTER_RADIUS = 40; // px
 const PIN_GROWS_AT = 3.5; // blips step from radius 8 to 10 here, and to 12 one and a half levels in
 const DISTRICT_FILL_UNTIL = 3; // districts are clickable areas below this zoom
 const FOUND_FILL = "#56627A";
-const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+const EMPTY: GeoJSON.FeatureCollection<GeoJSON.Point> = { type: "FeatureCollection", features: [] };
 
 /** A colour pale enough that a white glyph on it can't be seen. */
 const isLight = (hex: string) => {
@@ -106,38 +115,37 @@ export async function createMap(o: MapOptions) {
   const kinds = [...new Set(items.map((it) => it.kind))];
 
   // --- Icons -------------------------------------------------------------------------------
-  // icons/<kind>.svg (Lucide, ISC) for the category badges; icons/pins/<type>.webp for pins.
+  // Lucide icons (ISC), all in one file (scripts/app-bundle.ts). They load while the map starts, not before it.
   const ICONS: Record<string, HTMLImageElement> = {};
-  const PINS: Record<string, HTMLImageElement> = {};
-  await Promise.all([
-    ...shownKinds.map(async (k) => {
+  const loadIcons = async () => {
+    const r = await fetch(ICONS_URL);
+    if (!r.ok) return; // badges fall back to an emoji
+    const svgs = (await r.json()) as Record<string, string>;
+    const add = async (to: Record<string, HTMLImageElement>, key: string, src: string | undefined) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
       try {
-        const r = await fetch(`icons/${k.key}.svg`);
-        if (!r.ok) return;
-        const svg = (await r.text())
-          .replace(/currentColor/g, "#fff")
+        await img.decode();
+        to[key] = img;
+      } catch {
+        /* keep the fallback */
+      }
+    };
+    await Promise.all([
+      ...shownKinds.map((k) => {
+        const svg = svgs[k.key]
+          ?.replace(/currentColor/g, "#fff")
           .replace(/stroke-width="2"/, 'stroke-width="2.25"')
           .replace(/width="24"/, 'width="96"')
           .replace(/height="24"/, 'height="96"'); // rasterise large, draw small: crisp
-        const img = new Image();
-        img.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-        await img.decode();
-        ICONS[k.key] = img;
-      } catch {
-        /* keep the emoji fallback */
-      }
-    }),
-    ...[...new Set(items.map((it) => it.pin).filter((p): p is string => !!p))].map(async (slug) => {
-      const img = new Image();
-      img.src = `icons/pins/${slug}.webp`;
-      try {
-        await img.decode();
-        PINS[slug] = img;
-      } catch {
-        /* fall back to the badge */
-      }
-    }),
-  ]);
+        return add(ICONS, k.key, svg && `data:image/svg+xml,${encodeURIComponent(svg)}`);
+      }),
+    ]);
+  };
+  const iconsReady = loadIcons().catch(() => {});
+  // The texts say which places you can enter, so pins and names wait for them too.
+  const detailsReady = o.data.loadDetails();
 
   // --- Sprites -----------------------------------------------------------------------------
   // Every kind, size and found state is drawn once to an offscreen canvas and stamped with
@@ -151,7 +159,7 @@ export async function createMap(o: MapOptions) {
     ay: number,
     draw: (x: CanvasRenderingContext2D) => void,
   ) => {
-    const dpr = devicePixelRatio || 1;
+    const dpr = RATIO;
     const c = Object.assign(document.createElement("canvas"), { w, h, ax, ay });
     c.width = Math.ceil(w * dpr);
     c.height = Math.ceil(h * dpr);
@@ -226,7 +234,7 @@ export async function createMap(o: MapOptions) {
       x.globalAlpha = done ? 0.55 : 1;
       if (ICONS[kind] && isLight(fill)) {
         // white glyph on a white badge ("Outros") vanished: draw it dark there
-        const dpr = devicePixelRatio || 1;
+        const dpr = RATIO;
         const t = document.createElement("canvas");
         t.width = t.height = Math.ceil(g * dpr);
         const tx = t.getContext("2d")!;
@@ -238,7 +246,7 @@ export async function createMap(o: MapOptions) {
       } else if (ICONS[kind]) x.drawImage(ICONS[kind], gx, gx, g, g);
       else {
         // emoji fallback, flattened to white
-        const dpr = devicePixelRatio || 1;
+        const dpr = RATIO;
         const t = document.createElement("canvas");
         t.width = t.height = Math.ceil(side * dpr);
         const tx = t.getContext("2d")!;
@@ -256,38 +264,20 @@ export async function createMap(o: MapOptions) {
       if (enter) doorMark(x, c + r * 0.78, c - r * 0.78, Math.max(3.5, r * 0.36));
     });
   }
-  /** A hand-drawn pin, tail tip on the spot; found ones go grey. */
-  function pinSprite(slug: string, r: number, done: boolean, enter = false): Sprite {
-    const key = `pin:${slug}:${r}:${done}:${enter}`;
-    const img = PINS[slug];
-    const h = Math.round(r * 2.7),
-      w = Math.round((h * img.naturalWidth) / img.naturalHeight);
-    return (
-      sprites.get(key) ??
-      makeSprite(key, w, h, w / 2, h, (x) => {
-        if (done) {
-          x.filter = "grayscale(1)";
-          x.globalAlpha = 0.5;
-        }
-        x.drawImage(img, 0, 0, w, h);
-        x.filter = "none";
-        x.globalAlpha = 1;
-        if (enter) {
-          const rr = Math.max(4, r * 0.42);
-          doorMark(x, w - rr - 0.5, rr + 0.5, rr);
-        }
-      })
-    );
-  }
   // Lists and popups show the blip cropped to its circle, so it fills the icon box.
+  const badgeUrls = new Map<string, string>();
   const badgeUrl = (kind: string) => {
+    const made = badgeUrls.get(kind);
+    if (made) return made;
     const s = badge(kind, 12, false, false),
       k = s.width / s.w,
       side = Math.ceil(26 * k),
       c = document.createElement("canvas");
     c.width = c.height = side;
     c.getContext("2d")!.drawImage(s, (side - s.width) / 2, (side - s.height) / 2);
-    return c.toDataURL();
+    const url = c.toDataURL();
+    badgeUrls.set(kind, url);
+    return url;
   };
   // Every marker is a blip of one design now; the hand-drawn pins mixed too many styles.
   const itemIcon = (it: Item) => badgeUrl(it.kind);
@@ -383,15 +373,13 @@ export async function createMap(o: MapOptions) {
   const pinData = (): GeoJSON.FeatureCollection<GeoJSON.Point> => ({
     type: "FeatureCollection",
     features: items.filter(visible).map((it) => {
-      const isPin = false;
       return {
         type: "Feature",
         geometry: { type: "Point", coordinates: at.get(it.id)! },
         properties: {
           id: it.id,
           kind: it.kind,
-          img: isPin ? `pin|${it.pin}` : `badge|${it.kind}`,
-          isPin: isPin ? 1 : 0,
+          img: `badge|${it.kind}`,
           done: o.isFound(it.id) ? 1 : 0,
           ent: isEnterable(it) ? 1 : 0,
         },
@@ -434,6 +422,11 @@ export async function createMap(o: MapOptions) {
     on,
     off,
   ];
+  const inset = 0.01; // keeps the edge off the next tile, which has no file
+  const bounds: [number, number, number, number] = [
+    ...lngLat(TILES.minX + inset, TILES.maxY - inset),
+    ...lngLat(TILES.maxX - inset, TILES.minY + inset),
+  ];
   const style: StyleSpecification = {
     version: 8,
     sources: {
@@ -443,22 +436,23 @@ export async function createMap(o: MapOptions) {
         tileSize: 512,
         minzoom: 3, // folder level -2 (coords.ts)
         maxzoom: 8, // folder level 3, the poster's sharpest; MapLibre stretches it past that
-        bounds: [...lngLat(TILES.minX, TILES.maxY), ...lngLat(TILES.maxX, TILES.minY)],
+        bounds,
         attribution,
       },
-      // The vector map is big, so it's fetched only once a vector style is picked (setFilters below).
+      // Fetched only at the zooms where a visible layer draws it (basemapLayers).
       basemap: {
-        type: "geojson",
-        data: filters.style === "oficial" ? EMPTY : new URL("data/basemap.json", BASE).href,
-        tolerance: 0.2,
-        buffer: 64,
+        type: "vector",
+        tiles: [`${new URL("basemap", BASE).href}/{z}/{x}/{y}.pbf?v=${BASEMAP_VERSION}`],
+        minzoom: 3,
+        maxzoom: 8, // scripts/build-basemap.ts; stretched past it, which vectors take well
+        bounds,
+        attribution, // the poster's source, which also credits it, is off up close
       },
-      buildings: { type: "geojson", data: new URL("data/basemap-buildings.json", BASE).href, tolerance: 0.15 },
-      names: { type: "geojson", data: nameData() },
+      names: { type: "geojson", data: EMPTY },
       districts: { type: "geojson", data: districtData, promoteId: "name" },
       pins: {
         type: "geojson",
-        data: pinData(),
+        data: EMPTY, // filled once the icons are in
         cluster: true,
         clusterMaxZoom: toMapZoom(CLUSTER_BELOW) - 1,
         clusterRadius: CLUSTER_RADIUS,
@@ -473,6 +467,7 @@ export async function createMap(o: MapOptions) {
         id: "base",
         type: "raster",
         source: "base",
+        maxzoom: POSTER_FADE[1], // faded out by then
         paint: {
           "raster-fade-duration": 0,
           "raster-resampling": "linear",
@@ -579,7 +574,8 @@ export async function createMap(o: MapOptions) {
     maxZoom: toMapZoom(5.5),
     fadeDuration: 0,
     refreshExpiredTiles: false,
-    maxTileCacheSize: 256,
+    maxTileCacheSize: TILE_CACHE,
+    pixelRatio: RATIO,
     crossSourceCollisions: false,
     renderWorldCopies: false,
     dragRotate: false,
@@ -589,14 +585,17 @@ export async function createMap(o: MapOptions) {
     attributionControl: { compact: false },
     transformRequest: (url) => {
       const m = /\/gtatile\/(\w+)\/(\d+)\/(\d+)\/(\d+)$/.exec(url);
-      return m ? { url: new URL(tilePath(m[1], +m[2], +m[3], +m[4]), BASE).href } : undefined;
+      return m ? { url: `${new URL(tilePath(m[1], +m[2], +m[3], +m[4]), BASE).href}?v=${TILES_VERSION}` } : undefined;
     },
     transformCameraUpdate: ({ center, zoom }) => ({ center: clampCenter(center, zoom) }),
   });
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
-  let namesAgain: ReturnType<typeof setTimeout> | undefined;
-  map.on("styleimagemissing", ({ id }) => {
+  const streets = streetNames(map, RATIO, () => filters.style === "night");
+  // Draws each image the first time a tile asks for it; MapLibre holds that tile until it's there.
+  map.setMissingStyleImageResolver((id) => {
+    if (map.hasImage(id)) return; // two tiles asked at once
+    if (id.startsWith("street|")) return streets.draw(id);
     const [type, a, b, c, d] = id.split("|");
     let s: Sprite;
     if (type === "cl") {
@@ -607,21 +606,17 @@ export async function createMap(o: MapOptions) {
         ...top.slice(0, 4).map(([k, n]): [string, number] => [catBy[k].colour, n]),
         ...(top.length > 4 ? [["#56627A", top.slice(4).reduce((t, [, n]) => t + n, 0)] as [string, number]] : []),
       ]);
-    } else if (type === "pin") s = pinSprite(a, Number(b), c === "true", d === "1");
-    else if (type === "badge") s = badge(a, Number(b), c === "true", true, d === "1");
-    else if (type === "name") {
-      s = nameSprite(byId.get(id.slice(5))!);
-      // A symbol whose image was missing at layout is dropped, not retried: lay the names out again.
-      clearTimeout(namesAgain);
-      namesAgain = setTimeout(() => void map.getSource<GeoJSONSource>("names")?.setData(nameData()), 60);
-    } else return;
+    } else if (type === "badge") s = badge(a, Number(b), c === "true", true, d === "1");
+    else if (type === "name") s = nameSprite(byId.get(id.slice(5))!);
+    else return;
     map.addImage(id, s.getContext("2d")!.getImageData(0, 0, s.width, s.height), {
-      pixelRatio: devicePixelRatio || 1,
+      pixelRatio: RATIO,
     });
   });
-  await new Promise((resolve) => map.once("load", resolve));
+  // Not "load": that waits for every tile on screen, and the pins needn't.
+  await Promise.all([new Promise((resolve) => map.once("style.load", resolve)), iconsReady, detailsReady]);
   applyBasemap(map, filters.style, filters.enter);
-  const streets = addStreetNames(map, "names", () => filters.style === "night");
+  streets.add("names");
 
   const control = (el: HTMLElement, position: ControlPosition) => {
     const box = document.createElement("div");
@@ -735,7 +730,7 @@ export async function createMap(o: MapOptions) {
         sprites.delete(`name:${it.id}`);
         if (map.hasImage(`name|${it.id}`)) map.removeImage(`name|${it.id}`);
         void map.getSource<GeoJSONSource>("names")!.setData(nameData());
-        render();
+        renderPins();
         paintEnter();
       };
     };
@@ -903,8 +898,8 @@ export async function createMap(o: MapOptions) {
     return new Marker({ element: el, anchor: "top-left" }).setLngLat(lngLat(d.x, d.y));
   });
 
-  function render() {
-    void map.getSource<GeoJSONSource>("pins")!.setData(pinData());
+  const renderPins = () => void map.getSource<GeoJSONSource>("pins")!.setData(pinData());
+  function renderLabels() {
     const show = filters.labels ? "visible" : "none";
     map.setLayoutProperty("district-fill", "visibility", show);
     map.setLayoutProperty("district-line", "visibility", show);
@@ -950,20 +945,10 @@ export async function createMap(o: MapOptions) {
   map.on("moveend", () => o.onMove());
   map.once("idle", () => (o.el.dataset.tiles = "")); // lets tests wait for the first tiles
   onZoom();
-  render();
+  renderPins();
+  renderLabels();
+  void map.getSource<GeoJSONSource>("names")!.setData(nameData());
 
-  let basemapLoaded = filters.style !== "oficial";
-  /** The vector map is fetched the first time it's needed: a vector style, or close zoom on the poster. */
-  const loadBasemap = () => {
-    if (basemapLoaded) return;
-    basemapLoaded = true;
-    void map.getSource<GeoJSONSource>("basemap")!.setData(new URL("data/basemap.json", BASE).href);
-  };
-  const nearPosterFade = () => {
-    if (map.getZoom() > POSTER_FADE[0] - 1) loadBasemap();
-  };
-  map.on("zoom", nearPosterFade);
-  nearPosterFade();
   const fitPadding = (extra = 0) => ({
     left: o.panelWidth() + extra,
     top: extra,
@@ -974,24 +959,32 @@ export async function createMap(o: MapOptions) {
     kindIcon,
     itemIcon,
     setFilters(f: Filters) {
-      if (f.style !== "oficial") loadBasemap();
-      if (f.style !== filters.style || f.enter !== filters.enter) applyBasemap(map, f.style, f.enter);
-      const darkChanged = (f.style === "night") !== (filters.style === "night");
+      const was = filters;
       filters = f;
-      if (darkChanged) void streets.then((s) => s?.restyle());
-      render();
+      if (f.style !== was.style || f.enter !== was.enter) applyBasemap(map, f.style, f.enter);
+      if ((f.style === "night") !== (was.style === "night")) streets.restyle();
+      if (f.labels !== was.labels) renderLabels();
+      // Drawing thousands of pins again is the slow part: only when what they show has changed.
+      if (
+        f.kinds !== was.kinds ||
+        f.hideFound !== was.hideFound ||
+        f.enter !== was.enter ||
+        f.district !== was.district
+      )
+        renderPins();
     },
     /** Call after the found set changes: repaints pins and re-applies "hide found". */
     foundChanged() {
-      render();
+      renderPins();
     },
     /** Zooms to a location and opens its popup, showing its category if it was hidden. */
     focus(id: string) {
       const it = byId.get(id);
       if (!it) return;
+      const was = filters;
       if (!filters.kinds.has(it.kind)) filters = { ...filters, kinds: new Set([...filters.kinds, it.kind]) };
       if (!inDistrict(it, filters)) filters = { ...filters, district: undefined };
-      render();
+      if (filters !== was) renderPins();
       map.jumpTo({ center: at.get(id)!, zoom: Math.max(map.getZoom(), toMapZoom(4)) });
       // Keyboard and screen-reader users land inside the popup, on its first action.
       openItem(it).getElement()?.querySelector<HTMLElement>(".pop-actions button, .pop-actions a")?.focus();

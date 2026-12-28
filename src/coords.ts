@@ -4,6 +4,9 @@
 export const WORLD = 8192;
 export const OFFSET = 3072;
 
+/** The part of the square that has tiles, in map units. */
+export const TILES = { minX: 160, minY: 160, maxX: 832, maxY: 800 };
+
 /** Leaflet zoom L (1024 units in 1024 * 2^L px) to MapLibre zoom z (WORLD units in 512 * 2^z px). */
 export const ZOOM_SHIFT = Math.log2(WORLD / 512);
 export const toMapZoom = (leafletZoom: number) => leafletZoom + ZOOM_SHIFT;

@@ -1,3 +1,16 @@
+/* Archivo and Monoton (SIL Open Font License), served from here: no wait for another site, and they work offline. */
+@font-face {
+  font-family: Archivo;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("./fonts/archivo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Monoton;
+  font-display: swap;
+  src: url("./fonts/monoton-latin.woff2") format("woff2");
+}
 :root {
   --gulf: #0f1d30; /* panels, matches the night tiles' water */
   --gulf-glass: rgba(15, 29, 48, 0.86);
@@ -1267,8 +1280,7 @@ dialog .row input[type="checkbox"] {
   position: absolute;
   inset: -40px;
   z-index: -1;
-  background: url("/central/capa-celular.webp") center / cover;
-  filter: blur(40px) saturate(1.4) brightness(0.45);
+  background: url("/central/capa-fundo.webp") center / cover; /* the cover, already blurred: blurring it live is slow on phones */
 }
 .hero::after {
   content: "";
@@ -1852,4 +1864,22 @@ dialog .row input[type="checkbox"] {
 }
 .pop-facts dd {
   margin: 0;
+}
+/* Touch screens: glass over a moving map is blurred again on every frame, so there it's a solid panel. */
+@media (pointer: coarse) {
+  #side,
+  .ctl,
+  .nav-bar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #side,
+  .ctl {
+    background: var(--gulf) !important;
+  }
+}
+/* Trophies off screen aren't laid out until you scroll to them. */
+.trophy-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
 }

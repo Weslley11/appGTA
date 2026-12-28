@@ -1,20 +1,46 @@
-import { createEffect, lazy, Loading, Show, untrack } from "solid-js";
+import { createEffect, createMemo, lazy, Loading, onSettled, Show, untrack } from "solid-js";
 import type { Data } from "./data";
 import { AppContext, createAppState } from "./state";
-import { MapView } from "./components/MapView";
+import { loadMapCode, MapView } from "./components/MapView";
 import { Panel } from "./components/Panel";
 import { EmbedDialog } from "./components/EmbedDialog";
 import { ProgressDialog } from "./components/ProgressDialog";
 import { Central } from "./components/Central";
-import { PlatinumPage } from "./components/PlatinumPanel";
 import { NavBar } from "./components/NavBar";
 import { RouteBar } from "./components/RouteBar";
 
-// Its texts are only downloaded when the guide is opened.
-const GuidePage = lazy(() => import("./components/GuidePage"));
+// The guide's texts and the trophy tips are only downloaded when their page is opened.
+const platinumCode = () => import("./components/PlatinumPanel");
+const guideCode = () => import("./components/GuidePage");
+const PlatinumPage = lazy(platinumCode);
+const GuidePage = lazy(guideCode);
 
 export function App(props: { data: Data }) {
   const app = createAppState(untrack(() => props.data)); // loaded once before render; never changes
+
+  // The map is made the first time it's opened and stays from then on, so the hub and the trophies
+  // don't wait for it. Its code is fetched as soon as the first screen has settled.
+  const mapOpened = createMemo<boolean>((was) => !!was || app.page() === "map");
+  onSettled(() => {
+    // The other pages come along too, so they open at once and are there with no signal.
+    const t = setTimeout(() => {
+      for (const load of [loadMapCode, platinumCode, guideCode]) void load().catch(() => {});
+    }, 1500);
+    const onSlash = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)) return;
+      e.preventDefault();
+      app.setPage("map");
+      app.setPanelOpen(true);
+      setTimeout(() => document.getElementById("q")?.focus()); // once the panel is there
+    };
+    document.addEventListener("keydown", onSlash);
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener("keydown", onSlash);
+    };
+  });
 
   document.body.classList.toggle("embed", app.init.embed);
   // The address bar always holds the current filters and view, so any view can be shared.
@@ -44,13 +70,17 @@ export function App(props: { data: Data }) {
 
   return (
     <AppContext value={app}>
-      <MapView />
-      <Panel />
+      <Show when={mapOpened()}>
+        <MapView />
+        <Panel />
+      </Show>
       <Show when={app.page() === "central"}>
         <Central />
       </Show>
       <Show when={app.page() === "platinum"}>
-        <PlatinumPage />
+        <Loading fallback={<main class="page" aria-busy="true" />}>
+          <PlatinumPage />
+        </Loading>
       </Show>
       <Show when={app.page() === "guide"}>
         <Loading fallback={<main class="page" aria-busy="true" />}>
