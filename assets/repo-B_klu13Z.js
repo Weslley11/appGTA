@@ -1,0 +1,1 @@
+async function e(e,t){try{await navigator.clipboard.writeText(e);let n=t.textContent;t.textContent=`Copiado`,setTimeout(()=>{t.textContent=n},1500)}catch{prompt(`Copie isto:`,e)}}var t=`https://github.com/fbritoferreira/gta6`,n=`${t}/blob/main/LICENSE`;export{t as n,e as r,n as t};
