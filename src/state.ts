@@ -4,9 +4,15 @@ import type { MapController } from "./map";
 import { readUrl, writeUrl, type Filters, type Style } from "./url";
 import { decodeProgress, encodeProgress, trackableIds, type Decoded } from "./progress";
 
-/** The screens: the hub, the map, the platinum guide, and the trophy checklist. Each has its own address (#mapa...). */
-export type Page = "central" | "map" | "guide" | "platinum";
-const PAGE_HASH: Record<Page, string> = { central: "#central", map: "#mapa", guide: "#guia", platinum: "#platina" };
+/** The screens: the hub, the map, the platinum guide, the vehicles, and the trophy checklist. Each has its own address (#mapa...). */
+export type Page = "central" | "map" | "guide" | "vehicles" | "platinum";
+const PAGE_HASH: Record<Page, string> = {
+  central: "#central",
+  map: "#mapa",
+  guide: "#guia",
+  vehicles: "#veiculos",
+  platinum: "#platina",
+};
 const pageFromHash = (hash: string): Page | undefined =>
   (Object.keys(PAGE_HASH) as Page[]).find((p) => PAGE_HASH[p] === hash);
 const TROPHY_KEY = "gta6-trophies";
@@ -58,6 +64,7 @@ export function createAppState(data: Data) {
   const [trophies, setTrophies] = createSignal(
     new Set(store.get<unknown[]>(TROPHY_KEY, []).filter((t): t is string => typeof t === "string")),
   );
+  const [vehicle, setVehicle] = createSignal<string>(); // the sheet open on the vehicles page
   const [map, setMap] = createSignal<MapController>();
   const [moves, setMoves] = createSignal(0); // bumps on every pan and zoom, so view-dependent things follow
   // Progress links: the trackable ids in the order the link's bits follow, and any link we were opened with.
@@ -137,6 +144,13 @@ export function createAppState(data: Data) {
       setPageSignal(p);
       history.pushState(null, "", `${location.pathname}${location.search}${PAGE_HASH[p]}`);
       scrollTo(0, 0);
+    },
+    vehicle,
+    setVehicle,
+    /** Opens a vehicle's sheet, from its pin on the map. */
+    openVehicle(id: string) {
+      setVehicle(id);
+      this.setPage("vehicles");
     },
     trophies,
     toggleTrophy(id: string) {

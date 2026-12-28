@@ -12,7 +12,9 @@ import { RouteBar } from "./components/RouteBar";
 
 // The guide's texts and the trophy tips are only downloaded when their page is opened.
 const platinumCode = () => import("./components/PlatinumPanel");
+const vehiclesCode = () => import("./components/VehiclesPage");
 const guideCode = () => import("./components/GuidePage");
+const VehiclesPage = lazy(vehiclesCode);
 const PlatinumPage = lazy(platinumCode);
 const GuidePage = lazy(guideCode);
 
@@ -25,7 +27,7 @@ export function App(props: { data: Data }) {
   onSettled(() => {
     // The other pages come along too, so they open at once and are there with no signal.
     const t = setTimeout(() => {
-      for (const load of [loadMapCode, platinumCode, guideCode]) void load().catch(() => {});
+      for (const load of [loadMapCode, platinumCode, guideCode, vehiclesCode]) void load().catch(() => {});
     }, 1500);
     const onSlash = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
@@ -63,9 +65,11 @@ export function App(props: { data: Data }) {
           ? "Platina — Central GTA VI"
           : page === "guide"
             ? "Guia da Platina — Central GTA VI"
-            : page === "map"
-              ? "Mapa de Leonida — Central GTA VI"
-              : "Central GTA VI — GTA & RDR Guide";
+            : page === "vehicles"
+              ? "Veículos — Central GTA VI"
+              : page === "map"
+                ? "Mapa de Leonida — Central GTA VI"
+                : "Central GTA VI — GTA & RDR Guide";
     },
   );
 
@@ -89,6 +93,11 @@ export function App(props: { data: Data }) {
       <Show when={app.page() === "guide"}>
         <Loading fallback={<main class="page" aria-busy="true" />}>
           <GuidePage />
+        </Loading>
+      </Show>
+      <Show when={app.page() === "vehicles"}>
+        <Loading fallback={<main class="page" aria-busy="true" />}>
+          <VehiclesPage />
         </Loading>
       </Show>
       <Show when={!app.init.embed}>

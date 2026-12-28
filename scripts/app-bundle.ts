@@ -7,14 +7,21 @@
  */
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { compileData } from "../src/data";
+import { compileData, type Item } from "../src/data";
+import { vehicleFinder } from "../src/vehicles/match";
 
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8")) as never;
+
+/** Tells each vehicle on the map which of the game's vehicles it is, for its photo and its sheet. */
+function withVehicles(locations: Item[]) {
+  const find = vehicleFinder(read("src/vehicles/vehicles.json"));
+  return locations.map((it) => (it.kind === "vehicle" ? { ...it, vehicle: find(it.name) } : it));
+}
 
 export function buildAppData() {
   const { core, details } = compileData(
     read("public/data/categories.json"),
-    read("public/data/locations.json"),
+    withVehicles(read("public/data/locations.json")),
     read("public/data/places.json"),
     read("public/data/districts.json"),
     read("public/icons/pins/index.json"),

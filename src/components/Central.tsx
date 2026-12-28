@@ -3,6 +3,7 @@ import { useApp } from "../state";
 import { TROPHIES } from "../trophies";
 import { groupName } from "../i18n";
 import { LICENSE_URL } from "../repo";
+import { vehiclePhoto } from "../build";
 
 const GROUP_LOOK: Record<string, { icon: string; tone: string; blurb: string }> = {
   Collectibles: {
@@ -135,6 +136,14 @@ export function Central() {
               <span class="eyebrow">GUIA DA PLATINA</span>
               <strong>Roteiro, segredos e rotas</strong>
               <span>O que fazer em cada capítulo, as 35 linhas dos 100%, missões escondidas e rotas no mapa.</span>
+            </span>
+          </button>
+          <button class="card card-vehicles" type="button" onClick={() => app.setPage("vehicles")}>
+            <img src={vehiclePhoto("piccia-furia")} alt="" loading="lazy" width="512" height="256" />
+            <span class="card-copy">
+              <span class="eyebrow">VEÍCULOS</span>
+              <strong>Todos com foto</strong>
+              <span>Carros, motos, barcos e aeronaves: ficha, comparação e onde achar no mapa.</span>
             </span>
           </button>
           <For each={groups()}>

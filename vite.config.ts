@@ -107,6 +107,7 @@ export default defineConfig({
     __DETAILS_URL__: JSON.stringify(details.url),
     __ICONS_URL__: JSON.stringify(icons.url),
     __TILES_VERSION__: JSON.stringify(folderVersion("public/tiles", "public/tiles-low")),
+    __VEHICLES_VERSION__: JSON.stringify(folderVersion("public/vehicles")),
     __BASEMAP_VERSION__: JSON.stringify(folderVersion("public/basemap")),
   },
   plugins: [solid(), assetIndex(), siteUrl(), startUp([data, details, icons])],

@@ -23,7 +23,7 @@ import type { Data, Item } from "./data";
 import type { Filters, View } from "./url";
 import { copy } from "./copy";
 import { LICENSE_URL, REPO_URL } from "./repo";
-import { BASEMAP_VERSION, ICONS_URL, TILES_VERSION } from "./build";
+import { BASEMAP_VERSION, ICONS_URL, TILES_VERSION, vehiclePhoto } from "./build";
 import { lngLatToUnits, tilePath, TILES, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
 import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
 import { enterInfo, isEnterable, markEnterable } from "./interiors";
@@ -55,6 +55,8 @@ export type MapOptions = {
   openPanel(): void;
   /** A district outline or name was clicked. */
   onDistrict(name: string): void;
+  /** Opens a vehicle's sheet, with its photo and numbers. */
+  openVehicle: (id: string) => void;
   /** Room the panel takes on the left, so fitted views centre in the space beside it. */
   panelWidth(): number;
 };
@@ -694,12 +696,13 @@ export async function createMap(o: MapOptions) {
     const el = document.createElement("div");
     el.className = "pop";
     el.innerHTML = `
-      ${it.screenshot ? `<a class="pop-shot" href="${esc(it.screenshot)}" target="_blank" rel="noopener"><img src="${esc(it.screenshot)}" alt="Imagem de ${esc(it.label)}" loading="lazy"></a>` : ""}
+      ${it.screenshot ? `<a class="pop-shot" href="${esc(it.screenshot)}" target="_blank" rel="noopener"><img src="${esc(it.screenshot)}" alt="Imagem de ${esc(it.label)}" loading="lazy"></a>` : it.vehicle ? `<div class="pop-shot"><img src="${vehiclePhoto(it.vehicle)}" alt="Foto de ${esc(it.label)}" width="512" height="256"></div>` : ""}
       <div class="pop-body">
         <div class="pop-kind"><img src="${itemIcon(it)}" alt="">${esc(it.l10n?.type || it.type || c.name)}</div>
         <h3>${esc(it.label)}</h3>
         ${it.label !== it.name ? `<p class="muted">${esc(it.name)}</p>` : ""}
         ${describe(it)}
+        ${it.vehicle ? `<button type="button" class="pop-vehicle" data-vehicle>${it.screenshot ? `<img src="${vehiclePhoto(it.vehicle)}" alt="" width="96" height="48">` : ""}<span>Ver ficha do veículo</span></button>` : ""}
         ${it.area || it.district ? `<p class="muted">${esc(it.area || it.district)}</p>` : ""}
         ${it.real_life ? `<p><span class="muted">Na vida real:</span> <a href="${esc(realWorldMapUrl(it.real_life, it.real_life_lat, it.real_life_lng))}" target="_blank" rel="noopener">${esc(it.real_life)}</a>${it.real_life_street_view_pano ? ` (<a href="${esc(streetViewUrl(it.real_life_street_view_pano))}" target="_blank" rel="noopener">Street View</a>)` : ""}</p>` : ""}
         ${it.service ? `<p><span class="muted">Serviço:</span> ${esc(it.service)}</p>` : ""}
@@ -755,6 +758,8 @@ export async function createMap(o: MapOptions) {
         if (target) controller.focus(target.id);
         else next.textContent = "Todos encontrados aqui";
       };
+    const sheet = el.querySelector<HTMLButtonElement>("[data-vehicle]");
+    if (sheet) sheet.onclick = () => o.openVehicle(it.vehicle!);
     el.querySelector<HTMLButtonElement>("[data-copy]")!.onclick = (e) =>
       copy(`${BASE}?id=${encodeURIComponent(it.id)}`, e.currentTarget as HTMLElement);
     return el;

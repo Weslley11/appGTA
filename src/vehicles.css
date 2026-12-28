@@ -1,0 +1,226 @@
+/* The vehicles page: a wall of photos, and the sheet that opens over it. */
+.vehicles-page h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  font-stretch: var(--wide);
+}
+.vehicle-types {
+  display: flex;
+  gap: 8px;
+  margin: 16px -16px 12px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vehicle-types button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(245, 239, 230, 0.06);
+  font-weight: 600;
+  cursor: pointer;
+}
+.vehicle-types small {
+  margin-left: 3px;
+  color: var(--haze);
+  font-variant-numeric: tabular-nums;
+}
+.vehicle-types button.on {
+  color: var(--gulf);
+  background: var(--bone);
+}
+.vehicle-types button.on small {
+  color: inherit;
+}
+.vehicle-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+}
+.vehicle-filters > * {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--deep);
+  color: var(--bone);
+  font-size: 16px; /* smaller makes iPhones zoom in on focus */
+}
+.vehicle-count {
+  margin: 12px 0;
+  color: var(--haze);
+}
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+.vehicle-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(15, 29, 48, 0.8);
+  overflow: hidden;
+  cursor: pointer;
+  /* 543 of them: the phone only lays out the ones on screen */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
+}
+.vehicle-card:hover {
+  border-color: rgba(245, 239, 230, 0.3);
+}
+.vehicle-card img,
+.vehicle-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+  background: var(--deep);
+}
+.vehicle-copy {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px 12px;
+}
+.vehicle-copy strong {
+  font-size: 14px;
+  line-height: 1.25;
+}
+.vehicle-copy small {
+  color: var(--haze);
+  font-size: 12px;
+}
+.vehicle-copy em {
+  color: var(--teal);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.vehicle-sheet {
+  padding: 0;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vehicle-sheet-in {
+  position: relative;
+}
+.vehicle-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(9, 19, 33, 0.75);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.vehicle-body {
+  padding: 16px 18px 20px;
+}
+.vehicle-body h3 {
+  margin: 4px 0 2px;
+}
+.vehicle-body h4 {
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+.vehicle-body .vehicle-en {
+  margin: 0;
+  font-size: 13px;
+}
+.vehicle-body .vehicle-text {
+  margin: 12px 0;
+  color: #c4cbe0;
+  line-height: 1.5;
+}
+.vehicle-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+}
+.vehicle-facts dt {
+  color: var(--haze);
+}
+.vehicle-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.vehicle-meters {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vehicle-meters li {
+  display: grid;
+  grid-template-columns: 118px 1fr 28px;
+  align-items: center;
+  gap: 10px;
+}
+.vehicle-meters .meter {
+  margin: 0;
+}
+.vehicle-meters b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.vehicle-places {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.vehicle-places button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(245, 239, 230, 0.05);
+  cursor: pointer;
+}
+.vehicle-places small {
+  display: block;
+  margin-top: 2px;
+  color: var(--haze);
+  line-height: 1.35;
+}
+.vehicle-go {
+  flex: none;
+  color: var(--teal);
+  font-weight: 650;
+}
+@media (max-width: 799px) {
+  .vehicle-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .vehicle-filters input {
+    grid-column: 1 / -1;
+  }
+  .vehicle-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .vehicle-card {
+    contain-intrinsic-size: auto 150px;
+  }
+}

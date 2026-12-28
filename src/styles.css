@@ -664,6 +664,30 @@ body:not(.closed) .ctl-filters {
   object-fit: cover;
   background: var(--deep);
 }
+.pop-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 0 12px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(245, 239, 230, 0.06);
+  color: var(--teal);
+  font-weight: 650;
+  overflow: hidden;
+  cursor: pointer;
+}
+.pop-vehicle img {
+  display: block;
+  width: 96px;
+  height: 48px;
+}
+.pop-vehicle span:first-child {
+  padding-left: 12px;
+}
 .pop-body {
   padding: 12px 16px 14px;
 }
@@ -1477,6 +1501,17 @@ dialog .row input[type="checkbox"] {
 .card-map .card-copy strong {
   font-size: 30px;
 }
+.card-vehicles {
+  justify-content: flex-end;
+}
+.card-vehicles img {
+  width: calc(100% + 40px);
+  height: auto;
+  flex: 1;
+  min-height: 0;
+  margin: -20px -20px 0;
+  object-fit: cover;
+}
 .card-platinum {
   background:
     radial-gradient(300px 200px at 100% 0%, rgba(255, 200, 107, 0.28), transparent 70%), rgba(15, 29, 48, 0.85);
@@ -1939,5 +1974,15 @@ body:not([data-page="map"]) .quick {
 @media (max-width: 799px) {
   body:not(.closed) .quick {
     display: none;
+  }
+}
+@media (max-width: 799px) {
+  .card.card-vehicles {
+    flex-direction: column;
+  }
+  .card-vehicles img {
+    flex: none;
+    width: calc(100% + 40px);
+    aspect-ratio: 2;
   }
 }

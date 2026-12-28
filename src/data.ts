@@ -19,6 +19,8 @@ export type Item = {
   real_life_street_view_pano?: string;
   service?: string;
   screenshot?: string | null;
+  /** For a vehicle: which one of the game's it is (src/vehicles/vehicles.json), when its name says so. */
+  vehicle?: string;
   /** Pin image slug in icons/pins/, or null to draw the category badge. */
   pin: string | null;
   /** The district whose outline contains it (data/districts.json), if any. */
@@ -110,6 +112,7 @@ const DETAILS = [
   "real_life_street_view_pano",
   "service",
   "screenshot",
+  "vehicle",
 ] as const;
 type Core = Pick<Item, (typeof CORE)[number]>;
 type Details = Pick<Item, (typeof DETAILS)[number]>;

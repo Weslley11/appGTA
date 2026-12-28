@@ -27,6 +27,7 @@ export function MapView() {
       toggleFound: (id) => app.toggleFound(id),
       onMove: app.moved,
       openPanel: () => app.setPanelOpen(true),
+      openVehicle: (id) => app.openVehicle(id),
       onDistrict: (name) => app.showDistrict(name),
       panelWidth: () => (untrack(app.panelOpen) && innerWidth >= 800 ? 348 : 0),
     });

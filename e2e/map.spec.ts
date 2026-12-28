@@ -407,3 +407,36 @@ test("the hub opens without downloading the map, and a close view reads only its
   expect(vector.length).toBeLessThan(40);
   await expect(page.locator(".maplibregl-ctrl-attrib")).toContainText("CC BY 4.0");
 });
+
+test("the vehicles page shows photos, filters them, and leads to the map and back", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("./#veiculos");
+  const cards = page.locator(".vehicle-card");
+  await expect(cards).toHaveCount(543);
+  await expect
+    .poll(() =>
+      cards
+        .first()
+        .locator("img")
+        .evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth),
+    )
+    .toBe(512);
+  await page.getByRole("button", { name: /^Barcos/ }).click();
+  await expect(cards).toHaveCount(45);
+  await page.getByRole("button", { name: /^Todos/ }).click();
+  await page.getByRole("searchbox", { name: "Pesquisar veículo" }).fill("punk putter");
+  await expect(cards).toHaveCount(1);
+  await cards.first().click();
+  const sheet = page.locator(".vehicle-sheet");
+  await expect(sheet.locator(".vehicle-meters li")).toHaveCount(5);
+  await sheet.locator(".vehicle-places button").first().click();
+  await mapReady(page);
+  const popup = page.locator(".maplibregl-popup:not(.tip) .maplibregl-popup-content");
+  await expect(popup.locator("h3")).toContainText("Punk Putter Caddy");
+  await popup.getByRole("button", { name: "Ver ficha do veículo" }).click();
+  await expect(page).toHaveURL(/#veiculos$/);
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole("button", { name: "Fechar" }).click();
+  await expect(sheet).toBeHidden();
+  expect(errors).toEqual([]);
+});
