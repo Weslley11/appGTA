@@ -1,14 +1,18 @@
 /**
  * The vector base map: land, shallows, sand, parks, built-up ground, buildings, roads and railways
- * from public/data/*.json (map units), simplified and moved to MapLibre's longitude/latitude, in one
- * file the map draws on the GPU. Being vectors, streets and buildings stay sharp at every zoom.
+ * from public/data/*.json (map units), simplified, moved to MapLibre's longitude/latitude and cut into
+ * vector tiles (public/basemap/<z>/<x>/<y>.pbf) the map draws on the GPU. Being vectors, streets and
+ * buildings stay sharp at every zoom; being tiles, a phone reads only the part on screen instead of
+ * the whole 11 MB of shapes.
  * Run again when those data files change:
  *
  *   node scripts/build-basemap.ts
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { GeoJSONVT } from "@maplibre/geojson-vt";
+import { fromGeojsonVt } from "@maplibre/vt-pbf";
 import simplify from "simplify-js";
-import { unitsToLngLat } from "../src/coords.ts";
+import { OFFSET, TILES, unitsToLngLat, WORLD } from "../src/coords.ts";
 
 type XY = [number, number];
 type Feature = {
@@ -76,16 +80,46 @@ const roads = read<{ features: { properties: { kind: string }; geometry: { coord
 for (const kind of ["minor", "street", "main", "highway"])
   for (const f of roads.features) if (f.properties.kind === kind) line("road", f.geometry.coordinates, 0.025, kind);
 
-// Buildings go in a file of their own: the "Oficial" style needs only them, for "where can I go in".
-const save = (name: string, features: Feature[]) => {
-  writeFileSync(`public/data/${name}`, JSON.stringify({ type: "FeatureCollection", features }));
-  console.log(`${name}: ${features.length} features`);
-};
-save(
-  "basemap.json",
-  out.filter((f) => f.properties.layer !== "building"),
-);
-save(
-  "basemap-buildings.json",
-  out.filter((f) => f.properties.layer === "building"),
-);
+// One tile layer per map layer, each from the zoom where src/basemap.ts starts drawing it.
+const MIN_ZOOM = 3;
+const MAX_ZOOM = 8; // 1/128 of a map unit, under a pixel at the closest zoom; MapLibre stretches these past it
+const EXTENT = 4096;
+const FROM: Record<string, number> = { building: 4, rail: 4, "street-area": 5, "highway-area": 5 };
+const ROAD_FROM: Record<string, number> = { minor: 5, street: 4 };
+
+const names = [...new Set(out.map((f) => f.properties.layer))];
+const cut = names.map((name) => ({
+  name,
+  tiles: new GeoJSONVT(
+    {
+      type: "FeatureCollection",
+      features: out.filter((f) => f.properties.layer === name),
+    } as GeoJSON.FeatureCollection,
+    { maxZoom: MAX_ZOOM, indexMaxZoom: 5, indexMaxPoints: 0, extent: EXTENT, buffer: 64, tolerance: 1.5 },
+  ),
+}));
+
+rmSync("public/basemap", { recursive: true, force: true });
+let files = 0,
+  bytes = 0;
+for (let z = MIN_ZOOM; z <= MAX_ZOOM; z++) {
+  // Every tile the raster map covers gets a file, even an empty one: a missing file is a failed request.
+  const tileOf = (units: number) => Math.floor(((units + OFFSET) / WORLD) * 2 ** z);
+  for (let x = tileOf(TILES.minX); x <= tileOf(TILES.maxX); x++) {
+    mkdirSync(`public/basemap/${z}/${x}`, { recursive: true });
+    for (let y = tileOf(TILES.minY); y <= tileOf(TILES.maxY); y++) {
+      const layers: Parameters<typeof fromGeojsonVt>[0] = {};
+      for (const { name, tiles } of cut) {
+        const tile = z >= (FROM[name] ?? 0) ? tiles.getTile(z, x, y) : null;
+        if (!tile) continue;
+        const features = tile.features.filter((f) => z >= (ROAD_FROM[String(f.tags?.kind)] ?? 0));
+        if (features.length) layers[name] = { ...tile, features } as typeof tile;
+      }
+      const pbf = fromGeojsonVt(layers, { version: 2, extent: EXTENT });
+      writeFileSync(`public/basemap/${z}/${x}/${y}.pbf`, pbf);
+      files++;
+      bytes += pbf.length;
+    }
+  }
+}
+console.log(`basemap: ${out.length} features, ${files} tiles, ${(bytes / 1e6).toFixed(1)} MB`);

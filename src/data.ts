@@ -97,28 +97,81 @@ export function pinFor(
   return fallback && pinNames.has(fallback) ? fallback : null;
 }
 
-export async function loadData() {
-  const [cats, locations, places, districts, pinList, l10n] = await Promise.all([
-    json<{ groups: string[]; kinds: Kind[] }>("data/categories.json"),
-    json<Omit<Item, "pin" | "label" | "l10n">[]>("data/locations.json"),
-    json<Omit<Item, "pin" | "label" | "l10n">[]>("data/places.json"),
-    json<District[]>("data/districts.json"),
-    json<string[]>("icons/pins/index.json").catch(() => []),
-    // Portuguese names, types and descriptions from the original project; English if it's missing.
-    json<L10n>("data/l10n-pt-BR.json").catch((): L10n => ({})),
-  ]);
-  cats.kinds = cats.kinds.map((k) => ({ ...k, name: KIND_PT[k.key] ?? l10n.kinds?.[k.key] ?? k.name }));
-  const catBy: Record<string, Kind> = Object.fromEntries(cats.kinds.map((k) => [k.key, k]));
+type Raw = Omit<Item, "pin" | "label" | "l10n">;
+/** What the hub, the filters and the pins need; the rest is only read in a popup or a search. */
+const CORE = ["id", "kind", "x", "y", "name", "label", "type", "pin", "district", "areas", "edition"] as const;
+const DETAILS = [
+  "description",
+  "l10n",
+  "area",
+  "real_life",
+  "real_life_lat",
+  "real_life_lng",
+  "real_life_street_view_pano",
+  "service",
+  "screenshot",
+] as const;
+type Core = Pick<Item, (typeof CORE)[number]>;
+type Details = Pick<Item, (typeof DETAILS)[number]>;
+
+/**
+ * Everything worked out ahead of time by the build (scripts/app-bundle.ts), so opening the app is a
+ * download and a JSON.parse: merging the lists, finding each location's district and checking each
+ * translation took a phone seconds. Two files: `core` to open the app, `details` (same order) for the map.
+ */
+export function compileData(
+  cats: { groups: string[]; kinds: Kind[] },
+  locations: Raw[],
+  places: Raw[],
+  districts: District[],
+  pinList: string[],
+  l10n: L10n,
+) {
+  const known = new Set(cats.kinds.map((k) => k.key));
   const pinNames = new Set(pinList);
   const { items: all, merged } = mergePlaces(locations, places);
-  const known = all.filter((it) => catBy[it.kind]);
-  const usual = usualKinds(known);
-  const items: Item[] = known.map((it) => ({
+  const shown = all.filter((it) => known.has(it.kind));
+  const usual = usualKinds(shown);
+  const items = shown.map((it): Item => ({
     ...it,
     pin: pinFor(it, pinNames, usual),
     district: districtAt(it.x, it.y, districts),
     ...localize(it, l10n),
   }));
+  // Empty fields are left out, except `pin`, where null means "draw the badge".
+  const pick = (it: Item, fields: readonly (keyof Item)[]) =>
+    Object.fromEntries<unknown>(
+      fields
+        .map((f): [string, unknown] => [f, it[f]])
+        .filter(([f, v]) => f === "pin" || (v !== undefined && v !== null && v !== "")),
+    );
+  return {
+    core: {
+      cats: {
+        ...cats,
+        kinds: cats.kinds.map((k) => ({ ...k, name: KIND_PT[k.key] ?? l10n.kinds?.[k.key] ?? k.name })),
+      },
+      // Most labels are the name itself: loadData puts those back.
+      items: items.map((it) => pick(it.label === it.name ? { ...it, label: "" } : it, CORE) as Core),
+      merged: [...merged],
+      districts,
+      facts: l10n.facts ?? {},
+    },
+    details: items.map((it) => pick(it, DETAILS) as Details),
+  };
+}
+type Compiled = ReturnType<typeof compileData>;
+
+async function fillDetails(items: Item[], url: string) {
+  const details = await json<Compiled["details"]>(url);
+  items.forEach((it, i) => Object.assign(it, details[i]));
+}
+
+export async function loadData(url: string, detailsUrl: string) {
+  const { cats, items: core, merged, districts, facts } = await json<Compiled["core"]>(url);
+  const items: Item[] = core.map((it) => ({ ...it, label: it.label || it.name }));
+  let details: Promise<void> | undefined;
+  const catBy: Record<string, Kind> = Object.fromEntries(cats.kinds.map((k) => [k.key, k]));
 
   const counts: Record<string, number> = {};
   const tally: Record<string, Record<string, number>> = {};
@@ -145,9 +198,11 @@ export async function loadData() {
     districts,
     defaultKinds: shownKinds.filter((k) => k.group !== "Places").map((k) => k.key),
     /** Place ids folded into a location (src/merge.ts), so old ?id= links still open it. */
-    merged,
+    merged: new Map(merged),
     /** A description's fact label ("Take value") in Portuguese. */
-    factLabel: (label: string) => l10n.facts?.[label] || label,
+    factLabel: (label: string) => facts[label] || label,
+    /** Fills in every item's texts, photo and real-world place. Fetched once, however often it's called. */
+    loadDetails: () => (details ??= fillDetails(items, detailsUrl)),
   };
 }
 export type Data = Awaited<ReturnType<typeof loadData>>;

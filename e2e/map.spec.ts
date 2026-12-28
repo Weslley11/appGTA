@@ -316,3 +316,18 @@ test("opens on the Central hub, and the nav moves between the hub, the map and t
   await expect(page.getByRole("heading", { name: "Central GTA VI" })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("the hub opens without downloading the map, and a close view reads only its own tiles", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (r) => asked.push(new URL(r.url()).pathname));
+  await page.goto("./");
+  await expect(page.getByRole("heading", { name: "Central GTA VI" })).toBeVisible();
+  expect(asked.filter((p) => /\/(tiles|tiles-low|basemap)\//.test(p))).toEqual([]);
+
+  await page.goto("./?view=4.6/500/456");
+  await page.locator("#map[data-tiles]").waitFor();
+  const vector = asked.filter((p) => p.endsWith(".pbf"));
+  expect(vector.length).toBeGreaterThan(0);
+  expect(vector.length).toBeLessThan(40);
+  await expect(page.locator(".maplibregl-ctrl-attrib")).toContainText("CC BY 4.0");
+});

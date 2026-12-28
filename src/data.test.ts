@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pinFor, usualKinds } from "./data";
+import { compileData, pinFor, usualKinds } from "./data";
 
 const pins = new Set(["bank", "collectible-card", "magazine", "street-food", "bar"]);
 
@@ -42,5 +42,31 @@ describe("usualKinds and mismatched categories", () => {
   it("gives a location filed under another category its category's pin", () => {
     expect(pinFor(items[0], withPackagePin, usual)).toBe("collectible-card");
     expect(pinFor(items[1], withPackagePin, usual)).toBe("hidden-package");
+  });
+});
+
+describe("compileData", () => {
+  const cats = {
+    groups: ["Places"],
+    kinds: [{ key: "shop", name: "Shops", colour: "#fff", icon: "x", group: "Places", pinnable: false }],
+  };
+  const at = { kind: "shop", x: 1, y: 1 };
+  const { core, details } = compileData(
+    cats,
+    [
+      { ...at, id: "clothing-001", name: "Stock 305", description: "A store.", area: "" },
+      { ...at, id: "x-001", kind: "unknown", name: "Not shown" },
+    ],
+    [{ ...at, id: "L1", x: 50, name: "Marina", screenshot: null, real_life: "Miami Marina" }],
+    [{ name: "Hamlet", x: 1, y: 1, rings: [[[0, 0], [2, 0], [2, 2], [0, 2]]] }], // prettier-ignore
+    [],
+    { names: { Marina: "A marina" } },
+  );
+
+  it("keeps the opening file to what the hub and the pins need, and the texts in step with it", () => {
+    expect(core.items.map((it) => it.id)).toEqual(["L1", "clothing-001"]);
+    expect(core.items[0]).toEqual({ ...at, id: "L1", x: 50, name: "Marina", label: "A marina", pin: null });
+    expect(core.items[1].district).toBe("Hamlet");
+    expect(details).toEqual([{ real_life: "Miami Marina" }, { description: "A store." }]);
   });
 });

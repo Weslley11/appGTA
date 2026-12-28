@@ -33,6 +33,8 @@
   "devDependencies": {
     "@babel/core": "8.1.4",
     "@eslint/js": "10.0.1",
+    "@maplibre/geojson-vt": "6.3.3",
+    "@maplibre/vt-pbf": "4.3.3",
     "@playwright/test": "1.65.1",
     "@solidjs/babel-plugin": "2.0.3",
     "@solidjs/vite-plugin": "3.0.1",

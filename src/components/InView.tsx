@@ -1,4 +1,4 @@
-import { createMemo, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import type { Item } from "../data";
 import { useApp } from "../state";
 import { ChevronIcon } from "./icons";
@@ -11,14 +11,17 @@ const LIMIT = 40;
  */
 export function InView() {
   const app = useApp();
+  const [open, setOpen] = createSignal(false);
+  // Follows the map only while it can be seen: on a phone the panel is closed as you pan.
   const list = createMemo(() => {
+    if (!app.panelOpen()) return { total: 0, items: [] as Item[] };
     app.moves();
     app.found();
-    return app.map()?.inView(app.filters(), LIMIT) ?? { total: 0, items: [] as Item[] };
+    return app.map()?.inView(app.filters(), open() ? LIMIT : 0) ?? { total: 0, items: [] as Item[] };
   });
 
   return (
-    <details class="group in-view">
+    <details class="group in-view" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary class="group-head">
         <h2>
           Na tela <span class="count">({list().total})</span>

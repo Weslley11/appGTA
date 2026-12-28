@@ -41,15 +41,30 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FF5FA2'/><circle cx='50' cy='50' r='18' fill='%23fff'/></svg>"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Monoton&display=swap"
-    />
   </head>
   <body>
-    <div id="app"></div>
+    <!-- The hub's opening (src/components/Central.tsx), shown while the app loads; src/main.tsx replaces it. -->
+    <div id="app">
+      <main class="page central" id="opening">
+        <section class="hero">
+          <div class="hero-bg"></div>
+          <div class="hero-copy">
+            <span class="eyebrow">GTA &amp; RDR GUIDE</span>
+            <h1 class="wordmark">Central<br />GTA VI</h1>
+            <p class="hero-lead">Carregando seu guia de bolso para Leonida…</p>
+          </div>
+          <picture class="hero-art">
+            <source media="(max-width: 700px)" srcset="central/capa-celular.webp" />
+            <img src="central/capa.webp" alt="" width="1600" height="2189" />
+          </picture>
+        </section>
+      </main>
+      <script>
+        // Links to the map or the trophies don't open on the hub.
+        if (location.search.length > 1 || !["", "#central"].includes(location.hash))
+          document.getElementById("opening").innerHTML = '<p class="load-error">Carregando…</p>';
+      </script>
+    </div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

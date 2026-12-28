@@ -12,7 +12,7 @@ export function Brand() {
         ×
       </button>
       <div class="brand-cover" role="img" aria-label="Mapa ilustrado de Leonida com marcadores de locais">
-        <img src="/leonida-poster.webp" alt="" />
+        <img src="central/leonida-card.webp" alt="" loading="lazy" />
         <div class="brand-cover-copy">
           <span class="eyebrow">GUIA INTERATIVO</span>
           <strong>Explore Leonida</strong>

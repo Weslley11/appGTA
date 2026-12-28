@@ -1,4 +1,4 @@
-// The vector base map (data/basemap.json, from scripts/build-basemap.ts): water, land, parks, built-up
+// The vector base map (basemap/<z>/<x>/<y>.pbf, from scripts/build-basemap.ts): water, land, parks, built-up
 // ground, buildings, railways and roads drawn by the GPU, so streets and buildings stay sharp at every
 // zoom. "Oficial" shows Rockstar's poster as raster tiles instead and keeps only the building outlines
 // for "where can I go in". Zooms here are MapLibre's: map zoom = Leaflet zoom + 4 (coords.ts).
@@ -97,7 +97,6 @@ const width = (units: number, min: number): ExpressionSpecification => {
 };
 /** Road lines give way to the poster's street areas as you zoom in. */
 const fadeOut = (o: number): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], 6.5, o, 7.5, 0];
-const layerIs = (name: string): ExpressionSpecification => ["==", ["get", "layer"], name];
 const ROADS: { kind: string; units: number; min: number; from: number }[] = [
   { kind: "minor", units: 0.12, min: 0.5, from: 5 },
   { kind: "street", units: 0.19, min: 0.7, from: 4.5 },
@@ -105,8 +104,17 @@ const ROADS: { kind: string; units: number; min: number; from: number }[] = [
   { kind: "highway", units: 0.42, min: 1.6, from: 3 },
 ];
 
-/** Every vector layer, painted for `style` (anything but "oficial"). */
+/**
+ * Every vector layer, painted for `style`. Under the poster they start just before it fades out, so
+ * a phone neither downloads nor draws a map nobody can see.
+ */
 export function basemapLayers(style: Style): LayerSpecification[] {
+  const from = style === "oficial" ? POSTER_FADE[0] - 0.5 : 0;
+  return paintedLayers(style).map((l) =>
+    l.type === "background" ? l : { ...l, minzoom: Math.max(l.minzoom ?? 0, from) },
+  );
+}
+function paintedLayers(style: Style): LayerSpecification[] {
   const p = PALETTES[style];
   const src = "basemap";
   const fill = (id: string, name: string, color: string, extra: Partial<LayerSpecification> = {}) =>
@@ -114,7 +122,7 @@ export function basemapLayers(style: Style): LayerSpecification[] {
       id,
       type: "fill",
       source: src,
-      filter: layerIs(name),
+      "source-layer": name,
       paint: { "fill-color": color },
       ...extra,
     }) as LayerSpecification;
@@ -131,7 +139,7 @@ export function basemapLayers(style: Style): LayerSpecification[] {
       type: "fill",
       source: src,
       minzoom: 5.5,
-      filter: layerIs("street-area"),
+      "source-layer": "street-area",
       paint: { "fill-color": p.street, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 1] },
     },
     {
@@ -139,15 +147,15 @@ export function basemapLayers(style: Style): LayerSpecification[] {
       type: "fill",
       source: src,
       minzoom: 5.5,
-      filter: layerIs("highway-area"),
+      "source-layer": "highway-area",
       paint: { "fill-color": p.highway, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 6.5, 1] },
     },
     {
       id: "v-building-shadow",
       type: "fill",
-      source: "buildings",
+      source: "basemap",
       minzoom: 6.5,
-      filter: layerIs("building"),
+      "source-layer": "building",
       paint: {
         "fill-color": p.shadow,
         "fill-translate": ["interpolate", ["linear"], ["zoom"], 6.5, ["literal", [0, 0]], 11, ["literal", [3, 4]]],
@@ -157,9 +165,9 @@ export function basemapLayers(style: Style): LayerSpecification[] {
     {
       id: "v-building",
       type: "fill",
-      source: "buildings",
+      source: "basemap",
       minzoom: 4,
-      filter: layerIs("building"),
+      "source-layer": "building",
       paint: {
         "fill-color": ["case", ["==", ["get", "enterable"], "1"], p.buildingIn, p.building],
         "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 1],
@@ -168,9 +176,9 @@ export function basemapLayers(style: Style): LayerSpecification[] {
     {
       id: "v-building-line",
       type: "line",
-      source: "buildings",
+      source: "basemap",
       minzoom: 6.5,
-      filter: layerIs("building"),
+      "source-layer": "building",
       paint: { "line-color": p.buildingLine, "line-width": 0.8, "line-opacity": 0.8 },
     },
     {
@@ -178,7 +186,7 @@ export function basemapLayers(style: Style): LayerSpecification[] {
       type: "line",
       source: src,
       minzoom: 4,
-      filter: layerIs("rail"),
+      "source-layer": "rail",
       paint: { "line-color": p.rail, "line-width": width(0.1, 1), "line-dasharray": [3, 2] },
     },
     ...ROADS.map((r): LayerSpecification => ({
@@ -186,7 +194,8 @@ export function basemapLayers(style: Style): LayerSpecification[] {
       type: "line",
       source: src,
       minzoom: r.from,
-      filter: ["all", layerIs("road"), ["==", ["get", "kind"], r.kind]],
+      "source-layer": "road",
+      filter: ["==", ["get", "kind"], r.kind],
       layout: { "line-cap": "round", "line-join": "round" },
       ...(r.kind === "highway" ? {} : { maxzoom: 7.5 }),
       paint: {
@@ -200,7 +209,8 @@ export function basemapLayers(style: Style): LayerSpecification[] {
       type: "line",
       source: src,
       minzoom: r.from,
-      filter: ["all", layerIs("road"), ["==", ["get", "kind"], r.kind]],
+      "source-layer": "road",
+      filter: ["==", ["get", "kind"], r.kind],
       layout: { "line-cap": "round", "line-join": "round" },
       ...(r.kind === "highway" ? {} : { maxzoom: 7.5 }),
       paint: {
@@ -217,18 +227,20 @@ export const enterLayers = (): LayerSpecification[] => [
   {
     id: "enter-fill",
     type: "fill",
-    source: "buildings",
+    source: "basemap",
     minzoom: 5,
-    filter: ["all", layerIs("building"), ["==", ["get", "enterable"], "1"]],
+    "source-layer": "building",
+    filter: ["==", ["get", "enterable"], "1"],
     layout: { visibility: "none" },
     paint: { "fill-color": ENTER_GREEN, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.55, 9, 0.35] },
   },
   {
     id: "enter-line",
     type: "line",
-    source: "buildings",
+    source: "basemap",
     minzoom: 5,
-    filter: ["all", layerIs("building"), ["==", ["get", "enterable"], "1"]],
+    "source-layer": "building",
+    filter: ["==", ["get", "enterable"], "1"],
     layout: { visibility: "none" },
     paint: { "line-color": ENTER_GREEN, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 0.8, 10, 2] },
   },
@@ -246,8 +258,10 @@ export function applyBasemap(map: GLMap, style: Style, enter: boolean) {
   map.setLayoutProperty("base", "visibility", vector ? "none" : "visible");
   // Place names start a little later over the poster, which has its own lettering.
   map.setLayerZoomRange("names", vector ? 7.6 : 8.2, 24);
-  for (const l of basemapLayers(style))
+  for (const l of basemapLayers(style)) {
+    map.setLayerZoomRange(l.id, l.minzoom ?? 0, l.maxzoom ?? 24);
     for (const [k, v] of Object.entries(l.paint ?? {})) map.setPaintProperty(l.id, k as "fill-color", v as string);
+  }
   if (!vector) map.setPaintProperty("v-water", "background-color", POSTER_SEA);
   for (const id of ["enter-fill", "enter-line"]) map.setLayoutProperty(id, "visibility", enter ? "visible" : "none");
 }

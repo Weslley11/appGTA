@@ -3,14 +3,13 @@ import { toMapZoom } from "./coords";
 
 /**
  * Street names along the streets, from data/streetnames.json (built by scripts/build-streetnames.ts
- * from bus stop names). The map has no font glyphs, so each name is drawn once as a picture and
- * MapLibre lays it along its line.
+ * from bus stop names). The map has no font glyphs, so each name is drawn as a picture the first time
+ * it comes on screen, and MapLibre lays it along its line.
  */
 const FROM = 4.4; // Leaflet zoom where street names fade in: close enough to read single streets
 
-function streetSprite(name: string, dark: boolean): ImageData {
-  const dpr = devicePixelRatio || 1,
-    font = `italic 600 ${10 * dpr}px Archivo, system-ui, sans-serif`;
+function streetSprite(name: string, dpr: number, dark: boolean): ImageData {
+  const font = `italic 600 ${10 * dpr}px Archivo, system-ui, sans-serif`;
   const c = document.createElement("canvas"),
     x = c.getContext("2d")!;
   x.font = font;
@@ -30,44 +29,42 @@ function streetSprite(name: string, dark: boolean): ImageData {
   return x.getImageData(0, 0, w, h);
 }
 
-/** Adds the street name layer under `before`; `dark` picks light letters for the night style. */
-export async function addStreetNames(map: MapLibre, before: string, dark: () => boolean) {
-  const data = (await fetch("data/streetnames.json")
-    .then((r) => r.json())
-    .catch(() => null)) as GeoJSON.FeatureCollection<GeoJSON.LineString, { name: string }> | null;
-  if (!data || map.getSource("streetnames")) return;
-  const draw = () => {
-    const d = dark();
-    for (const n of new Set(data.features.map((f) => f.properties.name))) {
-      const id = `street|${n}`;
-      const img = streetSprite(n, d);
-      if (map.hasImage(id)) map.updateImage(id, img);
-      else map.addImage(id, img, { pixelRatio: devicePixelRatio || 1 });
-    }
-  };
-  draw();
-  map.addSource("streetnames", { type: "geojson", data });
-  map.addLayer(
-    {
-      id: "streetnames",
-      type: "symbol",
-      source: "streetnames",
-      minzoom: toMapZoom(FROM),
-      layout: {
-        "symbol-placement": "line",
-        "symbol-spacing": 260,
-        "icon-image": ["concat", "street|", ["get", "name"]],
-        "icon-rotation-alignment": "map",
-        "icon-padding": 4,
-      },
-      paint: { "icon-opacity": ["interpolate", ["linear"], ["zoom"], toMapZoom(FROM), 0, toMapZoom(FROM + 0.3), 1] },
-    },
-    map.getLayer(before) ? before : undefined,
-  );
+/** The street names of `map`, drawn at `dpr`; `dark` picks light letters for the night style. */
+export function streetNames(map: MapLibre, dpr: number, dark: () => boolean) {
+  const drawn = new Set<string>();
+  const sprite = (id: string) => streetSprite(id.slice("street|".length), dpr, dark());
   return {
+    /** Adds the layer under `before`. */
+    add(before: string) {
+      map.addSource("streetnames", { type: "geojson", data: new URL("data/streetnames.json", location.href).href });
+      map.addLayer(
+        {
+          id: "streetnames",
+          type: "symbol",
+          source: "streetnames",
+          minzoom: toMapZoom(FROM),
+          layout: {
+            "symbol-placement": "line",
+            "symbol-spacing": 260,
+            "icon-image": ["concat", "street|", ["get", "name"]],
+            "icon-rotation-alignment": "map",
+            "icon-padding": 4,
+          },
+          paint: {
+            "icon-opacity": ["interpolate", ["linear"], ["zoom"], toMapZoom(FROM), 0, toMapZoom(FROM + 0.3), 1],
+          },
+        },
+        map.getLayer(before) ? before : undefined,
+      );
+    },
+    /** Makes the picture a tile asks for: "street|<name>". */
+    draw(id: string) {
+      drawn.add(id);
+      map.addImage(id, sprite(id), { pixelRatio: dpr });
+    },
     /** Redraws the letters after a style change between dark and light. */
     restyle() {
-      draw();
+      for (const id of drawn) map.updateImage(id, sprite(id));
       map.triggerRepaint();
     },
   };

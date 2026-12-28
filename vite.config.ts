@@ -1,7 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import solid from "@solidjs/vite-plugin";
+import { buildAppData, buildIcons, folderVersion } from "./scripts/app-bundle";
 
 // CI sets GITHUB_REPOSITORY; locally we fall back to the expected name. Credits link to the repo;
 // link previews need the absolute Pages address, so index.html gets it as %SITE_URL%.
@@ -52,11 +54,62 @@ const assetIndex = (): Plugin => ({
   },
 });
 
+/** One of the start-up files (scripts/app-bundle.ts): served under its hashed name in dev, emitted by the build. */
+const startFile = (name: string, source: string) => {
+  return { source, url: `assets/${name}-${createHash("sha256").update(source).digest("hex").slice(0, 8)}.json` };
+};
+
+/**
+ * The start-up files, and the service worker told about them: dist/sw.js gets the list of files that
+ * make up this build, which it saves on the first visit so later ones open without the network.
+ */
+const startUp = (files: { source: string; url: string }[]): Plugin => ({
+  name: "start-up",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const file = files.find((f) => req.url === `/${f.url}`);
+      if (!file) return next();
+      res.setHeader("content-type", "application/json");
+      res.end(file.source);
+    });
+  },
+  // The data is fetched alongside the script, not after it.
+  transformIndexHtml: () => [
+    {
+      tag: "link",
+      attrs: { rel: "preload", as: "fetch", crossorigin: "", href: `./${files[0].url}` },
+      injectTo: "head",
+    },
+  ],
+  generateBundle() {
+    for (const f of files) this.emitFile({ type: "asset", fileName: f.url, source: f.source });
+  },
+  writeBundle({ dir }, bundle) {
+    const shell = ["./", ...Object.keys(bundle).filter((f) => f.startsWith("assets/"))];
+    const sw = readFileSync("public/sw.js", "utf8").replace("/* build files */", () =>
+      JSON.stringify(shell).slice(1, -1),
+    );
+    writeFileSync(`${dir}/sw.js`, sw);
+  },
+});
+
+const { core, details: texts } = buildAppData();
+const data = startFile("data", core);
+const details = startFile("details", texts);
+const icons = startFile("icons", buildIcons());
+
 // base './' keeps every URL relative, so one build works at the Pages root and under pr-preview/pr-<n>/.
 export default defineConfig({
   base: "./",
-  define: { __REPO_URL__: JSON.stringify(REPO_URL) },
-  plugins: [solid(), assetIndex(), siteUrl()],
+  define: {
+    __REPO_URL__: JSON.stringify(REPO_URL),
+    __DATA_URL__: JSON.stringify(data.url),
+    __DETAILS_URL__: JSON.stringify(details.url),
+    __ICONS_URL__: JSON.stringify(icons.url),
+    __TILES_VERSION__: JSON.stringify(folderVersion("public/tiles", "public/tiles-low")),
+    __BASEMAP_VERSION__: JSON.stringify(folderVersion("public/basemap")),
+  },
+  plugins: [solid(), assetIndex(), siteUrl(), startUp([data, details, icons])],
   build: { target: "es2022" },
   test: { include: ["src/**/*.test.ts", "scripts/**/*.test.ts"] },
 });
