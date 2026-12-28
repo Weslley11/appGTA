@@ -85,6 +85,12 @@ const POSTER: Palette = {
 const PALETTES: Record<Style, Palette> = { oficial: POSTER, night: NIGHT, day: DAY };
 /** Map zooms over which the poster fades out and the sharp vector map shows through. */
 export const POSTER_FADE: [number, number] = [8.0, 8.5];
+/** Under "Oficial", the aerial picture starts here, just before the poster fades into it. */
+export const AERIAL_FROM = POSTER_FADE[0] - 0.5;
+/** The aerial tiles: the "aereo" branch of the app's repo, tiles at aereo/<level>/<level>,<y>,<x>.webp. */
+// Pinned to a commit of that branch: those files never change, so phones keep them.
+export const AERIAL_URL =
+  "https://raw.githubusercontent.com/Weslley11/appGTA/059387b5bc2907f6c31f61a65b08be40724df11a/";
 export const ENTER_GREEN = "#2ee88a";
 
 /**
@@ -107,7 +113,8 @@ const ROADS: { kind: string; units: number; min: number; from: number }[] = [
  * a phone neither downloads nor draws a map nobody can see.
  */
 export function basemapLayers(style: Style): LayerSpecification[] {
-  const from = style === "oficial" ? POSTER_FADE[0] - 0.5 : 0;
+  // Under "Oficial" the aerial picture covers the land, so only the sea colour is drawn: no tiles fetched.
+  const from = style === "oficial" ? 24 : 0;
   return paintedLayers(style).map((l) =>
     l.type === "background" ? l : { ...l, minzoom: Math.max(l.minzoom ?? 0, from) },
   );
@@ -251,12 +258,13 @@ export const enterLayers = (): LayerSpecification[] => [
 const POSTER_SEA = "#03abc9";
 
 /**
- * Switches the base map. Night and Day are the vector map alone. "Oficial" is the poster's tiles over
- * the vector map in the poster's colours: close in, where the tiles blur, they fade and the vector shows.
+ * Switches the base map. Night and Day are the vector map alone. "Oficial" is the poster's tiles from
+ * afar, and close in, where the poster blurs, the aerial picture of the game.
  */
 export function applyBasemap(map: GLMap, style: Style, enter: boolean) {
   const vector = style !== "oficial";
   map.setLayoutProperty("base", "visibility", vector ? "none" : "visible");
+  map.setLayoutProperty("aerial", "visibility", vector ? "none" : "visible");
   // Place names start a little later over the poster, which has its own lettering.
   map.setLayerZoomRange("names", vector ? 7.6 : 8.2, 24);
   for (const l of basemapLayers(style)) {

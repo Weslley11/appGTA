@@ -402,9 +402,11 @@ test("the hub opens without downloading the map, and a close view reads only its
 
   await page.goto("./?view=4.6/500/456");
   await page.locator("#map[data-tiles]").waitFor();
-  const vector = asked.filter((p) => p.endsWith(".pbf"));
-  expect(vector.length).toBeGreaterThan(0);
-  expect(vector.length).toBeLessThan(40);
+  // Close in, "Oficial" draws the aerial picture, and only the tiles on screen.
+  const aerial = asked.filter((p) => p.includes("/aereo/"));
+  expect(aerial.length).toBeGreaterThan(0);
+  expect(aerial.length).toBeLessThan(40);
+  expect(asked.filter((p) => p.endsWith(".pbf"))).toEqual([]);
   await expect(page.locator(".maplibregl-ctrl-attrib")).toContainText("CC BY 4.0");
 });
 

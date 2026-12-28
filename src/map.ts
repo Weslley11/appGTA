@@ -25,7 +25,7 @@ import { copy } from "./copy";
 import { LICENSE_URL, REPO_URL } from "./repo";
 import { BASEMAP_VERSION, ICONS_URL, TILES_VERSION, vehiclePhoto } from "./build";
 import { lngLatToUnits, tilePath, TILES, toLeafletZoom, toMapZoom, unitsToLngLat } from "./coords";
-import { applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
+import { AERIAL_FROM, AERIAL_URL, applyBasemap, basemapLayers, ENTER_GREEN, enterLayers, POSTER_FADE } from "./basemap";
 import { enterInfo, isEnterable, markEnterable } from "./interiors";
 import { splitFacts } from "./facts";
 import { streetNames } from "./streets";
@@ -441,6 +441,19 @@ export async function createMap(o: MapOptions) {
         bounds,
         attribution,
       },
+      // The aerial picture (LeonidaPedia's top-down render of the game), close in under "Oficial". Its
+      // ~100 MB of tiles live on the repo's "aereo" branch, served by raw.githubusercontent.com, so
+      // they don't count against GitHub Pages' 1 GB.
+      aerial: {
+        type: "raster",
+        tiles: [tileUrl("aereo")],
+        tileSize: 512,
+        minzoom: 5, // folder level 0
+        maxzoom: 10, // folder level 5: 64 px a unit, half a metre a pixel
+        bounds,
+        // the locations stay CC BY data: keep their credit when the poster (which carries it) is gone
+        attribution: `<a href="https://leonidapedia.wiki/downloads/maps" target="_blank" rel="noopener">LeonidaPedia</a> | ${attribution}`,
+      },
       // Fetched only at the zooms where a visible layer draws it (basemapLayers).
       basemap: {
         type: "vector",
@@ -465,6 +478,14 @@ export async function createMap(o: MapOptions) {
     },
     layers: [
       ...basemapLayers(filters.style),
+      {
+        id: "aerial",
+        type: "raster",
+        source: "aerial",
+        minzoom: AERIAL_FROM,
+        layout: { visibility: filters.style === "oficial" ? "visible" : "none" },
+        paint: { "raster-fade-duration": 0, "raster-resampling": "linear" },
+      },
       {
         id: "base",
         type: "raster",
@@ -587,7 +608,11 @@ export async function createMap(o: MapOptions) {
     attributionControl: { compact: false },
     transformRequest: (url) => {
       const m = /\/gtatile\/(\w+)\/(\d+)\/(\d+)\/(\d+)$/.exec(url);
-      return m ? { url: `${new URL(tilePath(m[1], +m[2], +m[3], +m[4]), BASE).href}?v=${TILES_VERSION}` } : undefined;
+      if (!m) return undefined;
+      const path = tilePath(m[1], +m[2], +m[3], +m[4]);
+      return m[1] === "aereo"
+        ? { url: `${AERIAL_URL}${path.replace(/^tiles\//, "")}` }
+        : { url: `${new URL(path, BASE).href}?v=${TILES_VERSION}` };
     },
     transformCameraUpdate: ({ center, zoom }) => ({ center: clampCenter(center, zoom) }),
   });
