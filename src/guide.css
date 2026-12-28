@@ -57,9 +57,6 @@
   border-radius: 14px;
   background: rgba(15, 29, 48, 0.8);
 }
-.guide-card.done {
-  border-color: rgba(63, 224, 208, 0.45);
-}
 .guide-card summary,
 .route-card {
   display: flex;
@@ -136,7 +133,9 @@
   display: flex;
   gap: 12px;
   min-height: 44px;
-  padding: 10px 0;
+  margin: 4px -8px;
+  padding: 10px 8px;
+  border-radius: 10px;
   line-height: 1.45;
   cursor: pointer;
 }
@@ -147,9 +146,6 @@
   flex: none;
   margin: 0;
   accent-color: var(--teal);
-}
-.steps input:checked + span {
-  color: var(--haze);
 }
 .check-top {
   display: flex;
@@ -233,6 +229,11 @@
   padding: 0;
   list-style: none;
 }
+.stops li {
+  margin: 4px -8px;
+  padding: 0 8px;
+  border-radius: 10px;
+}
 .stops button {
   display: flex;
   align-items: center;
@@ -244,10 +245,6 @@
   border: 0;
   background: none;
   cursor: pointer;
-}
-.stops .done .stop-name > span {
-  color: var(--haze);
-  text-decoration: line-through;
 }
 .stop-name {
   flex: 1;
@@ -360,7 +357,7 @@
 }
 .snap-num.done,
 .stops .done .snap-num {
-  background: #56627a;
+  background: var(--done);
 }
 .places {
   display: grid;
@@ -518,4 +515,51 @@
   .route-bar {
     bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);
   }
+}
+
+/* Done: the whole box turns green, in every list of the guide and the trophies. */
+.guide-card.done,
+.trophy-card.done,
+.trophy-card.done:hover,
+.steps label.done,
+.stops li.done {
+  border-color: var(--done);
+  background: var(--done);
+  color: #fff;
+}
+.guide-card.done :is(p, ol, small, .tally),
+.trophy-card.done :is(strong, small, em),
+.stops li.done small {
+  color: #fff;
+}
+.guide-card.done input[type="checkbox"],
+.steps label.done input,
+.trophy-card.done input {
+  accent-color: #fff; /* a white box with a dark tick */
+}
+.guide-card.done summary::after {
+  border-color: #fff;
+}
+.guide-card.done .check-count {
+  color: #fff;
+}
+.guide-card.done :is(.trust, .place-card, .warn),
+.guide-card.done > .btn {
+  border-radius: 14px;
+  background: rgba(6, 30, 17, 0.45);
+  color: #fff;
+}
+.guide-card.done .place-open {
+  color: #fff;
+}
+.guide-card.done .chip:has(input:checked) {
+  border-color: #fff;
+  background: #fff;
+  color: #0f5a30;
+}
+.guide-card.done .chip input[type="checkbox"] {
+  accent-color: var(--done);
+}
+.guide-card.done .steps label.done {
+  background: rgba(6, 30, 17, 0.25);
 }

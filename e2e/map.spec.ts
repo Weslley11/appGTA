@@ -337,11 +337,14 @@ test("the guide ticks steps, counts the 100% and leads a route over the map", as
   await expect(page.getByRole("heading", { name: "Do zero à Platina" })).toBeVisible();
   await page.getByText("Escaneie com o WAiNK todo veículo").click();
   await expect(page.locator(".guide-card").first().locator(".tally")).toHaveText("1/5");
+  const GREEN = "rgb(26, 127, 69)"; // --done: a finished item is a green box
+  await expect(page.locator(".steps label.done")).toHaveCSS("background-color", GREEN);
 
   await page.getByRole("button", { name: "100%", exact: true }).click();
   await page.getByRole("spinbutton", { name: /^Bancos/ }).fill("22");
   await page.getByRole("spinbutton", { name: /^Bancos/ }).blur();
   await expect(page.locator(".trophy-progress-top")).toContainText("1 de 35");
+  await expect(page.locator(".check.done")).toHaveCSS("background-color", GREEN);
   await expect(page.locator(".trophy-progress-top")).toContainText("2%");
 
   await page.getByRole("button", { name: "Rotas", exact: true }).click();

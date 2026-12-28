@@ -16,6 +16,7 @@
   --gulf-glass: rgba(15, 29, 48, 0.86);
   --deep: #091321;
   --pink: #ff5fa2; /* deco neon */
+  --done: #1a7f45; /* a finished item, dark enough for white text */
   --teal: #3fe0d0; /* pool tile */
   --sand: #f2d7a6;
   --bone: #f5efe6;
@@ -1121,10 +1122,6 @@ dialog .row input[type="checkbox"] {
   border-color: rgba(63, 224, 208, 0.38);
   background: rgba(63, 224, 208, 0.05);
 }
-.trophy-card.done {
-  border-color: rgba(63, 224, 208, 0.35);
-  background: rgba(63, 224, 208, 0.08);
-}
 .trophy-card input {
   width: 17px;
   height: 17px;
@@ -1182,7 +1179,7 @@ dialog .row input[type="checkbox"] {
 }
 .trophy-card.done .trophy-copy strong {
   text-decoration: line-through;
-  text-decoration-color: var(--teal);
+  text-decoration-color: rgba(255, 255, 255, 0.6);
 }
 .trophy-empty {
   padding: 20px 0;

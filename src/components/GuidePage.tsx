@@ -100,7 +100,7 @@ function Roadmap() {
       </p>
       <For each={PHASES}>
         {(p) => (
-          <details class="guide-card" open={p.id === current}>
+          <details class={`guide-card${p.steps.every((s) => isDone(s.id)) ? " done" : ""}`} open={p.id === current}>
             <summary>
               <strong>{p.title}</strong>
               <span class="tally">
@@ -119,7 +119,7 @@ function Roadmap() {
               <For each={p.steps}>
                 {(s) => (
                   <li>
-                    <label>
+                    <label class={isDone(s.id) ? "done" : ""}>
                       <input type="checkbox" checked={isDone(s.id)} onChange={() => toggleDone(s.id)} />
                       <span>{s.text}</span>
                     </label>
@@ -342,7 +342,11 @@ function RouteList() {
         {(r) => {
           const stops = () => stopsOf(app, r.id, startId());
           return (
-            <button class="guide-card route-card" type="button" onClick={() => setShownRoute(r.id)}>
+            <button
+              class={`guide-card route-card${stops().every((s) => stopDone(app.found(), s)) ? " done" : ""}`}
+              type="button"
+              onClick={() => setShownRoute(r.id)}
+            >
               <span>
                 <strong>{r.name}</strong>
                 <small>{r.vehicle}</small>
