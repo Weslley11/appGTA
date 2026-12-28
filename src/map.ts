@@ -279,7 +279,16 @@ export async function createMap(o: MapOptions) {
       })
     );
   }
-  const badgeUrl = (kind: string) => badge(kind, 12, false, false).toDataURL();
+  // Lists and popups show the blip cropped to its circle, so it fills the icon box.
+  const badgeUrl = (kind: string) => {
+    const s = badge(kind, 12, false, false),
+      k = s.width / s.w,
+      side = Math.ceil(26 * k),
+      c = document.createElement("canvas");
+    c.width = c.height = side;
+    c.getContext("2d")!.drawImage(s, (side - s.width) / 2, (side - s.height) / 2);
+    return c.toDataURL();
+  };
   // Every marker is a blip of one design now; the hand-drawn pins mixed too many styles.
   const itemIcon = (it: Item) => badgeUrl(it.kind);
   const kindIcon = (kind: string) => badgeUrl(kind);
