@@ -373,8 +373,12 @@ test("the guide shows where each place is on a picture of the map", async ({ pag
   await page.getByRole("button", { name: "Segredos", exact: true }).click();
   expect(tiles).toEqual([]); // closed cards cost nothing
   await page.locator(".secret summary").filter({ hasText: "Oceanarium" }).first().click();
-  const place = page.locator(".secret[open] .place-btn");
+  const place = page.locator(".secret[open] .place-card");
   await expect(place).toBeVisible();
+  await expect(place.locator(".snap-close")).toBeVisible();
+  await drawn(place);
+  await place.getByRole("button", { name: "Região" }).click();
+  await expect(place.locator(".snap-close")).toHaveCount(0);
   await drawn(place);
 
   await page.getByRole("button", { name: "Rotas", exact: true }).click();

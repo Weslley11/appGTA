@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ROUTES, STARTS, buildRoute, type Spot } from "./routes";
 import { SECRETS } from "./secrets";
-import { placeIn, tilesOf, viewOf, type Point } from "./snap";
+import { closeUp, placeIn, tilesOf, viewOf, WILD, type Point } from "./snap";
 import { TIPS } from "./tips";
 
 const read = (f: string) => JSON.parse(readFileSync(`public/data/${f}.json`, "utf8")) as Spot[];
@@ -35,6 +35,12 @@ describe("the guide's map pictures", () => {
         }
       }
     expect(wrong).toEqual([]);
+  });
+
+  it("have a close-up for every place (scripts/build-guide-snaps.ts)", () => {
+    const pins = [...Object.values(TIPS), ...SECRETS].flatMap((e) => e.pins ?? []).map((p) => p.id);
+    expect(pins.filter((id) => !existsSync(`public/${closeUp(id)}`))).toEqual([]);
+    expect([...WILD].filter((id) => !pins.includes(id))).toEqual([]);
   });
 
   it("stay on the drawn map near its edges", () => {

@@ -1,7 +1,7 @@
 import { createMemo, For, Show } from "solid-js";
 import { TILES_VERSION } from "../build";
 import { TILES } from "../coords";
-import { placeIn, tilesOf, viewOf, type Point, type View } from "../guide/snap";
+import { CLOSE, closeUp, placeIn, tilesOf, viewOf, type Point, type View } from "../guide/snap";
 
 const pct = (n: number) => `${n * 100}%`;
 const at = (v: View, p: Point) => {
@@ -29,14 +29,16 @@ function Ground(props: { view: View; pixels?: number }) {
 
 const WHOLE: View = { x: TILES.minX, y: TILES.minY, w: TILES.maxX - TILES.minX, h: TILES.maxY - TILES.minY };
 
-/** A picture of the map around one place, with all of Leonida in the corner to say which part it is. */
-export function PlaceSnap(props: { point: Point }) {
-  const view = createMemo(() => viewOf([props.point], 72, 16 / 9));
+/** A picture of the map around one place, close up or its region, with all of Leonida in the corner. */
+export function PlaceSnap(props: { id: string; point: Point; close: boolean }) {
+  const view = createMemo(() => viewOf([props.point], props.close ? CLOSE.width : 72, CLOSE.aspect));
   // The small map goes to the corner away from the marker, which sits off-centre at the map's edges.
   const left = () => placeIn(view(), props.point).left > 0.6;
   return (
     <span class="snap place" aria-hidden="true">
-      <Ground view={view()} />
+      <Show when={props.close} fallback={<Ground view={view()} />}>
+        <img class="snap-close" src={closeUp(props.id)} alt="" loading="lazy" decoding="async" draggable="false" />
+      </Show>
       <i class="snap-pin" style={at(view(), props.point)} />
       <span class={`snap-whole${left() ? " left" : ""}`}>
         <Ground view={WHOLE} pixels={160} />

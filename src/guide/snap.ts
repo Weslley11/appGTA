@@ -1,9 +1,19 @@
 // The small map pictures in the guide: which part of the map to show, and the tiles that draw it.
-import { OFFSET, TILES, tilePath } from "../coords";
+import { OFFSET, TILES, tilePath } from "../coords.ts";
 
 export type Point = { x: number; y: number };
 /** A window on the map, in map units. */
 export type View = { x: number; y: number; w: number; h: number };
+
+/** The close-up of a place, drawn ahead by scripts/build-guide-snaps.ts: about 500 metres across. */
+export const CLOSE = { width: 16, aspect: 16 / 9 };
+export const closeUp = (id: string) => `guide-snaps/${id}.webp`;
+/** Places in the wild or at sea, where a close-up has nothing to go by: their picture opens on the region. */
+export const WILD = new Set([
+  ...["036", "043", "044", "072", "073", "074", "075"].map((n) => `easter-egg-${n}`),
+  ...["006", "018", "040", "073"].map((n) => `unique-weapon-${n}`),
+  ...["hunting-013", "hunting-018", "random-event-105", "random-event-687", "side-mission-043", "standout-vehicle-165"],
+]);
 
 const clamp = (n: number, min: number, max: number) => (max < min ? (min + max) / 2 : Math.min(max, Math.max(min, n)));
 
